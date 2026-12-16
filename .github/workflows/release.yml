@@ -1,0 +1,24 @@
+name: Prepare SSH release
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg yt-dlp python3-pil
+      - run: /usr/bin/python3 -m unittest discover -s tests -v
+      - run: node --check web/app.js && node --check api/gateway.mjs
+      - name: Package tested commit
+        run: |
+          mkdir bundle
+          git archive -o "bundle/yoink-$GITHUB_SHA.tar" "$GITHUB_SHA"
+          (cd bundle && sha256sum *.tar > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yoink-${{ github.sha }}
+          path: bundle
+          retention-days: 7
+

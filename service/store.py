@@ -33,6 +33,12 @@ def initialize():
         );
         CREATE TABLE IF NOT EXISTS heartbeat (id INTEGER PRIMARY KEY, seen INTEGER);
         """)
+        db.execute("BEGIN IMMEDIATE")
+        columns={row["name"] for row in db.execute("PRAGMA table_info(jobs)")}
+        for name,definition in (("height","INTEGER DEFAULT 0"),("start","REAL DEFAULT 0"),("end","REAL"),("output_bytes","INTEGER DEFAULT 0")):
+            if name not in columns:
+                db.execute(f"ALTER TABLE jobs ADD COLUMN {name} {definition}")
+        db.commit()
 
 def now():
     return int(time.time())

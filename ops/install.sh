@@ -31,7 +31,6 @@ printf '[Service]\nPrivateNetwork=true\nReadWritePaths=/data/yoink/outputs\n' >/
 install -d /etc/systemd/system/yoink@source.service.d
 printf '[Service]\nRuntimeDirectory=yoink-source\nRuntimeDirectoryMode=0750\nReadWritePaths=\nReadWritePaths=/data/yoink/sources\nRestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK\n' >/etc/systemd/system/yoink@source.service.d/source.conf
 old=$(readlink "$base/current" || true)
-install -m 0755 "$release/ops/release.sh" /usr/local/bin/yoink-release
 install -m 0644 "$release/ops/yoink-backup.service" "$release/ops/yoink-backup.timer" /etc/systemd/system/
 install -d -m 0700 "$base/backups"
 systemctl daemon-reload

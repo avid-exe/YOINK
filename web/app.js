@@ -77,11 +77,38 @@ async function inspect() {
     for(const f of item.formats)format.add(new Option(f.toUpperCase(),f));
     panel.append(format);
     let request=crypto.randomUUID();
-    format.onchange=()=>{request=crypto.randomUUID()};
+    const options=document.createElement('div');
+    options.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+    panel.append(options);
+    const quality=document.createElement('select');quality.className='btn';quality.setAttribute('aria-label','Video quality');
+    quality.add(new Option('Source · '+item.height+'p','0'));
+    for(const h of [480,360,180].filter(h=>h<item.height))quality.add(new Option(h+'p',String(h)));
+    const toggle=document.createElement('input');toggle.type='checkbox';
+    const trimLabel=document.createElement('label');trimLabel.append(toggle,' Trim');
+    const times=document.createElement('span');
+    const timeInput=(label,value)=>{
+      const wrapper=document.createElement('label');wrapper.append(label+' ');
+      const entry=document.createElement('input');entry.type='number';entry.min='0';entry.max=item.duration;
+      entry.step='any';entry.value=value;entry.style.cssText='width:5em;padding:5px';wrapper.append(entry);times.append(wrapper);return entry;
+    };
+    const from=timeInput('From (s)',0), to=timeInput('To (s)',item.duration);
+    options.append(quality,trimLabel,times);
+    function syncOptions(){
+      quality.hidden=format.value!=='mp4';
+      trimLabel.hidden=!item.duration;
+      times.hidden=!item.duration || !toggle.checked;
+      request=crypto.randomUUID();
+    }
+    format.onchange=syncOptions; options.oninput=syncOptions; syncOptions();
     const submit=button(panel,'Create file',async()=>{
       submit.disabled=true;format.disabled=true;
       try {
-        const j=await api('jobs','POST',{url,format:format.value,request});
+        const setting={url,format:format.value,request,height:format.value==='mp4'?Number(quality.value):0};
+        if(toggle.checked && item.duration){
+          setting.start=Number(from.value);setting.end=Number(to.value);
+          if(!(setting.start>=0 && setting.end>setting.start && setting.end<=item.duration))throw Error('Choose a trim range within the source duration.');
+        }
+        const j=await api('jobs','POST',setting);
         if(seq!==generation)return;
         sessionStorage.setItem('job',JSON.stringify({id:j.id,url}));watch(j.id,seq);
       } catch(err){submit.disabled=false;format.disabled=false;toast(err.message)}

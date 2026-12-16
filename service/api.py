@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import json
+import math
 import mimetypes
 import os
 import re
@@ -92,16 +93,28 @@ class API(BaseHTTPRequestHandler):
                 fmt, key = body.get("format"), body.get("request")
                 if fmt not in item["formats"] or not isinstance(key,str) or not re.fullmatch(r"[a-zA-Z0-9-]{16,64}",key):
                     raise ValueError()
+                height=body.get("height",0)
+                start=body.get("start",0)
+                end=body.get("end")
+                if type(height) is not int or (height and (fmt!="mp4" or height not in (180,360,480) or height>=item["height"])):
+                    raise ValueError()
+                if type(start) not in (int,float) or not math.isfinite(start) or start<0:
+                    raise ValueError()
+                if end is not None and (type(end) not in (int,float) or not math.isfinite(end)):
+                    raise ValueError()
+                if start or end is not None:
+                    if fmt not in ("mp3","mp4") or not 0<=start<(end if end is not None else item["duration"])<=item["duration"]:
+                        raise ValueError()
                 db.execute("BEGIN IMMEDIATE")
                 existing = db.execute("SELECT * FROM jobs WHERE owner=? AND request=?", (owner,key)).fetchone()
                 if existing:
-                    if existing["url"]!=url or existing["format"]!=fmt:
+                    if existing["url"]!=url or existing["format"]!=fmt or existing["height"]!=height or existing["start"]!=start or existing["end"]!=end:
                         return self.reply(409, {"error":"Request already used"})
                     return self.reply(200,public_job(existing))
                 if db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]>=8 or db.execute("SELECT count(*) FROM jobs WHERE created>?",(now()-300,)).fetchone()[0]>=40 or shutil.disk_usage(ROOT).free < 1024**3:
                     return self.reply(429,{"error":"Capacity is full. Try again shortly."})
                 jid=secrets.token_hex(16)
-                db.execute("INSERT INTO jobs(id,owner,request,url,format,state,created,updated) VALUES(?,?,?,?,?,'queued',?,?)",(jid,owner,key,url,fmt,now(),now()))
+                db.execute("INSERT INTO jobs(id,owner,request,url,format,state,created,updated,height,start,end) VALUES(?,?,?,?,?,'queued',?,?,?,?,?)",(jid,owner,key,url,fmt,now(),now(),height,start,end))
                 db.commit()
                 return self.reply(202,{"id":jid,"state":"queued","format":fmt,"progress":0})
             match = re.fullmatch(r"/api/jobs/([a-f0-9]{32})(/file)?",path)

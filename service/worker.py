@@ -38,7 +38,20 @@ def convert(db,row):
     dest=OUTPUT/(row["id"]+"."+fmt)
     temp=OUTPUT/(row["id"]+".partial."+fmt)
     args=["ffmpeg","-nostdin","-v","error","-y","-protocol_whitelist","file,pipe","-f","mov","-i",str(src)]
-    args+=["-map","0:v:0","-map","0:a:0?","-c","copy"] if fmt=="mp4" else ["-map","0:a:0","-vn","-c:a","libmp3lame","-b:a","128k"]
+    duration=(row["end"] if row["end"] is not None else item["duration"])-row["start"]
+    trimmed=bool(row["start"] or row["end"] is not None)
+    if trimmed:
+        args+=["-ss",str(row["start"]),"-t",str(duration)]
+    if fmt=="mp4":
+        args+=["-map","0:v:0","-map","0:a:0?"]
+        if row["height"] or trimmed:
+            if row["height"]:
+                args+=["-vf","scale=-2:"+str(row["height"])]
+            args+=["-c:v","libx264","-preset","veryfast","-crf","24","-c:a","aac"]
+        else:
+            args+=["-c","copy"]
+    elif fmt=="mp3":
+        args+=["-map","0:a:0","-vn","-c:a","libmp3lame","-b:a","128k"]
     args+=["-progress","pipe:1","-nostats","-map_metadata","-1","-threads","2","-fs",str(LIMIT),str(temp)]
     start=time.monotonic()
     try:
@@ -53,16 +66,16 @@ def convert(db,row):
             with Image.open(temp) as check:
                 check.verify()
         else:
-            run_ffmpeg(db,row,item,args,temp,start)
+            run_ffmpeg(db,row,duration,args,temp,start)
         db.execute("BEGIN IMMEDIATE")
         if db.execute("SELECT state FROM jobs WHERE id=?",(row["id"],)).fetchone()[0]=="running":
             os.replace(temp,dest)
-            db.execute("UPDATE jobs SET state='completed',progress=100,updated=? WHERE id=?",(now(),row["id"]))
+            db.execute("UPDATE jobs SET state='completed',progress=100,output_bytes=?,updated=? WHERE id=?",(dest.stat().st_size,now(),row["id"]))
         db.commit()
     finally:
         temp.unlink(missing_ok=True)
 
-def run_ffmpeg(db,row,item,args,temp,start):
+def run_ffmpeg(db,row,duration,args,temp,start):
     with subprocess.Popen(args,stdout=subprocess.PIPE) as child:
         os.set_blocking(child.stdout.fileno(),False)
         buffered=b""
@@ -73,7 +86,7 @@ def run_ffmpeg(db,row,item,args,temp,start):
                     line,buffered=buffered.split(b"\n",1)
                     if line.startswith(b"out_time_us=") and line[12:].isdigit():
                         elapsed=int(line[12:])/1_000_000
-                        db.execute("UPDATE jobs SET progress=? WHERE id=?",(min(99,int(100*elapsed/item["duration"])),row["id"]))
+                        db.execute("UPDATE jobs SET progress=? WHERE id=?",(min(99,int(100*elapsed/duration)),row["id"]))
                 beat(db)
                 if stopping or time.monotonic()-start>180 or db.execute("SELECT state FROM jobs WHERE id=?",(row["id"],)).fetchone()[0]!="running":
                     raise InterruptedError()
@@ -84,7 +97,7 @@ def run_ffmpeg(db,row,item,args,temp,start):
             if child.poll() is None:
                 child.kill()
     result=probe(temp)
-    if abs(float(result["format"]["duration"])-item["duration"]) > .4:
+    if abs(float(result["format"]["duration"])-duration) > .4:
         raise ValueError("truncated")
 
 def run():
