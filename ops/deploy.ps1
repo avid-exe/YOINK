@@ -17,5 +17,5 @@ if ($ReleaseRun) {
   git archive --output=$package HEAD
 }
 scp -q -P 2222 $package "${SshLogin}:/data/tmp/yoink-$revision.tar"
-ssh -p 2222 $SshLogin "grep -Fxq m_agrh35ote375ygijyz3bewbxhq /etc/instabox/identity && sudo mkdir -p /data/yoink/releases/$revision && sudo tar --no-same-owner -xf /data/tmp/yoink-$revision.tar -C /data/yoink/releases/$revision && sudo bash /data/yoink/releases/$revision/ops/install.sh $revision"
-
+$digest=(Get-FileHash $package).Hash.ToLowerInvariant()
+Get-Content -Raw (Join-Path $PSScriptRoot 'stage.sh') | ssh -p 2222 $SshLogin "tr -d '\r' | bash -s -- $revision $digest"

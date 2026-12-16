@@ -19,6 +19,8 @@ with tempfile.TemporaryDirectory(dir=dest) as scratch:
     with tarfile.open(work/"snapshot.tar","w") as package:
         package.add(work/"jobs.sqlite",arcname="jobs.sqlite")
         package.add("/etc/yoink/api.env",arcname="api.env")
+        if Path("/etc/yoink/port.json").exists():
+            package.add("/etc/yoink/port.json",arcname="port.json")
         package.add(root/"library/catalog.json",arcname="library.json")
     encrypted=work/"snapshot.cms"
     subprocess.run(["openssl","cms","-encrypt","-binary","-aes-256-cbc","-outform","DER","-in",str(work/"snapshot.tar"),"-out",str(encrypted),"/etc/yoink/backup-recipient.pem"],check=True)

@@ -14,7 +14,8 @@ parser.add_argument("--openssl",default="openssl")
 args=parser.parse_args()
 clear=subprocess.check_output([args.openssl,"cms","-decrypt","-binary","-inform","DER","-in",str(args.snapshot),"-inkey",str(args.key)])
 with tempfile.TemporaryDirectory(dir=args.key.parent) as scratch, tarfile.open(fileobj=io.BytesIO(clear)) as archive:
-    assert set(archive.getnames())=={"jobs.sqlite","api.env","library.json"}
+    names=set(archive.getnames())
+    assert {"jobs.sqlite","api.env","library.json"} <= names <= {"jobs.sqlite","api.env","library.json","port.json"}
     path=Path(scratch)/"jobs.sqlite"
     path.write_bytes(archive.extractfile("jobs.sqlite").read())
     db=sqlite3.connect(path)
