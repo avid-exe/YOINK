@@ -28,6 +28,10 @@ function resultCard(item,choice,state='ready'){
   const color=p.id==='tt'?'#ef2855':p.c||'#5271ff';
   thumb.style.background='linear-gradient(135deg,'+color+',color-mix(in srgb,'+color+' 46%,#10131c))';
   thumb.setAttribute('aria-hidden','true');
+  if(typeof item.poster==='string' && item.poster.startsWith('data:image/jpeg;base64,')){
+    const frame=element('img','media-poster');frame.src=item.poster;frame.alt='';
+    thumb.replaceChildren(frame);thumb.style.background='var(--sf)';
+  }
   if(item.duration)thumb.append(element('span','dur',elapsed(item.duration)));
   const body=element('div','rb'),meta=element('div','meta'),chips=element('div','chips'),actions=element('div','act');
   if(item.creator)meta.append(element('b','',item.creator));

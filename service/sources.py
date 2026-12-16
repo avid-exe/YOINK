@@ -19,5 +19,5 @@ def find(url,fetch=False):
         peer.connect("/run/yoink-source/catalog.sock")
         peer.sendall((url+"\n").encode())
         with peer.makefile("rb") as stream:
-            return json.loads(stream.read(8192)) or None
+            return json.loads(stream.read(96000)) or None
 

@@ -73,7 +73,8 @@
     "engines": [
       "yt-dlp",
       "gallery-dl",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "cdninstagram.com",
@@ -92,7 +93,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "gallery-dl",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -106,7 +108,8 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "fbcdn.net",
@@ -122,7 +125,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -137,7 +141,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "twimg.com"
@@ -155,7 +160,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -169,7 +175,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "redditmedia.com",
@@ -188,7 +195,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -202,7 +210,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "pinimg.com"
@@ -218,7 +227,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -231,7 +241,8 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "sndcdn.com",
@@ -246,7 +257,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -258,7 +270,8 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "vimeocdn.com"
@@ -273,7 +286,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -285,12 +299,14 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "ttvnw.net",
       "twitchcdn.net",
-      "jtvnw.net"
+      "jtvnw.net",
+      "d1ndex63qxojbr.cloudfront.net"
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
@@ -302,7 +318,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -315,7 +332,8 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "dmcdn.net"
@@ -330,7 +348,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -343,7 +362,8 @@
     "types": "VI",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "instagram.com",
@@ -362,7 +382,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -374,7 +395,8 @@
     "types": "VI",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "sc-cdn.net",
@@ -392,7 +414,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -405,7 +428,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "media.tumblr.com"
@@ -423,7 +447,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -435,7 +460,8 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "playback.live-video.net"
@@ -450,7 +476,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -462,7 +489,8 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "rumble.cloud"
@@ -477,7 +505,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -490,12 +519,14 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "bilivideo.com",
       "hdslb.com",
-      "bilivideo.cn"
+      "bilivideo.cn",
+      "upos-hz-mirrorakam.akamaized.net"
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
@@ -507,7 +538,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -519,7 +551,8 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "odycdn.com",
@@ -535,7 +568,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -550,7 +584,8 @@
     "engines": [
       "official-api",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [],
     "authentication": "Public links only; no account credentials",
@@ -564,7 +599,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -577,7 +613,8 @@
     "engines": [
       "official-api",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "streamablecdn.com"
@@ -593,7 +630,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -631,7 +669,8 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "bcbits.com"
@@ -645,7 +684,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -657,7 +697,8 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "audiomack.com"
@@ -671,7 +712,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -683,7 +725,8 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "mixcloud.co"
@@ -697,7 +740,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -709,7 +753,8 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "jamendo.com",
@@ -724,7 +769,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -737,9 +783,12 @@
     "engines": [
       "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
-    "cdn": [],
+    "cdn": [
+      "d11untcg2uthr3.cloudfront.net"
+    ],
     "authentication": "Public links only; no account credentials",
     "formats": [
       "mp3"
@@ -750,7 +799,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -762,10 +812,12 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
-      "hearthis.at"
+      "hearthis.at",
+      "hearthis.app"
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
@@ -776,7 +828,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -788,7 +841,8 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "freesound.org"
@@ -802,7 +856,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -815,7 +870,8 @@
     "engines": [
       "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "podbean.com",
@@ -831,7 +887,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -844,7 +901,8 @@
     "engines": [
       "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "spreaker.com"
@@ -859,7 +917,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -874,7 +933,8 @@
       "official-api",
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "bsky.network",
@@ -895,7 +955,8 @@
     "fallback": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -911,7 +972,8 @@
       "official-api",
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "mastodon.social"
@@ -930,7 +992,8 @@
     "fallback": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -944,10 +1007,12 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
-      "xhscdn.com"
+      "xhscdn.com",
+      "rednote.com"
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
@@ -962,7 +1027,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -974,7 +1040,8 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "douyinvod.com",
@@ -990,7 +1057,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1003,7 +1071,8 @@
     "types": "VAI",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "userapi.com",
@@ -1021,7 +1090,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1034,7 +1104,8 @@
     "types": "VI",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "sinaimg.cn",
@@ -1052,7 +1123,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1065,7 +1137,8 @@
     "types": "VAI",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "cdn-telegram.org",
@@ -1083,7 +1156,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1097,7 +1171,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "staticflickr.com"
@@ -1115,7 +1190,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1128,7 +1204,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "imgur.com"
@@ -1146,7 +1223,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1160,7 +1238,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "giphy.com",
@@ -1179,7 +1258,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1213,7 +1293,8 @@
     "types": "VI",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "licdn.com"
@@ -1230,7 +1311,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1243,7 +1325,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "9cache.com"
@@ -1261,7 +1344,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1273,7 +1357,8 @@
     "types": "V",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [],
     "authentication": "Public links only; no account credentials",
@@ -1286,7 +1371,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1298,7 +1384,8 @@
     "types": "V",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "dmc.nico",
@@ -1314,7 +1401,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1326,10 +1414,12 @@
     "types": "V",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
-      "d.tube"
+      "d.tube",
+      "api.steemit.com"
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
@@ -1341,7 +1431,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1353,7 +1444,8 @@
     "types": "V",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "bitchute.com"
@@ -1368,7 +1460,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1407,7 +1500,8 @@
     "types": "V",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "loomcdn.com"
@@ -1422,7 +1516,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1434,7 +1529,8 @@
     "types": "VA",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "ngfiles.com"
@@ -1449,7 +1545,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1461,7 +1558,8 @@
     "types": "V",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "medalcdn.com"
@@ -1476,7 +1574,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1488,7 +1587,8 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [],
     "authentication": "Public links only; no account credentials",
@@ -1500,7 +1600,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1512,7 +1613,8 @@
     "types": "A",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "audius.co"
@@ -1526,7 +1628,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1568,7 +1671,8 @@
     "engines": [
       "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "acast.com",
@@ -1584,7 +1688,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1595,13 +1700,16 @@
     ],
     "types": "A",
     "engines": [
+      "official-api",
       "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "mzstatic.com",
-      "apple.com"
+      "apple.com",
+      "itunes.apple.com"
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
@@ -1612,8 +1720,10 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
+      "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1626,7 +1736,8 @@
     "engines": [
       "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "npr.org",
@@ -1642,7 +1753,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1655,7 +1767,8 @@
     "engines": [
       "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "bbci.co.uk",
@@ -1671,7 +1784,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1687,14 +1801,16 @@
     "engines": [
       "rss",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "archive.org",
       "simplecast.com",
       "simplecastaudio.com",
       "buzzsprout.com",
-      "acast.com"
+      "acast.com",
+      "dts.podtrac.com"
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
@@ -1706,7 +1822,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1718,7 +1835,8 @@
     "types": "I",
     "engines": [
       "direct-http",
-      "public-page"
+      "public-page",
+      "page-media"
     ],
     "cdn": [
       "tenor.com"
@@ -1733,7 +1851,8 @@
     "last_live_test": null,
     "limitations": "Tenor API retired June 30, 2026. Existing public Tenor media URLs only; use GIPHY for a different GIF source.",
     "fallback": [
-      "public-page"
+      "public-page",
+      "page-media"
     ]
   },
   {
@@ -1746,7 +1865,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "vsco.co"
@@ -1762,7 +1882,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1775,7 +1896,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "wixmp.com",
@@ -1792,7 +1914,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1805,7 +1928,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "artstation.com"
@@ -1821,7 +1945,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1834,7 +1959,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "behance.net"
@@ -1850,7 +1976,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1863,7 +1990,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "pximg.net"
@@ -1879,7 +2007,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1892,7 +2021,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "500px.org"
@@ -1908,7 +2038,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1921,7 +2052,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "smugmug.com"
@@ -1937,7 +2069,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1951,7 +2084,8 @@
     "engines": [
       "gallery-dl",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "ibb.co"
@@ -1967,7 +2101,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -1979,7 +2114,8 @@
     "types": "V",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "tedcdn.com"
@@ -1994,7 +2130,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -2062,7 +2199,8 @@
     "types": "VAI",
     "engines": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "dropboxusercontent.com"
@@ -2079,7 +2217,8 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {
@@ -2092,7 +2231,8 @@
     "engines": [
       "official-api",
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ],
     "cdn": [
       "pixeldrain.net"
@@ -2110,7 +2250,8 @@
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
-      "direct-http"
+      "direct-http",
+      "page-media"
     ]
   },
   {

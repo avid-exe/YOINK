@@ -102,7 +102,7 @@ class API(BaseHTTPRequestHandler):
                 if not item:
                     return self.reply(422, {"error":"No eligible media found. Paste a public post, file or episode URL from the platform directory."})
                 if path == "/api/metadata":
-                    return self.reply(200,{k:item[k] for k in ("title","duration","height","width","kind","formats","source_bytes","creator") if k in item})
+                    return self.reply(200,{k:item[k] for k in ("title","duration","height","width","kind","formats","source_bytes","creator","poster") if k in item})
                 fmt, key = body.get("format"), body.get("request")
                 if fmt not in item["formats"] or not isinstance(key,str) or not re.fullmatch(r"[a-zA-Z0-9-]{16,64}",key):
                     raise ValueError()

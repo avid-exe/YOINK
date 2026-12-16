@@ -28,6 +28,9 @@ if [[ ! -s $base/library/catalog.json ]]; then
   PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$release/service" python3 "$release/ops/library.py"
   chgrp yoink "$base/library/"*
 fi
+touch "$base/library/catalog.lock"
+chown yoink-import:yoink "$base/library/catalog.lock"
+runuser -u yoink-import -- env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$release/service" python3 "$release/service/posters.py"
 install -m 0644 "$release/ops/yoink@.service" /etc/systemd/system/
 install -d /etc/systemd/system/yoink@worker.service.d
 printf '[Service]\nPrivateNetwork=true\nReadWritePaths=/data/yoink/outputs\n' >/etc/systemd/system/yoink@worker.service.d/isolation.conf

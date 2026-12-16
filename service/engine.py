@@ -82,8 +82,15 @@ class MediaTags(HTMLParser):
     def __init__(self):
         super().__init__()
         self.media=[]
+        self.sources=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag in {"audio","video","source"} and a.get("src"):
+            self.sources.append(a["src"])
+        if tag=="a" and "download" in a and a.get("href"):
+            self.sources.append(a["href"])
+        if tag=="meta" and a.get("property") in {"og:video","og:video:secure_url","og:audio","og:audio:secure_url"} and a.get("content"):
+            self.sources.append(a["content"])
         if tag=="meta" and a.get("property") in {"og:video:secure_url","og:video","og:image"} and a.get("content"):
             self.media.append(a["content"])
 
@@ -110,12 +117,14 @@ def adapter(mode,url,row,folder):
                 if node.tag=="enclosure" or node.get("rel")=="enclosure":
                     return media(urljoin(base,node.get("url") or node.get("href") or ""),folder,entry.findtext("title") or row["name"])
         raise ValueError()
-    if mode=="public-page":
+    if mode in {"public-page","page-media"}:
         raw,_,base=get(url,1_000_000)
         tags=MediaTags()
         tags.feed(raw.decode(errors="replace"))
-        if tags.media:
-            return media(urljoin(base,tags.media[0]),folder,row["name"])
+        urls=tags.media if mode=="public-page" else tags.sources
+        for source in urls[:3]:
+            try:return media(urljoin(base,source),folder,row["name"])
+            except (SourceError,OSError):continue
     if mode=="direct-http" and re.search(r"\.(?:mp4|mov|webm|m4a|mp3|ogg|wav|flac|jpe?g|png|webp|gif)$",urlsplit(url).path,re.I):
         return media(url,folder,row["name"])
     raise ValueError()
@@ -174,7 +183,11 @@ def perform(request):
         raise SourceError("This platform provides official links only.")
     folder=Path.cwd()
     reason=None
-    for mode in row["engines"]:
+    modes=list(row["engines"])
+    if "direct-http" in modes and re.search(r"\.(?:mp4|mov|m4a|mp3|ogg|wav|flac|webm|jpe?g|png|webp|gif)$",urlsplit(url).path,re.I):
+        modes.remove("direct-http")
+        modes.insert(0,"direct-http")
+    for mode in modes:
         try:
             with tempfile.TemporaryDirectory(dir=folder) as tmp:
                 path,title=adapter(mode,url,row,Path(tmp))

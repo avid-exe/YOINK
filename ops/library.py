@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from downloader import import_reviewed
 from store import LIMIT, MEDIA, SAMPLE
 from worker import probe
+from posters import add_poster
 
 def ingest(url,title):
     with tempfile.TemporaryDirectory(dir=MEDIA) as scratch:
@@ -38,6 +39,7 @@ def ingest(url,title):
             os.chmod(file,0o640)
             os.replace(file,MEDIA/name)
             os.chown(MEDIA/name,-1,MEDIA.stat().st_gid)
+            add_poster(MEDIA,entry)
             items[url]=entry
             updated=MEDIA/"catalog.next"
             updated.write_text(json.dumps(items))

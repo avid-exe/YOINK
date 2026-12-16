@@ -3,7 +3,7 @@ import json
 import re
 import time
 from platforms import SourceError
-from urllib.parse import quote,urlsplit
+from urllib.parse import quote,urlsplit,parse_qs
 
 def official_asset(provider,url,fetch):
     page=urlsplit(url)
@@ -11,6 +11,13 @@ def official_asset(provider,url,fetch):
     def api(endpoint):
         payload,_,_=fetch(endpoint,1_500_000)
         return json.loads(payload)
+    if provider=="applepod":
+        episode=parse_qs(page.query).get("i",[None])[0]
+        if episode and episode.isdigit():
+            data=api("https://itunes.apple.com/lookup?id="+episode+"&entity=podcastEpisode")
+            for item in data.get("results",[]):
+                if str(item.get("trackId"))==episode and item.get("episodeUrl"):
+                    return item["episodeUrl"],item.get("trackName","Podcast episode")
     if provider=="streamtape":
         match=re.match(r"/(?:v|e)/([A-Za-z0-9]+)",page.path)
         if match:

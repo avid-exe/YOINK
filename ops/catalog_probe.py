@@ -58,10 +58,11 @@ def child(row,url):
                     return {"result":"media-prefix" if prefix(urljoin(base,node.get("url"))) else "metadata","engine":mode}
             if mode=="direct-http" and prefix(url):
                 return {"result":"media-prefix","engine":mode}
-            if mode=="public-page":
+            if mode in {"public-page","page-media"}:
                 raw,_,base=get(url,1000000)
                 tags=MediaTags();tags.feed(raw.decode(errors="replace"))
-                if tags.media and prefix(urljoin(base,tags.media[0])):
+                media_urls=tags.media if mode=="public-page" else tags.sources
+                if media_urls and prefix(urljoin(base,media_urls[0])):
                     return {"result":"media-prefix","engine":mode}
             if mode=="official-api":
                 from adapters import official_asset

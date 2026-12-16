@@ -16,6 +16,7 @@ from PIL import Image
 from archive import DETAIL, MAX_MEDIA, lookup, read_https
 from store import ROOT, connect, now
 from worker import probe
+from posters import add_poster
 from downloader import download_selected
 
 CACHE=ROOT/"sources"
@@ -43,7 +44,12 @@ def acquire(url):
     media=CACHE/(key+".mp4")
     if meta.exists():
         os.utime(meta,None)
-        return json.loads(meta.read_text())
+        item=json.loads(meta.read_text())
+        if add_poster(CACHE,item):
+            temporary=meta.with_suffix(".metadata")
+            temporary.write_text(json.dumps(item))
+            temporary.replace(meta)
+        return item
     if len(list(CACHE.glob("*.json")))>=32 or shutil.disk_usage(CACHE).free<1024**3:
         raise ValueError()
     while recent_imports and time.monotonic()-recent_imports[0]>60:
@@ -74,6 +80,7 @@ def acquire(url):
             formats=["mp4"]+(["mp3"] if any(s["codec_type"]=="audio" for s in info["streams"]) else [])
             item=dict(url=url,file=media.name,source="archive",title=selected["title"],height=video["height"],duration=float(info["format"]["duration"]),formats=formats)
         tmp.replace(media)
+        add_poster(CACHE,item)
         tmp.write_text(json.dumps(item))
         tmp.replace(meta)
         return item
@@ -105,6 +112,7 @@ def import_platform(url,row,key):
         shutil.copyfile(source,tmp)
         tmp.replace(CACHE/name)
         item=dict(result,url=url,file=name,source="platform")
+        add_poster(CACHE,item)
         tmp.write_text(json.dumps(item))
         tmp.replace(CACHE/(key+".json"))
         return item
@@ -132,6 +140,10 @@ def resolve(url):
     if meta.is_file():
         item=json.loads(meta.read_text())
         if item.get("revision",0)>=3:
+            if add_poster(CACHE,item):
+                updated=meta.with_suffix(".metadata")
+                updated.write_text(json.dumps(item))
+                updated.replace(meta)
             os.utime(meta,None)
             return item
     if key in pending:
