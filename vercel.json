@@ -2,5 +2,6 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "public",
-  "rewrites": [{"source": "/(.*)", "destination": "/api/gateway"}]
+  "functions": {"api/gateway.mjs":{"includeFiles":"web/**"}},
+  "rewrites": [{"source": "/(.*)", "destination": "/api/gateway?route=$1"}]
 }

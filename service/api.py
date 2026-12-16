@@ -12,9 +12,13 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from sources import find
+from threading import BoundedSemaphore
+from archive import DETAIL
 from store import OUTPUT, ROOT, TTL, catalog, connect, initialize, now, public_job
 
 WEB = Path(__file__).resolve().parents[1] / "web"
+IMPORT_SLOT = BoundedSemaphore(1)
 GATEWAY = os.getenv("YOINK_GATEWAY_KEY")
 class API(BaseHTTPRequestHandler):
     server_version = "YOINK"
@@ -71,9 +75,17 @@ class API(BaseHTTPRequestHandler):
                 return self.reply(200 if ok else 503, {"service":"yoink","status":"ok" if ok else "starting"})
             if path in ("/api/metadata","/api/jobs") and self.command=="POST":
                 url = body.get("url")
-                item = catalog().get(url) if isinstance(url,str) else None
+                if isinstance(url,str) and DETAIL.fullmatch(url) and path == "/api/metadata":
+                    if not IMPORT_SLOT.acquire(blocking=False):
+                        return self.reply(429, {"error":"Another source is being checked. Try again shortly."})
+                    try:
+                        item = find(url,fetch=True)
+                    finally:
+                        IMPORT_SLOT.release()
+                else:
+                    item = find(url)
                 if not item:
-                    return self.reply(422, {"error":"This link is outside the approved media library."})
+                    return self.reply(422, {"error":"No eligible source. Try a small public-domain Internet Archive movie or a library link."})
                 if path == "/api/metadata":
                     return self.reply(200,{k:item[k] for k in ("title","duration","height","formats")})
                 fmt, key = body.get("format"), body.get("request")

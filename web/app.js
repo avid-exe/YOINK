@@ -34,7 +34,7 @@ function detect() {
   window.dispatchEvent(new Event('yoink-state'));
 }
 async function api(path,method='GET',body) {
-  const res=await fetch('/api/'+path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(12000)});
+  const res=await fetch('/api/'+path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(22000)});
   const data=await res.json().catch(()=>({}));
   if(!res.ok) throw Object.assign(new Error(data.error || 'The server may be waking. Try again shortly.'),{status:res.status});
   return data;

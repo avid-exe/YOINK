@@ -1,5 +1,8 @@
 import {timingSafeEqual,createHash} from 'node:crypto';
 
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+
 const digest=value=>createHash('sha256').update(value).digest();
 export default async function gateway(req,res) {
   res.setHeader('Cache-Control','private, no-store');
@@ -11,12 +14,18 @@ export default async function gateway(req,res) {
     res.setHeader('WWW-Authenticate','Basic realm="YOINK private preview"');
     return res.status(401).end('Private YOINK preview');
   }
-  const path=new URL(req.url,'https://localhost').pathname;
+  const path='/'+(req.query.route || '');
   if(!/^\/(?:index\.html|app\.js|favicon\.png|api\/(?:metadata|health|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?))?$/.test(path))
     return res.status(404).end();
   if(!['GET','POST','DELETE'].includes(req.method))return res.status(405).end();
   if(req.method!=='GET' && req.headers.origin!=='https://'+req.headers.host)return res.status(403).end();
   try {
+    const assets={'/':['index.html','text/html; charset=utf-8'],'/index.html':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','application/javascript'],'/favicon.png':['favicon.png','image/png']};
+    if(Object.hasOwn(assets,path) && req.method==='GET'){
+      const [file,type]=assets[path];
+      res.setHeader('Content-Type',type);
+      return res.status(200).send(await readFile(join(process.cwd(),'web',file)));
+    }
     const origin=new URL(process.env.BACKEND_URL);
     if(origin.protocol!=='https:'||origin.pathname!=='/'||origin.username||origin.password||origin.search||origin.hash)throw Error();
     const dest=new URL(path,origin);

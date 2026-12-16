@@ -34,10 +34,12 @@ def ingest(url,title):
                 return
             os.chmod(file,0o640)
             os.replace(file,MEDIA/name)
+            os.chown(MEDIA/name,-1,MEDIA.stat().st_gid)
             items[url]=entry
             updated=MEDIA/"catalog.next"
             updated.write_text(json.dumps(items))
             os.chmod(updated,0o640)
+            os.chown(updated,-1,MEDIA.stat().st_gid)
             os.replace(updated,catalog)
 if __name__=="__main__":
     p=argparse.ArgumentParser()

@@ -9,12 +9,13 @@ test -f "$release/web/index.html"
 exec 9>/run/lock/yoink-deploy
 flock -n 9
 getent group yoink >/dev/null || groupadd --system yoink
-for role in worker api; do
+for role in worker api source; do
   id "yoink-$role" >/dev/null 2>&1 || useradd --system -g yoink -M -s /usr/sbin/nologin "yoink-$role"
 done
 install -d -m 0750 -o root -g yoink "$base" "$base/library" "$base/releases"
 install -d -m 0770 -o yoink-worker -g yoink "$base/state"
 install -d -m 0750 -o yoink-worker -g yoink "$base/outputs"
+install -d -m 0750 -o yoink-source -g yoink "$base/sources"
 install -d -m 0700 /etc/yoink
 if [[ ! -f /etc/yoink/api.env ]]; then
   (umask 077; echo YOINK_BIND=0.0.0.0; echo YOINK_GATEWAY_KEY="$(openssl rand -hex 32)") >/etc/yoink/api.env
@@ -27,12 +28,17 @@ fi
 install -m 0644 "$release/ops/yoink@.service" /etc/systemd/system/
 install -d /etc/systemd/system/yoink@worker.service.d
 printf '[Service]\nPrivateNetwork=true\nReadWritePaths=/data/yoink/outputs\n' >/etc/systemd/system/yoink@worker.service.d/isolation.conf
+install -d /etc/systemd/system/yoink@source.service.d
+printf '[Service]\nRuntimeDirectory=yoink-source\nRuntimeDirectoryMode=0750\nReadWritePaths=\nReadWritePaths=/data/yoink/sources\nRestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK\n' >/etc/systemd/system/yoink@source.service.d/source.conf
 old=$(readlink "$base/current" || true)
 systemctl daemon-reload
-systemctl stop yoink@api yoink@worker
+systemctl stop yoink@api yoink@worker yoink@source
+touch "$base/state/jobs.sqlite"
+chown yoink-worker:yoink "$base/state/jobs.sqlite"
+find "$base/state" -maxdepth 1 -name 'jobs.sqlite*' -exec chmod 0660 {} +
 ln -sfn "$release" "$base/current.next"
 mv -Tf "$base/current.next" "$base/current"
-systemctl enable --now yoink@worker yoink@api
+systemctl enable --now yoink@worker yoink@api yoink@source
 for attempt in {1..15}; do
   if curl -fsS http://127.0.0.1:5100/api/health | jq -e '.status=="ok"' >/dev/null; then exit 0; fi
   sleep 1
@@ -40,7 +46,7 @@ done
 if [[ -n $old && $old != "$release" ]]; then
   ln -sfn "$old" "$base/current.next"
   mv -Tf "$base/current.next" "$base/current"
-  systemctl restart yoink@worker yoink@api
+  systemctl restart yoink@worker yoink@api yoink@source
 fi
 exit 1
 

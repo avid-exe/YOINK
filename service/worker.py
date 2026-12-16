@@ -6,6 +6,7 @@ import signal
 import subprocess
 import time
 from contextlib import closing
+from sources import find
 from store import LIMIT, MEDIA, OUTPUT, ROOT, TTL, catalog, connect, initialize, now
 
 stopping = False
@@ -17,7 +18,11 @@ def beat(db):
     db.execute("INSERT OR REPLACE INTO heartbeat VALUES(1,?)",(now(),))
 
 def probe(path):
-    data=json.loads(subprocess.check_output(["ffprobe","-v","error","-protocol_whitelist","file,pipe","-show_format","-show_streams","-of","json",str(path)],timeout=15))
+    if path.suffix==".partial":
+        with path.open("rb") as media:
+            data=json.loads(subprocess.check_output(["ffprobe","-v","error","-protocol_whitelist","pipe","-f","mov","-show_format","-show_streams","-of","json","pipe:0"],stdin=media,timeout=10,stderr=subprocess.DEVNULL))
+    else:
+        data=json.loads(subprocess.check_output(["ffprobe","-v","error","-protocol_whitelist","file,pipe","-show_format","-show_streams","-of","json",str(path)],timeout=15))
     duration=float(data["format"]["duration"])
     if not 0 < duration <= 900 or path.stat().st_size > LIMIT:
         raise ValueError("media limits")
@@ -26,8 +31,8 @@ def probe(path):
     return data
 
 def convert(db,row):
-    item=catalog()[row["url"]]
-    src=MEDIA/item["file"]
+    item=find(row["url"])
+    src=(ROOT/"sources" if item.get("source")=="archive" else MEDIA)/item["file"]
     fmt=row["format"]
     dest=OUTPUT/(row["id"]+"."+fmt)
     temp=OUTPUT/(row["id"]+".partial."+fmt)
