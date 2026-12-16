@@ -1,21 +1,11 @@
-import {timingSafeEqual,createHash} from 'node:crypto';
-
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
-const digest=value=>createHash('sha256').update(value).digest();
 export default async function gateway(req,res) {
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('X-Frame-Options','DENY');
   res.setHeader('Referrer-Policy','no-referrer');
-  res.setHeader('X-Robots-Tag','noindex');
   res.setHeader('X-Content-Type-Options','nosniff');
-  const pass=process.env.YOINK_PREVIEW_PASSWORD;
-  const expected='Basic '+Buffer.from('yoink:'+pass).toString('base64');
-  if(!pass || !timingSafeEqual(digest(req.headers.authorization||''),digest(expected))){
-    res.setHeader('WWW-Authenticate','Basic realm="YOINK private preview"');
-    return res.status(401).end('Private YOINK preview');
-  }
   const path='/'+(req.query.route || '');
   if(!/^\/(?:index\.html|app\.js|favicon\.png|api\/(?:metadata|health|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?))?$/.test(path))
     return res.status(404).end();
@@ -37,7 +27,7 @@ export default async function gateway(req,res) {
       body:req.method==='POST'?JSON.stringify(req.body):undefined
     });
     if(Number(response.headers.get('content-length'))>4_000_000){
-      return res.status(413).end('This file exceeds the hosted preview limit. Create it using the SSH preview.');
+      return res.status(413).end('This file exceeds the 4 MB hosted download limit. Choose a shorter clip or a smaller format.');
     }
     for(const key of ['content-type','set-cookie','content-disposition']){
       const value=response.headers.get(key);if(value)res.setHeader(key,value);

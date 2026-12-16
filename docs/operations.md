@@ -1,4 +1,4 @@
-# Private deployment
+# Production deployment
 
 The dedicated machine is named yoink and the guest hostname is instabox-yoink. The deployment scripts pin its provider ID. Debian 13 presents 4 CPUs, 7.8 GiB RAM, 4 GiB swap and a 20 GiB ext4 /data volume. /tmp is approximately 985 MiB tmpfs. The provider reported a 120-minute maximum for the inspected run. Never use a timer or health check to wake the machine. Pause, cooldown and manual stops can interrupt processing.
 
@@ -33,9 +33,9 @@ Run sudo bash /data/yoink/current/ops/status.sh for service state, worker heartb
 
 ## Owner access
 
-The hosted preview prompts for the username yoink and the generated password. Revoke access by rotating YOINK_PREVIEW_PASSWORD in Vercel and redeploying. Rotate the InstaBox private port token and update only the server-side Vercel setting. The workstation preview uses an SSH local forward bound to 127.0.0.1. Revoking the temporary login or suspending the machine can disconnect it.
+The hosted site is public. Each browser receives its own private job session. Rotate the InstaBox private port token and update only the server-side Vercel setting. The workstation preview uses an SSH local forward bound to 127.0.0.1. Revoking the temporary login or suspending the machine can disconnect it.
 
 ## Release limitations
 
-There is no anonymous intake. On-demand support is limited to reviewed providers and media classes. Hosted download size is limited by the gateway. The operator importer uses yt-dlp for explicitly reviewed links and depends on extractor compatibility. Do not pass user-submitted URLs to the operator importer. Routine host patching, off-site backup rotation, cold boot and provider-level lifecycle drills require operator scheduling.
+On-demand support is limited to reviewed providers and media classes. Hosted download size is limited by the gateway. The operator importer uses yt-dlp for explicitly reviewed links and depends on extractor compatibility. Do not pass user-submitted URLs to the operator importer. Routine host patching, off-site backup rotation, cold boot and provider-level lifecycle drills require operator scheduling.
 

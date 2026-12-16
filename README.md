@@ -1,8 +1,8 @@
 # YOINK!
 
-Paste an eligible link, inspect its media details, choose an output and download it. The private preview uses the original Sticky Blob artwork, platform tiles, light and dark themes, responsive controls and animated background.
+Paste an eligible link, inspect its media details, choose an output and download it. The public site uses the original Sticky Blob artwork, platform tiles, light and dark themes, responsive controls and animated background.
 
-**Hosted preview** — https://yoink-topaz.vercel.app  
+**Public site** — https://yoink-topaz.vercel.app  
 **Local SSH preview** — http://127.0.0.1:5173 while the operator tunnel is connected.
 
 ## Source support
@@ -19,7 +19,7 @@ The Archive clip “Animated Floating Spheres On Water” declares CC0 and allow
 
 ## Architecture
 
-The Vercel function authenticates private preview users, serves the frontend bundle, and calls the private HTTPS InstaBox port using two server-held credentials. Each browser gets an independent HttpOnly job-ownership cookie. The local tunnel connects to the same VM API. Python's HTTP and SQLite libraries keep the services small. The frontend uses the artifact's existing DOM and Canvas code. No frontend build or package installation is required.
+The Vercel function serves the frontend bundle, and calls the private HTTPS InstaBox port using two server-held credentials. Each browser gets an independent HttpOnly job-ownership cookie. The local tunnel connects to the same VM API. Python's HTTP and SQLite libraries keep the services small. The frontend uses the artifact's existing DOM and Canvas code. No frontend build or package installation is required.
 
 The API records jobs transactionally in SQLite WAL mode. The systemd worker holds an exclusive lock for its lifetime, recovers interrupted attempts on startup, converts inside a private network namespace, validates the result, and publishes it with an atomic rename. The serialized source service fetches provider metadata, validates licenses, pins HTTPS connections to verified public IPv4 addresses and rechecks redirect destinations. It stages bounded source files on the persistent disk. Data from the browser never becomes a shell command.
 
