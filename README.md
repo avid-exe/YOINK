@@ -37,7 +37,7 @@ python3 service/worker.py &
 PORT=5173 python3 service/api.py
 ```
 
-Open http://127.0.0.1:5173. This setup runs the sample and operator library. On-demand remote imports use the systemd source service described in the runbook. The shared workstation preview uses the VM services for all paths.
+Open http://127.0.0.1:5173. This setup runs the sample and operator library. On-demand remote imports use the systemd source service described in the runbook. The workstation preview serves the frontend locally and forwards API requests over SSH. Start it with `node ops/preview.mjs <temporary-InstaBox-login>`.
 
 ## Testing and operations
 
@@ -47,5 +47,5 @@ node --check web/app.js
 node --check api/gateway.mjs
 ```
 
-See [operations](docs/operations.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md). No license grant for the supplied brand artwork is assumed.
+See [release verification](docs/verification.md), [operations](docs/operations.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md). No license grant for the supplied brand artwork is assumed.
 
