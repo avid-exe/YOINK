@@ -33,7 +33,7 @@ def probe(path):
 
 def convert(db,row):
     item=find(row["url"])
-    src=(ROOT/"sources" if item.get("source") in {"archive","commons"} else MEDIA)/item["file"]
+    src=(ROOT/"sources" if item.get("source") in {"archive","commons","platform"} else MEDIA)/item["file"]
     fmt=row["format"]
     dest=OUTPUT/(row["id"]+"."+fmt)
     temp=OUTPUT/(row["id"]+".partial."+fmt)

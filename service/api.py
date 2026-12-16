@@ -13,10 +13,9 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-from commons import title_from_url
+from platforms import platform_for
 from sources import find
 from threading import BoundedSemaphore
-from archive import DETAIL
 from store import OUTPUT, ROOT, TTL, connect, initialize, now, public_job
 
 WEB = Path(__file__).resolve().parents[1] / "web"
@@ -78,7 +77,14 @@ class API(BaseHTTPRequestHandler):
                 return self.reply(200 if ok else 503, {"service":"yoink","status":"ok" if ok else "starting"})
             if path in ("/api/metadata","/api/jobs") and self.command=="POST":
                 url = body.get("url")
-                if isinstance(url,str) and (DETAIL.fullmatch(url) or title_from_url(url)) and path == "/api/metadata":
+                row_platform=platform_for(url)
+                if row_platform and not row_platform["types"]:
+                    if path=="/api/metadata":
+                        return self.reply(200,{"kind":"link","title":row_platform["name"],"official_url":url})
+                    return self.reply(422,{"error":"Use the official playback link for this platform."})
+                if row_platform and row_platform["id"] not in {"archive","wiki"} and body.get("permission") is not True:
+                    return self.reply(422,{"error":"Confirm you have permission to download this media."})
+                if row_platform and path == "/api/metadata":
                     if not IMPORT_SLOT.acquire(blocking=False):
                         return self.reply(429, {"error":"Another source is being checked. Try again shortly."})
                     try:
@@ -87,8 +93,14 @@ class API(BaseHTTPRequestHandler):
                         IMPORT_SLOT.release()
                 else:
                     item = find(url)
+                if item and item.get("pending"):
+                    return self.reply(202,{"pending":True})
+                if item and item.get("busy"):
+                    return self.reply(429,{"error":"The media importer is busy. Try again shortly."})
+                if item and item.get("error"):
+                    return self.reply(422,{"error":item["error"]})
                 if not item:
-                    return self.reply(422, {"error":"No eligible source. Try an eligible public-domain Internet Archive movie, Wikimedia Commons image, or approved library link."})
+                    return self.reply(422, {"error":"No eligible media found. Paste a public post, file or episode URL from the platform directory."})
                 if path == "/api/metadata":
                     return self.reply(200,{k:item[k] for k in ("title","duration","height","width","kind","formats") if k in item})
                 fmt, key = body.get("format"), body.get("request")

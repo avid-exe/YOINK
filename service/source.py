@@ -4,7 +4,11 @@ import hashlib
 import json
 import os
 import shutil
+import socket
 import socketserver
+from concurrent.futures import ThreadPoolExecutor
+from platforms import platform_for,SourceError
+from relay import outbound
 import time
 from pathlib import Path
 from commons import HOSTS, lookup_image, title_from_url
@@ -76,12 +80,75 @@ def acquire(url):
     finally:
         tmp.unlink(missing_ok=True)
 
+pool=ThreadPoolExecutor(max_workers=1)
+pending={}
+failures={}
+
+def import_platform(url,row,key):
+    with outbound(row["hosts"]+row["cdn"]),socket.socket(socket.AF_UNIX) as peer:
+        peer.settimeout(112)
+        peer.connect("/run/yoink-engine/jobs.sock")
+        peer.sendall((json.dumps({"url":url,"key":key})+"\n").encode())
+        with peer.makefile("rb") as stream:
+            result=json.loads(stream.read(8192))
+    if "error" in result:
+        raise SourceError(result["error"])
+    ext=result.pop("ext")
+    if ext not in {"png","mp4"}:
+        raise ValueError()
+    name=key+"."+ext
+    source=ROOT/"incoming"/key/("ready."+ext)
+    tmp=CACHE/(key+".partial")
+    try:
+        if source.is_symlink() or not source.is_file() or source.stat().st_size>32*1024*1024:
+            raise ValueError()
+        shutil.copyfile(source,tmp)
+        tmp.replace(CACHE/name)
+        item=dict(result,url=url,file=name,source="platform")
+        tmp.write_text(json.dumps(item))
+        tmp.replace(CACHE/(key+".json"))
+        return item
+    finally:
+        tmp.unlink(missing_ok=True)
+
+def resolve(url):
+    row=platform_for(url)
+    if not row or row["id"] in {"archive","wiki"}:
+        return acquire(url)
+    key=hashlib.sha256(url.encode()).hexdigest()
+    for job,future in list(pending.items()):
+        if future.done():
+            try:
+                future.result()
+            except Exception as error:
+                failures[job]=(time.monotonic(),str(error) if isinstance(error,SourceError) else "The provider could not prepare this media.")
+            del pending[job]
+    for job,(when,_) in list(failures.items()):
+        if time.monotonic()-when>90:
+            del failures[job]
+    if key in failures:
+        return {"error":failures[key][1]}
+    meta=CACHE/(key+".json")
+    if meta.is_file():
+        item=json.loads(meta.read_text())
+        os.utime(meta,None)
+        return item
+    if key in pending:
+        return {"pending":True}
+    while recent_imports and time.monotonic()-recent_imports[0]>60:
+        recent_imports.popleft()
+    if pending or len(recent_imports)>=10 or len(list(CACHE.glob("*.json")))>=32 or shutil.disk_usage(CACHE).free<1024**3:
+        return {"busy":True}
+    recent_imports.append(time.monotonic())
+    pending[key]=pool.submit(import_platform,url,row,key)
+    return {"pending":True}
+
 class Request(socketserver.StreamRequestHandler):
     def handle(self):
         self.connection.settimeout(5)
         try:
-            url=self.rfile.readline(1024).decode().strip()
-            data=acquire(url)
+            url=self.rfile.readline(4096).decode().strip()
+            data=resolve(url)
         except Exception:
             data={}
         try:

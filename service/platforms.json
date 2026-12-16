@@ -1,0 +1,2252 @@
+[
+  {
+    "id": "yt",
+    "name": "YouTube",
+    "hosts": [
+      "youtube.com",
+      "youtu.be",
+      "youtube-nocookie.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "googlevideo.com",
+      "ytimg.com",
+      "youtubei.googleapis.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "tt",
+    "name": "TikTok",
+    "hosts": [
+      "tiktok.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "tiktokcdn.com",
+      "tiktokcdn-eu.com",
+      "tiktokcdn-us.com",
+      "tiktokv.com",
+      "ibytedtos.com",
+      "musical.ly"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "ig",
+    "name": "Instagram",
+    "hosts": [
+      "instagram.com",
+      "instagr.am"
+    ],
+    "types": "VAI",
+    "engines": [
+      "yt-dlp",
+      "gallery-dl",
+      "direct-http"
+    ],
+    "cdn": [
+      "cdninstagram.com",
+      "fbcdn.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "gallery-dl",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "fb",
+    "name": "Facebook",
+    "hosts": [
+      "facebook.com",
+      "fb.watch",
+      "fb.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "fbcdn.net",
+      "fbsbx.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "x",
+    "name": "X / Twitter",
+    "hosts": [
+      "x.com",
+      "twitter.com",
+      "t.co"
+    ],
+    "types": "VAI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "twimg.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "rd",
+    "name": "Reddit",
+    "hosts": [
+      "reddit.com",
+      "redd.it"
+    ],
+    "types": "VI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "redditmedia.com",
+      "redditstatic.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "pn",
+    "name": "Pinterest",
+    "hosts": [
+      "pinterest.com",
+      "pin.it"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "pinimg.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "sc",
+    "name": "SoundCloud",
+    "hosts": [
+      "soundcloud.com",
+      "snd.sf"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "sndcdn.com",
+      "soundcloud.cloud"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "vm",
+    "name": "Vimeo",
+    "hosts": [
+      "vimeo.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "vimeocdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "tw",
+    "name": "Twitch",
+    "hosts": [
+      "twitch.tv"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "ttvnw.net",
+      "twitchcdn.net",
+      "jtvnw.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "dm",
+    "name": "Dailymotion",
+    "hosts": [
+      "dailymotion.com",
+      "dai.ly"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "dmcdn.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "th",
+    "name": "Threads",
+    "hosts": [
+      "threads.net",
+      "threads.com"
+    ],
+    "types": "VI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "instagram.com",
+      "cdninstagram.com",
+      "fbcdn.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "snap",
+    "name": "Snapchat",
+    "hosts": [
+      "snapchat.com"
+    ],
+    "types": "VI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "sc-cdn.net",
+      "snapchatusercontent.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "tumblr",
+    "name": "Tumblr",
+    "hosts": [
+      "tumblr.com"
+    ],
+    "types": "VAI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "media.tumblr.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "kick",
+    "name": "Kick",
+    "hosts": [
+      "kick.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "playback.live-video.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "rumble",
+    "name": "Rumble",
+    "hosts": [
+      "rumble.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "rumble.cloud"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "bili",
+    "name": "Bilibili",
+    "hosts": [
+      "bilibili.com",
+      "b23.tv"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "bilivideo.com",
+      "hdslb.com",
+      "bilivideo.cn"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "ody",
+    "name": "Odysee",
+    "hosts": [
+      "odysee.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "odycdn.com",
+      "lbry.tv"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "peer",
+    "name": "PeerTube",
+    "hosts": [
+      "peertube.tv",
+      "framatube.org",
+      "tilvids.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "stream",
+    "name": "Streamable",
+    "hosts": [
+      "streamable.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "streamablecdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "archive",
+    "name": "Internet Archive",
+    "hosts": [
+      "archive.org"
+    ],
+    "types": "VAI",
+    "engines": [
+      "archive-api"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "live-verified",
+    "last_live_test": "2026-12-16",
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "band",
+    "name": "Bandcamp",
+    "hosts": [
+      "bandcamp.com"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "bcbits.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "audio",
+    "name": "Audiomack",
+    "hosts": [
+      "audiomack.com"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "audiomack.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "mix",
+    "name": "Mixcloud",
+    "hosts": [
+      "mixcloud.com"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "mixcloud.co"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "jam",
+    "name": "Jamendo",
+    "hosts": [
+      "jamendo.com"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "jamendo.com",
+      "jamendo.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "boom",
+    "name": "AudioBoom",
+    "hosts": [
+      "audioboom.com"
+    ],
+    "types": "A",
+    "engines": [
+      "rss",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "hear",
+    "name": "HearThis.at",
+    "hosts": [
+      "hearthis.at"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "hearthis.at"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "free",
+    "name": "Freesound",
+    "hosts": [
+      "freesound.org"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "freesound.org"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "pod",
+    "name": "Podbean",
+    "hosts": [
+      "podbean.com"
+    ],
+    "types": "A",
+    "engines": [
+      "rss",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "podbean.com",
+      "podbean.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "spre",
+    "name": "Spreaker",
+    "hosts": [
+      "spreaker.com"
+    ],
+    "types": "A",
+    "engines": [
+      "rss",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "spreaker.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "blue",
+    "name": "Bluesky",
+    "hosts": [
+      "bsky.app",
+      "bsky.social"
+    ],
+    "types": "VI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "bsky.network",
+      "bsky.video",
+      "bsky.app"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "mast",
+    "name": "Mastodon",
+    "hosts": [
+      "mastodon.social",
+      "mastodon.online",
+      "mstdn.social"
+    ],
+    "types": "VI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "mastodon.social"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "red",
+    "name": "RedNote",
+    "hosts": [
+      "xiaohongshu.com",
+      "xhslink.com"
+    ],
+    "types": "VI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "xhscdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "dou",
+    "name": "Douyin",
+    "hosts": [
+      "douyin.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "douyinvod.com",
+      "byteimg.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "vk",
+    "name": "VK",
+    "hosts": [
+      "vk.com",
+      "vkvideo.ru"
+    ],
+    "types": "VAI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "userapi.com",
+      "vkuser.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "wei",
+    "name": "Weibo",
+    "hosts": [
+      "weibo.com",
+      "weibo.cn"
+    ],
+    "types": "VI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "sinaimg.cn",
+      "weibocdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "tele",
+    "name": "Telegram (public media)",
+    "hosts": [
+      "t.me",
+      "telegram.me"
+    ],
+    "types": "VAI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "cdn-telegram.org",
+      "telesco.pe"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "flick",
+    "name": "Flickr",
+    "hosts": [
+      "flickr.com",
+      "flic.kr"
+    ],
+    "types": "VI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "staticflickr.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "img",
+    "name": "Imgur",
+    "hosts": [
+      "imgur.com"
+    ],
+    "types": "VI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "imgur.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "giphy",
+    "name": "Giphy",
+    "hosts": [
+      "giphy.com",
+      "gph.is"
+    ],
+    "types": "VI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "giphy.com",
+      "giphyusercontent.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "hosts": [
+      "spotify.com",
+      "spotify.link"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "hosts": [
+      "linkedin.com"
+    ],
+    "types": "VI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "licdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "ninegag",
+    "name": "9GAG",
+    "hosts": [
+      "9gag.com"
+    ],
+    "types": "VI",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "9cache.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "coub",
+    "name": "Coub",
+    "hosts": [
+      "coub.com"
+    ],
+    "types": "V",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "niconico",
+    "name": "Niconico",
+    "hosts": [
+      "nicovideo.jp"
+    ],
+    "types": "V",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "dmc.nico",
+      "nicovideo.jp"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "dtube",
+    "name": "DTube",
+    "hosts": [
+      "d.tube"
+    ],
+    "types": "V",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "d.tube"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "bitchute",
+    "name": "BitChute",
+    "hosts": [
+      "bitchute.com"
+    ],
+    "types": "V",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "bitchute.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "streamtape",
+    "name": "Streamtape",
+    "hosts": [
+      "streamtape.com"
+    ],
+    "types": "V",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "loom",
+    "name": "Loom",
+    "hosts": [
+      "loom.com"
+    ],
+    "types": "V",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "loomcdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "newgrounds",
+    "name": "Newgrounds",
+    "hosts": [
+      "newgrounds.com"
+    ],
+    "types": "VA",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "ngfiles.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "medal",
+    "name": "Medal.tv",
+    "hosts": [
+      "medal.tv"
+    ],
+    "types": "V",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "medalcdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "reverb",
+    "name": "ReverbNation",
+    "hosts": [
+      "reverbnation.com"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "audius",
+    "name": "Audius",
+    "hosts": [
+      "audius.co"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "audius.co"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "ytmusic",
+    "name": "YouTube Music",
+    "hosts": [
+      "music.youtube.com"
+    ],
+    "types": "A",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "youtube.com",
+      "googlevideo.com",
+      "ytimg.com",
+      "youtubei.googleapis.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "acast",
+    "name": "Acast",
+    "hosts": [
+      "acast.com"
+    ],
+    "types": "A",
+    "engines": [
+      "rss",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "acast.com",
+      "acastcdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "applepod",
+    "name": "Apple Podcasts",
+    "hosts": [
+      "podcasts.apple.com"
+    ],
+    "types": "A",
+    "engines": [
+      "rss",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "mzstatic.com",
+      "apple.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "npr",
+    "name": "NPR",
+    "hosts": [
+      "npr.org"
+    ],
+    "types": "A",
+    "engines": [
+      "rss",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "npr.org",
+      "pdst.fm"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "bbc",
+    "name": "BBC Sounds",
+    "hosts": [
+      "bbc.co.uk"
+    ],
+    "types": "A",
+    "engines": [
+      "rss",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "bbci.co.uk",
+      "bbc.co.uk"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "rss",
+    "name": "RSS feeds",
+    "hosts": [
+      "feeds.acast.com",
+      "feeds.simplecast.com",
+      "feeds.buzzsprout.com",
+      "archive.org"
+    ],
+    "types": "A",
+    "engines": [
+      "rss",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "archive.org",
+      "simplecast.com",
+      "simplecastaudio.com",
+      "buzzsprout.com",
+      "acast.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp3"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "tenor",
+    "name": "Tenor",
+    "hosts": [
+      "tenor.com"
+    ],
+    "types": "I",
+    "engines": [
+      "direct-http",
+      "public-page"
+    ],
+    "cdn": [
+      "tenor.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Tenor API retired June 30, 2026. Existing public Tenor media URLs only; use GIPHY for a different GIF source.",
+    "fallback": [
+      "public-page"
+    ]
+  },
+  {
+    "id": "vsco",
+    "name": "VSCO",
+    "hosts": [
+      "vsco.co"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "vsco.co"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "deviant",
+    "name": "DeviantArt",
+    "hosts": [
+      "deviantart.com"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "wixmp.com",
+      "deviantart.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "artstation",
+    "name": "ArtStation",
+    "hosts": [
+      "artstation.com"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "artstation.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "behance",
+    "name": "Behance",
+    "hosts": [
+      "behance.net"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "behance.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "pixiv",
+    "name": "Pixiv",
+    "hosts": [
+      "pixiv.net"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "pximg.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "fivepx",
+    "name": "500px",
+    "hosts": [
+      "500px.com"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "500px.org"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "smug",
+    "name": "SmugMug",
+    "hosts": [
+      "smugmug.com"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "smugmug.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "imgbb",
+    "name": "ImgBB",
+    "hosts": [
+      "imgbb.com",
+      "ibb.co"
+    ],
+    "types": "I",
+    "engines": [
+      "gallery-dl",
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "ibb.co"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "yt-dlp",
+      "direct-http"
+    ]
+  },
+  {
+    "id": "ted",
+    "name": "TED",
+    "hosts": [
+      "ted.com"
+    ],
+    "types": "V",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "tedcdn.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "wiki",
+    "name": "Wikimedia Commons",
+    "hosts": [
+      "commons.wikimedia.org"
+    ],
+    "types": "VAI",
+    "engines": [
+      "mediawiki-api"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "live-verified",
+    "last_live_test": "2026-12-16",
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "drive",
+    "name": "Google Drive",
+    "hosts": [
+      "drive.google.com"
+    ],
+    "types": "VAI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "googleusercontent.com",
+      "usercontent.google.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "hosts": [
+      "dropbox.com"
+    ],
+    "types": "VAI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "dropboxusercontent.com"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "pixel",
+    "name": "Pixeldrain",
+    "hosts": [
+      "pixeldrain.com"
+    ],
+    "types": "VAI",
+    "engines": [
+      "yt-dlp",
+      "direct-http"
+    ],
+    "cdn": [
+      "pixeldrain.net"
+    ],
+    "authentication": "Public links only; no account credentials",
+    "formats": [
+      "mp4",
+      "mp3",
+      "png",
+      "jpg"
+    ],
+    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "status": "unverified",
+    "last_live_test": null,
+    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "fallback": [
+      "direct-http"
+    ]
+  },
+  {
+    "id": "applemusic",
+    "name": "Apple Music",
+    "hosts": [
+      "music.apple.com"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "deezer",
+    "name": "Deezer",
+    "hosts": [
+      "deezer.com"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "tidal",
+    "name": "TIDAL",
+    "hosts": [
+      "tidal.com"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "amazonmusic",
+    "name": "Amazon Music",
+    "hosts": [
+      "music.amazon.com"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "boomplay",
+    "name": "Boomplay",
+    "hosts": [
+      "boomplay.com"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "anghami",
+    "name": "Anghami",
+    "hosts": [
+      "anghami.com"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "shazam",
+    "name": "Shazam",
+    "hosts": [
+      "shazam.com"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  },
+  {
+    "id": "lastfm",
+    "name": "Last.fm",
+    "hosts": [
+      "last.fm"
+    ],
+    "types": "",
+    "engines": [
+      "official-link"
+    ],
+    "cdn": [],
+    "authentication": "Public links only; no account credentials",
+    "formats": [],
+    "quality": "Provider playback",
+    "status": "link",
+    "last_live_test": null,
+    "limitations": "Opens the provider for authorized playback.",
+    "fallback": [
+      "official-link"
+    ]
+  }
+]
