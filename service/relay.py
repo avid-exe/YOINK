@@ -10,7 +10,7 @@ import time
 from contextlib import contextmanager
 from platforms import matches
 
-SOCKET="/run/yoink-source/egress.sock"
+SOCKET=os.environ.get("YOINK_EGRESS_SOCKET","/run/yoink-source/egress.sock")
 PROXY_PORT=18971
 
 def exchange(left,right,deadline,charge):
@@ -60,11 +60,11 @@ class Broker(socketserver.ThreadingUnixStreamServer):
             return self.remaining>=0 and time.monotonic()<self.deadline
 
 @contextmanager
-def outbound(domains):
-    if os.path.exists(SOCKET):
-        os.unlink(SOCKET)
-    with Broker(SOCKET,Egress) as server:
-        os.chmod(SOCKET,0o660)
+def outbound(domains,path=SOCKET):
+    if os.path.exists(path):
+        os.unlink(path)
+    with Broker(path,Egress) as server:
+        os.chmod(path,0o660)
         server.domains=domains
         server.deadline=time.monotonic()+110
         server.lock=threading.Lock()

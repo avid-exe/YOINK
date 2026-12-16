@@ -1,0 +1,314 @@
+{
+  "yt": {
+    "url": "https://youtu.be/RYrc0OwNi7A",
+    "origin": "user-supplied"
+  },
+  "ytmusic": {
+    "url": "https://music.youtube.com/watch?v=MgNrAu2pzNs",
+    "origin": "yt-dlp extractor test"
+  },
+  "acast": {
+    "url": "https://shows.acast.com/sparpodcast/episodes/2.raggarmordet-rosterurdetforflutna",
+    "origin": "yt-dlp extractor test"
+  },
+  "applepod": {
+    "url": "https://podcasts.apple.com/us/podcast/urbana-podcast-724-by-david-penn/id1531349107?i=1000748574256",
+    "origin": "yt-dlp extractor test"
+  },
+  "archive": {
+    "url": "https://archive.org/details/animated-floating-spheres-on-water",
+    "origin": "public sample"
+  },
+  "boom": {
+    "url": "https://audioboom.com/posts/8128496.mp3",
+    "origin": "yt-dlp extractor test"
+  },
+  "audio": {
+    "url": "https://www.audiomack.com/album/flytunezcom/tha-tour-part-2-mixtape",
+    "origin": "yt-dlp extractor test"
+  },
+  "audius": {
+    "url": "https://audius.co/test_acc/t%D0%B5%D0%B5%D0%B5est-1.%5E_%7B%7D/%22%3C%3E.%E2%84%96~%60-198631",
+    "origin": "yt-dlp extractor test"
+  },
+  "bbc": {
+    "url": "https://www.bbc.co.uk/news/science-environment-33661876",
+    "origin": "yt-dlp extractor test"
+  },
+  "band": {
+    "url": "https://relapsealumni.bandcamp.com/track/hail-to-fire",
+    "origin": "yt-dlp extractor test"
+  },
+  "bili": {
+    "url": "https://www.bilibili.com/video/av114868162141203",
+    "origin": "yt-dlp extractor test"
+  },
+  "bitchute": {
+    "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
+    "origin": "yt-dlp extractor test"
+  },
+  "blue": {
+    "url": "https://bsky.app/profile/endshark.bsky.social/post/3jzxjkcemae2m",
+    "origin": "yt-dlp extractor test"
+  },
+  "coub": {
+    "url": "https://coub.com/view/5u5n1",
+    "origin": "yt-dlp extractor test"
+  },
+  "dm": {
+    "url": "https://www.dailymotion.com/video/x5kesuj_office-christmas-party-review-jason-bateman-olivia-munn-t-j-miller_news",
+    "origin": "yt-dlp extractor test"
+  },
+  "dou": {
+    "url": "https://www.douyin.com/video/6963263655114722595",
+    "origin": "yt-dlp extractor test"
+  },
+  "dropbox": {
+    "url": "https://www.dropbox.com/s/nelirfsxnmcfbfh/youtube-dl%20test%20video%20%27%C3%A4%22BaW_jenozKc.mp4?dl=0",
+    "origin": "yt-dlp extractor test"
+  },
+  "fb": {
+    "url": "https://www.facebook.com/100033620354545/videos/106560053808006/",
+    "origin": "yt-dlp extractor test"
+  },
+  "drive": {
+    "url": "https://drive.google.com/file/d/1Prvv9-mtDDfN_gkJgtt1OFvIULK8c3Ev/view",
+    "origin": "yt-dlp extractor test"
+  },
+  "hear": {
+    "url": "https://hearthis.at/moofi/dr-kreep",
+    "origin": "yt-dlp extractor test"
+  },
+  "img": {
+    "url": "https://i.imgur.com/jxBXAMC.gifv",
+    "origin": "yt-dlp extractor test"
+  },
+  "ig": {
+    "url": "https://www.instagram.com/reel/Chunk8-jurw/",
+    "origin": "public sample"
+  },
+  "jam": {
+    "url": "https://www.jamendo.com/track/196219/stories-from-emona-i",
+    "origin": "yt-dlp extractor test"
+  },
+  "kick": {
+    "url": "https://kick.com/spreen/clips/clip_01J8RGZRKHXHXXKJEHGRM932A5",
+    "origin": "yt-dlp extractor test"
+  },
+  "ody": {
+    "url": "https://odysee.com/@gardeningincanada:b/plants-i-will-never-grow-again.-the:e",
+    "origin": "yt-dlp extractor test"
+  },
+  "linkedin": {
+    "url": "https://www.linkedin.com/events/7084656651378536448/comments/",
+    "origin": "yt-dlp extractor test"
+  },
+  "loom": {
+    "url": "https://www.loom.com/share/c43a642f815f4378b6f80a889bb73d8d",
+    "origin": "yt-dlp extractor test"
+  },
+  "medal": {
+    "url": "https://medal.tv/games/cod-cold-war/clips/2um24TWdty0NA",
+    "origin": "yt-dlp extractor test"
+  },
+  "mix": {
+    "url": "https://www.mixcloud.com/gillespeterson/caribou-7-inch-vinyl-mix-chat/",
+    "origin": "yt-dlp extractor test"
+  },
+  "newgrounds": {
+    "url": "https://www.newgrounds.com/audio/listen/549479",
+    "origin": "yt-dlp extractor test"
+  },
+  "niconico": {
+    "url": "https://www.nicovideo.jp/shorts/ss46441082",
+    "origin": "yt-dlp extractor test"
+  },
+  "ninegag": {
+    "url": "https://9gag.com/gag/ajgp66G",
+    "origin": "yt-dlp extractor test"
+  },
+  "npr": {
+    "url": "https://www.npr.org/2022/03/15/1084896560/bonobo-tiny-desk-home-concert",
+    "origin": "yt-dlp extractor test"
+  },
+  "peer": {
+    "url": "https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d",
+    "origin": "yt-dlp extractor test"
+  },
+  "pn": {
+    "url": "https://pinterest.com/pin/dive-into-serenity-blue-lagoon-pedi-nails-for-a-tranquil-and-refreshing-spa-experience-video-in-2024--2885187256207927",
+    "origin": "yt-dlp extractor test"
+  },
+  "rd": {
+    "url": "https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/",
+    "origin": "yt-dlp extractor test"
+  },
+  "reverb": {
+    "url": "https://www.reverbnation.com/alkilados/song/16965047-mona-lisa",
+    "origin": "yt-dlp extractor test"
+  },
+  "rumble": {
+    "url": "https://rumble.com/vdmum1-moose-the-dog-helps-girls-dig-a-snow-fort.html",
+    "origin": "yt-dlp extractor test"
+  },
+  "snap": {
+    "url": "https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYWtidGhudGZpAX1TKn0JAX1TKnXJAAAAAA",
+    "origin": "yt-dlp extractor test"
+  },
+  "sc": {
+    "url": "https://soundcloud.com/jaimemf/youtube-dl-test-video-a-y-baw/s-8Pjrp",
+    "origin": "yt-dlp extractor test"
+  },
+  "spre": {
+    "url": "https://www.spreaker.com/episode/grunge-music-origins-the-raw-sound-that-defined-a-generation--60269615",
+    "origin": "yt-dlp extractor test"
+  },
+  "stream": {
+    "url": "https://streamable.com/moo",
+    "origin": "yt-dlp extractor test"
+  },
+  "ted": {
+    "url": "https://embed.ted.com/talks/janet_stovall_how_to_get_serious_about_diversity_and_inclusion_in_the_workplace",
+    "origin": "yt-dlp extractor test"
+  },
+  "tele": {
+    "url": "https://t.me/vorposte/29342?single",
+    "origin": "yt-dlp extractor test"
+  },
+  "tt": {
+    "url": "https://www.tiktok.com/@spxdervfx/video/7717053839777598734",
+    "origin": "user-supplied"
+  },
+  "tumblr": {
+    "url": "https://maskofthedragon.tumblr.com/post/626907179849564160/mona-talking-in-english",
+    "origin": "yt-dlp extractor test"
+  },
+  "tw": {
+    "url": "https://clips.twitch.tv/FaintLightGullWholeWheat",
+    "origin": "yt-dlp extractor test"
+  },
+  "x": {
+    "url": "https://twitter.com/captainamerica/status/719944021058060289",
+    "origin": "yt-dlp extractor test"
+  },
+  "vk": {
+    "url": "https://vk.com/video205387401_165548505",
+    "origin": "yt-dlp extractor test"
+  },
+  "vm": {
+    "url": "https://vimeo.com/68375962",
+    "origin": "yt-dlp extractor test"
+  },
+  "wei": {
+    "url": "https://m.weibo.cn/status/4189191225395228",
+    "origin": "yt-dlp extractor test"
+  },
+  "wiki": {
+    "url": "https://commons.wikimedia.org/wiki/File:Example.jpg",
+    "origin": "public sample"
+  },
+  "red": {
+    "url": "https://www.xiaohongshu.com/discovery/item/674051740000000007027a15?xsec_token=CBgeL8Dxd1ZWBhwqRd568gAZ_iwG-9JIf9tnApNmteU2E=",
+    "origin": "yt-dlp extractor test"
+  },
+  "artstation": {
+    "url": "https://www.artstation.com/artwork/LQVJr",
+    "origin": "gallery-dl result fixture"
+  },
+  "behance": {
+    "url": "https://www.behance.net/gallery/17386197/A-Short-Story",
+    "origin": "gallery-dl result fixture"
+  },
+  "deviant": {
+    "url": "https://www.deviantart.com/shimoda7/gallery/scraps",
+    "origin": "gallery-dl result fixture"
+  },
+  "fivepx": {
+    "url": "https://500px.com/photo/222049255/queen-of-coasts",
+    "origin": "gallery-dl result fixture"
+  },
+  "flick": {
+    "url": "https://www.flickr.com/photos/departingyyz/16089302239",
+    "origin": "gallery-dl result fixture"
+  },
+  "imgbb": {
+    "url": "https://ibb.co/album/i5PggF",
+    "origin": "gallery-dl result fixture"
+  },
+  "mast": {
+    "url": "https://mastodon.social/@Gargron/109448414452724727",
+    "origin": "public provider sample"
+  },
+  "pixiv": {
+    "url": "https://www.pixiv.net/en/users/173530/artworks/%E6%89%8B%E3%81%B6%E3%82%8D",
+    "origin": "gallery-dl result fixture"
+  },
+  "smug": {
+    "url": "https://www.smugmug.com/gallery/n-GLCjnD/",
+    "origin": "gallery-dl result fixture"
+  },
+  "tenor": {
+    "url": "https://tenor.com/view/moving-gif-8525772382434057283",
+    "origin": "public provider sample"
+  },
+  "vsco": {
+    "url": "https://vsco.co/erenyildiz/media/5d34b93ef632433030707ce2",
+    "origin": "gallery-dl result fixture"
+  },
+  "rss": {
+    "url": "https://feeds.simplecast.com/54nAGcIl",
+    "origin": "public sample"
+  },
+  "giphy": {
+    "url": "https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif",
+    "origin": "public sample"
+  },
+  "spotify": {
+    "url": "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC",
+    "origin": "public sample"
+  },
+  "applemusic": {
+    "url": "https://music.apple.com/us/artist/daft-punk/5468295",
+    "origin": "public sample"
+  },
+  "deezer": {
+    "url": "https://www.deezer.com/track/3135556",
+    "origin": "public sample"
+  },
+  "tidal": {
+    "url": "https://tidal.com/browse/artist/1557",
+    "origin": "public sample"
+  },
+  "amazonmusic": {
+    "url": "https://music.amazon.com/search/Daft+Punk",
+    "origin": "public sample"
+  },
+  "boomplay": {
+    "url": "https://www.boomplay.com/search/Daft%20Punk",
+    "origin": "public sample"
+  },
+  "anghami": {
+    "url": "https://play.anghami.com/search/Daft%20Punk",
+    "origin": "public sample"
+  },
+  "shazam": {
+    "url": "https://www.shazam.com/search/Daft%20Punk",
+    "origin": "public sample"
+  },
+  "lastfm": {
+    "url": "https://www.last.fm/music/Daft+Punk",
+    "origin": "public sample"
+  },
+  "free": {
+    "url": "https://freesound.org/people/InspectorJ/sounds/411642/",
+    "origin": "public provider sample"
+  },
+  "pod": {
+    "url": "https://feed.podbean.com/nasainterns/feed.xml",
+    "origin": "public provider sample"
+  },
+  "pixel": {
+    "url": "https://pixeldrain.com/u/765ijw9i",
+    "origin": "public provider sample"
+  }
+}

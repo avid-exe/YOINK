@@ -23,13 +23,13 @@ export default async function gateway(req,res) {
     const dest=new URL(path,origin);
     const response=await fetch(dest,{
       method:req.method,redirect:'error',signal:AbortSignal.timeout(18000),
-      headers:{Authorization:'Bearer '+process.env.YOINK_PORT_TOKEN,'X-Yoink-Key':process.env.YOINK_GATEWAY_KEY,Cookie:req.headers.cookie||'','Content-Type':'application/json'},
+      headers:{Authorization:'Bearer '+process.env.YOINK_PORT_TOKEN,'X-Yoink-Key':process.env.YOINK_GATEWAY_KEY,Cookie:req.headers.cookie||'',...(req.headers.range && path.endsWith('/file')?{Range:req.headers.range}:{}),'Content-Type':'application/json'},
       body:req.method==='POST'?JSON.stringify(req.body):undefined
     });
     if(Number(response.headers.get('content-length'))>4_000_000){
       return res.status(413).end('This file exceeds the 4 MB hosted download limit. Choose a shorter clip or a smaller format.');
     }
-    for(const key of ['content-type','set-cookie','content-disposition']){
+    for(const key of ['content-type','set-cookie','content-disposition','content-range','accept-ranges']){
       const value=response.headers.get(key);if(value)res.setHeader(key,value);
     }
     res.status(response.status).send(Buffer.from(await response.arrayBuffer()));

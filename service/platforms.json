@@ -545,6 +545,7 @@
     ],
     "types": "VA",
     "engines": [
+      "official-api",
       "yt-dlp",
       "direct-http"
     ],
@@ -559,6 +560,7 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
+      "yt-dlp",
       "direct-http"
     ]
   },
@@ -570,6 +572,7 @@
     ],
     "types": "VA",
     "engines": [
+      "official-api",
       "yt-dlp",
       "direct-http"
     ],
@@ -586,6 +589,7 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
+      "yt-dlp",
       "direct-http"
     ]
   },
@@ -864,6 +868,7 @@
     ],
     "types": "VI",
     "engines": [
+      "official-api",
       "gallery-dl",
       "yt-dlp",
       "direct-http"
@@ -884,6 +889,7 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
+      "gallery-dl",
       "yt-dlp",
       "direct-http"
     ]
@@ -898,6 +904,7 @@
     ],
     "types": "VI",
     "engines": [
+      "official-api",
       "gallery-dl",
       "yt-dlp",
       "direct-http"
@@ -916,6 +923,7 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
+      "gallery-dl",
       "yt-dlp",
       "direct-http"
     ]
@@ -2060,6 +2068,7 @@
     ],
     "types": "VAI",
     "engines": [
+      "official-api",
       "yt-dlp",
       "direct-http"
     ],
@@ -2078,6 +2087,7 @@
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
+      "yt-dlp",
       "direct-http"
     ]
   },

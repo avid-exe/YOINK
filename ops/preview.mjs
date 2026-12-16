@@ -37,7 +37,7 @@ const server=http.createServer(async(req,res)=>{
   }
   connect();
   const upstream=http.request({hostname:'127.0.0.1',port:tunnelPort,path,method:req.method,headers:{
-    host:'127.0.0.1:5100',cookie:req.headers.cookie||'','content-type':'application/json','content-length':req.headers['content-length']||0
+    host:'127.0.0.1:5100',cookie:req.headers.cookie||'',...(req.headers.range?{range:req.headers.range}:{}),'content-type':'application/json','content-length':req.headers['content-length']||0
   }},response=>{
     res.writeHead(response.statusCode,response.headers);
     response.pipe(res);

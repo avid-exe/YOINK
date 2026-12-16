@@ -26,6 +26,8 @@ function detect() {
   let host='';
   try { host=new URL(input.value).hostname.toLowerCase(); } catch {}
   S.p=PL.find(p=>p.h.some(h=>host===h || host.endsWith('.'+h))) || (input.value===sample?{id:'sample',n:'YOINK library',c:'#5271ff'}:null);
+  $('#permission-row').hidden=!S.p?.t || S.p.h?.some(h=>h==='archive.org'||h.includes('wikimedia.org'));
+  $('#permission').checked=false;
   S.st='idle';
   $('#lead').innerHTML=ic('link');
   $('#badge').textContent=S.p?S.p.n+' detected':'Auto Detect';
@@ -48,6 +50,24 @@ async function watch(id,seq) {
       if(seq!==generation)return;
       if(j.state==='completed'){
         const panel=status('Your file is ready.','completed');
+        if(j.output_bytes>3_900_000){
+          button(panel,'Download '+j.format.toUpperCase(),async event=>{
+            const b=event.currentTarget; b.disabled=true;
+            try{
+              const parts=[],size=3*1024*1024;
+              for(let start=0;start<j.output_bytes;start+=size){
+                const end=Math.min(start+size,j.output_bytes)-1;
+                b.textContent='Downloading '+Math.floor(100*start/j.output_bytes)+'%';
+                const r=await fetch('/api/jobs/'+id+'/file',{headers:{Range:'bytes='+start+'-'+end},signal:AbortSignal.timeout(25000)});
+                if(r.status!==206 || r.headers.get('content-range')!=='bytes '+start+'-'+end+'/'+j.output_bytes)throw Error();
+                const part=await r.blob();if(part.size!==end-start+1)throw Error();parts.push(part);
+              }
+              const file=URL.createObjectURL(new Blob(parts,{type:parts[0].type}));
+              const a=document.createElement('a');a.href=file;a.download='yoink.'+j.format;a.click();setTimeout(()=>URL.revokeObjectURL(file),60000);
+            }catch{toast('Download interrupted. Please retry.')}
+            finally{b.disabled=false;b.textContent='Download '+j.format.toUpperCase()}
+          });return;
+        }
         const link=document.createElement('a'); link.className='btn pri'; link.href='/api/jobs/'+id+'/file';
         link.download='yoink.'+j.format; link.textContent='Download '+j.format.toUpperCase(); panel.append(link); return;
       }
@@ -70,9 +90,20 @@ async function inspect() {
   if(!url){input.focus();return}
   status('Reading media details…','retrieving');
   try {
-    const item=await api('metadata','POST',{url});
+    const permission=$('#permission').checked;
+    if(!$('#permission-row').hidden && !permission){status('Confirm permission below the link field to continue.');$('#permission').focus();return}
+    let item;
+    do {
+      item=await api('metadata','POST',{url,permission});
+      if(seq!==generation)return;
+      if(item.pending){status('Preparing media from the provider…','retrieving');await pause(1800)}
+    } while(item.pending && seq===generation);
+    if(item.kind==='link'){
+      const panel=status('Listen on '+item.title);
+      const link=document.createElement('a');link.className='btn pri';link.href=item.official_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open '+item.title;panel.append(link);return;
+    }
     if(seq!==generation)return;
-    const panel=status(item.title+' · '+item.height+'p · '+Math.round(item.duration)+'s','ready');
+    const panel=status([item.title,item.kind==='image'?item.width+' × '+item.height:item.height?item.height+'p':'Audio',item.duration?Math.round(item.duration)+'s':''].filter(Boolean).join(' · '),'ready');
     const format=document.createElement('select'); format.className='btn';format.setAttribute('aria-label','Output format');
     for(const f of item.formats)format.add(new Option(f.toUpperCase(),f));
     panel.append(format);
@@ -81,7 +112,7 @@ async function inspect() {
     options.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap';
     panel.append(options);
     const quality=document.createElement('select');quality.className='btn';quality.setAttribute('aria-label','Video quality');
-    quality.add(new Option('Source � '+item.height+'p','0'));
+    quality.add(new Option('Source · '+item.height+'p','0'));
     for(const h of [480,360,180].filter(h=>h<item.height))quality.add(new Option(h+'p',String(h)));
     const toggle=document.createElement('input');toggle.type='checkbox';
     const trimLabel=document.createElement('label');trimLabel.append(toggle,' Trim');
@@ -103,7 +134,7 @@ async function inspect() {
     const submit=button(panel,'Create file',async()=>{
       submit.disabled=true;format.disabled=true;
       try {
-        const setting={url,format:format.value,request,height:format.value==='mp4'?Number(quality.value):0};
+        const setting={url,permission,format:format.value,request,height:format.value==='mp4'?Number(quality.value):0};
         if(toggle.checked && item.duration){
           setting.start=Number(from.value);setting.end=Number(to.value);
           if(!(setting.start>=0 && setting.end>setting.start && setting.end<=item.duration))throw Error('Choose a trim range within the source duration.');
@@ -119,7 +150,8 @@ $('#form').onsubmit=e=>{e.preventDefault();inspect()};
 input.oninput=detect;
 $('#clear').innerHTML=ic('x');$('#clear').onclick=()=>{input.value='';detect();input.focus()};
 $('#paste').innerHTML=ic('paste');$('#paste').onclick=async()=>{try{input.value=await navigator.clipboard.readText();detect()}catch{toast('Press Ctrl+V or use Paste in the link field.')}input.focus()};
-$('#ptiles').onclick=e=>{const tile=e.target.closest('[data-s]');if(tile && PL.find(p=>p.id===tile.dataset.s).h.some(h=>h.includes('wikimedia.org'))){$('#image-sample').click();return} if(tile && PL.find(p=>p.id===tile.dataset.s).h.includes('archive.org')){$('#archive-sample').click();return} if(tile)toast(PL.find(p=>p.id===tile.dataset.s).n+' · link detection available. Downloads require an approved source.')};
+$('#ptiles').onclick=e=>{const tile=e.target.closest('[data-s]');if(tile && PL.find(p=>p.id===tile.dataset.s).h.some(h=>h.includes('wikimedia.org'))){$('#image-sample').click();return} if(tile && PL.find(p=>p.id===tile.dataset.s).h.includes('archive.org')){$('#archive-sample').click();return} if(tile){const p=PL.find(p=>p.id===tile.dataset.s);input.focus();input.placeholder='Paste a '+p.n+' link';toast(p.t?'Paste a public '+p.n+' post or media URL.':'Paste a '+p.n+' link for official playback.')}};
+
 $('#image-sample').onclick=()=>{input.value='https://commons.wikimedia.org/wiki/File:Example.jpg';detect();inspect()};
 $('#archive-sample').onclick=()=>{input.value='https://archive.org/details/animated-floating-spheres-on-water';detect();inspect()};
 $('#sample').onclick=()=>{input.value=sample;detect();inspect()};

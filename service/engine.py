@@ -1,5 +1,4 @@
 """Run pinned extraction tools in a network-isolated service with per-job HTTPS egress."""
-import io
 import json
 import os
 import re
@@ -83,6 +82,10 @@ class MediaTags(HTMLParser):
             self.media.append(a["content"])
 
 def adapter(mode,url,row,folder):
+    if mode=="official-api":
+        from adapters import official_asset
+        address,title=official_asset(row["id"],url,get)
+        return media(address,folder,title)
     if mode=="yt-dlp":
         return video(url,row,folder)
     if mode=="gallery-dl":

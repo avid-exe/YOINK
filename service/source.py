@@ -6,7 +6,7 @@ import os
 import shutil
 import socket
 import socketserver
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future,ThreadPoolExecutor
 from platforms import platform_for,SourceError
 from relay import outbound
 import time
@@ -81,7 +81,7 @@ def acquire(url):
         tmp.unlink(missing_ok=True)
 
 pool=ThreadPoolExecutor(max_workers=1)
-pending={}
+pending: dict[str,Future]={}
 failures={}
 
 def import_platform(url,row,key):

@@ -146,12 +146,28 @@ class API(BaseHTTPRequestHandler):
         if not path.is_file() or path.is_symlink():
             return self.reply(404,{"error":"File unavailable"})
         with path.open("rb") as src:
-            self.send_response(200)
+            size=os.fstat(src.fileno()).st_size
+            start,end=0,size-1
+            requested=self.headers.get("Range") if name else None
+            if requested:
+                span=re.fullmatch(r"bytes=([0-9]{1,10})-([0-9]{1,10})",requested)
+                if not span or not 0<=int(span[1])<=int(span[2])<size or int(span[2])-int(span[1])>=3*1024*1024:
+                    return self.reply(416,{"error":"Invalid download range"})
+                start,end=int(span[1]),int(span[2])
+            self.send_response(206 if requested else 200)
+            if name:
+                self.send_header("Accept-Ranges","bytes")
+            if requested:
+                self.send_header("Content-Range",f"bytes {start}-{end}/{size}")
             self.send_header("Content-Type",mimetypes.guess_type(path)[0] or "application/octet-stream")
             if name:
                 self.send_header("Content-Disposition",'attachment; filename="'+name+'"')
-            self.headers_common(os.fstat(src.fileno()).st_size)
-            shutil.copyfileobj(src,self.wfile)
+            self.headers_common(end-start+1)
+            if requested:
+                src.seek(start)
+                self.wfile.write(src.read(end-start+1))
+            else:
+                shutil.copyfileobj(src,self.wfile)
 
     def handle_route(self):
         try:
