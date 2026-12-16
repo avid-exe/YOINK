@@ -90,7 +90,7 @@ class Integration(unittest.TestCase):
         self.assertGreater(len(self.call("jobs/"+jid+"/file")),1000)
         with sqlite3.connect(root/"state/jobs.sqlite") as db:
             self.assertEqual(db.execute("SELECT attempts FROM jobs WHERE id=?",(jid,)).fetchone()[0],2)
-            db.execute("UPDATE jobs SET updated=0 WHERE id=?",(jid,))
+            db.execute("UPDATE jobs SET updated=? WHERE id=?",(int(time.time())-1801,jid))
         for _ in range(30):
             if self.call("jobs/"+jid)["state"]=="expired":break
             time.sleep(.1)
