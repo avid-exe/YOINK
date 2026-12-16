@@ -1,5 +1,6 @@
 import sys
 import unittest
+import tempfile
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"service"))
@@ -25,3 +26,12 @@ class ArchivePolicy(unittest.TestCase):
                 PinnedConnection("archive.org").connect()
             connect.assert_not_called()
 
+
+    def test_native_downloader_uses_pinned_transport(self):
+        from downloader import download_selected
+        payload=b"private fixture"*1024
+        with tempfile.TemporaryDirectory() as folder, patch("downloader.read_https",return_value=payload) as transport:
+            target=Path(folder)/"source.partial"
+            download_selected({"url":"https://archive.org/download/test/test.mp4","size":len(payload)},target)
+            self.assertEqual(target.read_bytes(),payload)
+            transport.assert_called_once()

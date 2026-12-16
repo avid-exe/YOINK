@@ -7,11 +7,11 @@ from yt_dlp.networking import Response
 from archive import read_https
 
 class RestrictedDownloader(YoutubeDL):
-    def __init__(self, destination, hosts, limit):
+    def __init__(self, destination, hosts, limit, single_file=False):
         super().__init__({
             "outtmpl":str(destination), "quiet":True, "noprogress":True,
             "noplaylist":True, "playlistend":1, "cachedir":False, "fixup":"never",
-            "format":"best[protocol=https][ext=mp4][vcodec!=none][height<=720]",
+            "format":"best*" if single_file else "best[protocol=https][ext=mp4][vcodec!=none][height<=720]",
             "max_filesize":limit, "retries":0, "fragment_retries":0,
             "continuedl":False, "nopart":True, "overwrites":False,
         })
@@ -30,8 +30,7 @@ class RestrictedDownloader(YoutubeDL):
         return Response(io.BytesIO(payload),req.url,{"Content-Length":str(len(payload))})
 
 def download_selected(selection,destination):
-    with RestrictedDownloader(destination,("archive.org","*.archive.org"),selection["size"]) as client:
-        client.params["format"]="best"
+    with RestrictedDownloader(destination,("archive.org","*.archive.org"),selection["size"],single_file=True) as client:
         client.process_ie_result({
             "id":"approved-media","title":"Approved media","ext":"mp4","url":selection["url"],
             "protocol":"https","extractor":"approved","extractor_key":"Approved",
