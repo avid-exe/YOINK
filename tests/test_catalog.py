@@ -1,3 +1,4 @@
+import io
 import json
 import sys
 import tempfile
@@ -40,7 +41,11 @@ class PlatformScope(unittest.TestCase):
     def test_rss_enclosure_uses_the_published_audio_url(self):
         source="https://feeds.acast.com/feed.xml"
         feed=b'<rss><channel><item><title>Test episode</title><enclosure url="https://cdn.acast.com/owned.mp3"/></item></channel></rss>'
-        with tempfile.TemporaryDirectory() as tmp,patch("engine.get",side_effect=[(feed,"application/rss+xml",source),(b"ID3fixture","audio/mpeg","https://cdn.acast.com/owned.mp3")]):
+        class Feed(io.BytesIO):
+            def geturl(self):
+                return source
+        with tempfile.TemporaryDirectory() as tmp,patch("engine.urllib.request.build_opener") as opener,patch("engine.get",return_value=(b"ID3fixture","audio/mpeg","https://cdn.acast.com/owned.mp3")):
+            opener.return_value.open.return_value=Feed(feed)
             path,title=adapter("rss",source,BY_ID["rss"],Path(tmp))
             self.assertEqual(title,"Test episode")
             self.assertEqual(path.read_bytes(),b"ID3fixture")

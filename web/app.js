@@ -37,7 +37,7 @@ function button(panel,label,action) {
   return b;
 }
 function detect() {
-  generation++;$('#media-settings').hidden=true;
+  activeTransfer?.abort();generation++;$('#media-settings').hidden=true;
   let host='';
   try { host=new URL(input.value).hostname.toLowerCase(); } catch {}
   S.p=PL.find(p=>p.h.some(h=>host===h || host.endsWith('.'+h))) || (input.value===sample?{id:'sample',n:'YOINK library',c:'#5271ff'}:null);
@@ -57,6 +57,7 @@ async function api(path,method='GET',body) {
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function inspect() {
   await registryReady;
+  activeTransfer?.abort();
   const seq=++generation, url=input.value.trim();
   if(!url){input.focus();return}
   $('#media-settings').hidden=true;

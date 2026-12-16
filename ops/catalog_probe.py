@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 BASE=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BASE/"service"))
-from engine import PROXY, tool, get, MediaTags, public_failure
+from engine import PROXY, tool, get, MediaTags, public_failure,enclosure
 from relay import LocalProxy, Bridge, PROXY_PORT, outbound
 from platforms import REGISTRY, BY_ID, platform_for
 SAMPLES=json.loads((BASE/"tests/platform_samples.json").read_text())
@@ -51,11 +51,8 @@ def child(row,url):
                     except OSError:ok=False
                     return {"result":"media-prefix" if ok else "metadata","engine":mode}
             if mode=="rss":
-                raw,_,base=get(url,1500000)
-                if b"<!ENTITY" in raw.upper() or b"<!DOCTYPE" in raw.upper():continue
-                node=next(iter(ET.fromstring(raw).iter("enclosure")),None)
-                if node is not None and node.get("url"):
-                    return {"result":"media-prefix" if prefix(urljoin(base,node.get("url"))) else "metadata","engine":mode}
+                media_url,_=enclosure(url)
+                return {"result":"media-prefix" if prefix(media_url) else "metadata","engine":mode}
             if mode=="direct-http" and prefix(url):
                 return {"result":"media-prefix","engine":mode}
             if mode in {"public-page","page-media"}:
@@ -77,8 +74,6 @@ def check(row):
     if key not in SAMPLES:
         return key,{"result":"no-cleared-fixture"}
     url=SAMPLES[key]["url"]
-    if row["id"] in {"archive","wiki","tt"}:
-        return key,{"result":"export-verified","engine":row["engines"][0]}
     if not row["types"]:
         req=urllib.request.Request("http://127.0.0.1:5100/api/metadata",data=json.dumps({"url":url}).encode(),headers={"Content-Type":"application/json"})
         with urllib.request.urlopen(req,timeout=5) as r:

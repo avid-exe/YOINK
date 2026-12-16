@@ -94,6 +94,29 @@ class MediaTags(HTMLParser):
         if tag=="meta" and a.get("property") in {"og:video:secure_url","og:video","og:image"} and a.get("content"):
             self.media.append(a["content"])
 
+def enclosure(url):
+    if urlsplit(url).scheme!="https":
+        raise SourceError("A secure feed URL is required.")
+    client=urllib.request.build_opener(urllib.request.ProxyHandler({"https":PROXY,"http":PROXY}))
+    parser=ET.XMLPullParser(events=("end",))
+    with client.open(urllib.request.Request(url,headers={"Accept-Encoding":"identity"}),timeout=10) as response:
+        prefix=b""
+        for _ in range(96):
+            chunk=response.read(16384)
+            if not chunk:break
+            scan=(prefix+chunk).upper()
+            if b"<!DOCTYPE" in scan or b"<!ENTITY" in scan:raise ValueError()
+            prefix=chunk[-16:]
+            parser.feed(chunk)
+            for _,entry in parser.read_events():
+                if entry.tag not in ("item","{http://www.w3.org/2005/Atom}entry"):continue
+                for child in entry:
+                    if child.tag=="enclosure" or child.get("rel")=="enclosure":
+                        target=child.get("url") or child.get("href")
+                        if target:return urljoin(response.geturl(),target),entry.findtext("title") or "Podcast episode"
+                entry.clear()
+    raise ValueError("No public enclosure")
+
 def adapter(mode,url,row,folder):
     if mode=="official-api":
         from adapters import official_asset
@@ -108,15 +131,8 @@ def adapter(mode,url,row,folder):
                 return media(line,folder,row["name"])
         raise SourceError(public_failure(run.stderr.decode(errors="replace")))
     if mode=="rss":
-        raw,_,base=get(url,1_500_000)
-        if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
-            raise ValueError()
-        root=ET.fromstring(raw)
-        for entry in list(root.iter("item"))+list(root.iter("{http://www.w3.org/2005/Atom}entry")):
-            for node in entry:
-                if node.tag=="enclosure" or node.get("rel")=="enclosure":
-                    return media(urljoin(base,node.get("url") or node.get("href") or ""),folder,entry.findtext("title") or row["name"])
-        raise ValueError()
+        address,title=enclosure(url)
+        return media(address,folder,title)
     if mode in {"public-page","page-media"}:
         raw,_,base=get(url,1_000_000)
         tags=MediaTags()

@@ -49,7 +49,8 @@ function resultCard(item,choice,state='ready'){
 function actionButton(panel,label,fn){
   const b=button(panel,label,fn);b.classList.add('pri');b.prepend(document.createRange().createContextualFragment(ic('dl')));return b;
 }
-async function saveFile(job,onProgress){
+let activeTransfer;
+async function saveFile(job,onProgress,signal){
   const href='/api/jobs/'+job.id+'/file';
   let objectUrl;
   if(job.output_bytes>3_900_000){
@@ -57,15 +58,21 @@ async function saveFile(job,onProgress){
     for(let start=0;start<job.output_bytes;start+=size){
       const end=Math.min(start+size,job.output_bytes)-1;
       onProgress(Math.floor(100*start/job.output_bytes));
-      const r=await fetch(href,{headers:{Range:'bytes='+start+'-'+end},signal:AbortSignal.timeout(30000)});
+      const r=await fetch(href,{headers:{Range:'bytes='+start+'-'+end},signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});
       if(r.status!==206 || r.headers.get('content-range')!=='bytes '+start+'-'+end+'/'+job.output_bytes)throw Error('Download interrupted. Try again.');
       const part=await r.blob();
       if(part.size!==end-start+1)throw Error('Incomplete response. Try again.');
       parts.push(part);
     }
     objectUrl=URL.createObjectURL(new Blob(parts,{type:parts[0].type}));
+  }else{
+    const r=await fetch(href,{signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});
+    if(!r.ok)throw Error('Download interrupted. Try again.');
+    const blob=await r.blob();
+    if(blob.size!==job.output_bytes)throw Error('Incomplete response. Try again.');
+    objectUrl=URL.createObjectURL(blob);
   }
-  const a=element('a');a.href=objectUrl||href;a.download='yoink.'+job.format;document.body.append(a);a.click();a.remove();
+  const a=element('a');a.href=objectUrl;a.download='yoink.'+job.format;document.body.append(a);a.click();a.remove();
   if(objectUrl)setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
 }
 async function followJob(saved,seq,automatic){
@@ -81,11 +88,23 @@ async function followJob(saved,seq,automatic){
         let save;
         const start=async()=>{
           save.disabled=true;
-          try{await saveFile(j,p=>{save.textContent='Saving '+p+'%'});}
-          catch(err){toast(err.message)}
-          finally{save.disabled=false;save.textContent='Save again'}
+          const controller=new AbortController();activeTransfer=controller;
+          setActivity('downloading');label.textContent='Downloading…';
+          const cancel=button(actions,'Cancel',()=>controller.abort());
+          try{
+            await saveFile(j,p=>{label.textContent='Downloading '+p+'%'},controller.signal);
+            label.textContent='Complete';save.textContent='Save again';
+          }catch(err){
+            label.textContent=controller.signal.aborted?'Cancelled':'Download interrupted';
+            save.textContent='Retry download';
+            if(!controller.signal.aborted&&seq===generation)toast(err.message);
+          }finally{
+            if(activeTransfer===controller)activeTransfer=null;
+            if(seq===generation)setActivity('ready');
+            cancel.remove();save.disabled=false;
+          }
         };
-        actions.append(element('span','st ok','Complete'));
+        const label=element('span','st ok','Complete');actions.append(label);
         save=actionButton(actions,'Save file',start);
         if(automatic)await start();
         return;
@@ -125,14 +144,14 @@ function showReady(url,item,seq){
     const actions=resultCard(item,choice);
     const submit=actionButton(actions,'Download',async()=>{
       if(choice.end!=null && !(choice.start>=0&&choice.end>choice.start&&choice.end<=item.duration)){toast('Choose a trim range within the source duration.');return}
-      submit.disabled=true;
+      submit.disabled=true;setActivity('queued');
       for(const field of settings.querySelectorAll('input,select'))field.disabled=true;
       try{
         const j=await api('jobs','POST',{url,request,...choice});
         if(seq!==generation)return;
         const saved={id:j.id,url,item,choice};sessionStorage.setItem('job',JSON.stringify(saved));
         await followJob(saved,seq,true);
-      }catch(err){submit.disabled=false;for(const field of settings.querySelectorAll('input,select'))field.disabled=false;toast(err.message)}
+      }catch(err){if(seq!==generation)return;setActivity('ready');submit.disabled=false;for(const field of settings.querySelectorAll('input,select'))field.disabled=false;toast(err.message)}
     });
   }
   settings.oninput=render;render();
