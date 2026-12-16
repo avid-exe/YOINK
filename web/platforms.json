@@ -25,7 +25,7 @@
     "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
     "status": "unverified",
     "last_live_test": null,
-    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "limitations": "InstaBox received a YouTube sign-in challenge on the submitted test video. Official playback is available when YouTube blocks extraction.",
     "fallback": [
       "direct-http"
     ]
@@ -55,9 +55,9 @@
       "mp3"
     ],
     "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
-    "status": "unverified",
-    "last_live_test": null,
-    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "status": "live-verified",
+    "last_live_test": "2026-12-16",
+    "limitations": "Uses the creator-provided download rendition. Private posts, missing download options and oversize files are unavailable.",
     "fallback": [
       "direct-http"
     ]
@@ -2009,7 +2009,7 @@
     ],
     "types": "VAI",
     "engines": [
-      "yt-dlp",
+      "official-api",
       "direct-http"
     ],
     "cdn": [
@@ -2026,7 +2026,7 @@
     "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
     "status": "unverified",
     "last_live_test": null,
-    "limitations": "Public media only; DRM, private posts and live streams are excluded.",
+    "limitations": "Publicly shared files with provider-enabled downloads only. Sign-in and confirmation pages stop the import.",
     "fallback": [
       "direct-http"
     ]

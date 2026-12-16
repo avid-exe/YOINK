@@ -304,7 +304,7 @@ h1{letter-spacing:-.04em}
 .st.ok svg{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .proto{opacity:.85}
 </style>
-<link rel="icon" href="/favicon.png"><style>.mascot{filter:url(#blob-yellow)}:root[data-theme="dark"] .mascot{filter:none}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mascot{filter:none}}</style></head>
+<link rel="icon" href="/favicon.png"><style>.mascot{filter:url(#blob-yellow)}:root[data-theme="dark"] .mascot{filter:none}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mascot{filter:none}}</style><style>#media-settings[hidden],#permission-row[hidden],#media-settings [hidden]{display:none}#media-settings{flex-wrap:wrap}#permission-row{font-size:12px;color:var(--tx2)}.res .thumb{align-self:stretch}.rb h3{overflow-wrap:anywhere}.act .st{font-size:12px}#platform-detail:not(:empty){padding:14px;margin:10px 0;background:var(--sf);border-radius:10px}#platform-detail p{margin:4px 0}</style></head>
 <body>
 <div id="cursor-grid" aria-hidden="true"></div>
 <div class="wrap">
@@ -332,7 +332,7 @@ h1{letter-spacing:-.04em}
   <button type="button" class="btn" id="paste" aria-label="Paste link" title="Paste link"></button>
   <button type="submit" class="btn pri" id="go">Yoink it!</button>
  </div>
-<label id="permission-row" hidden style="margin-top:12px"><input type="checkbox" id="permission"> I own this media or have permission to download it.</label>
+<div id="media-settings" class="ctl" hidden></div><label id="permission-row" hidden style="margin-top:12px"><input type="checkbox" id="permission"> I own this media or have permission to download it.</label>
 </form>
 <div class="samp"><span>Try a sample:</span><button class="chip" id="sample" type="button">YOINK color study</button><button class="chip" id="archive-sample" type="button">Internet Archive · Floating spheres</button><button class="chip" id="image-sample" type="button">Commons · Example image</button></div>
 <div id="res" aria-live="polite"></div>
@@ -340,7 +340,7 @@ h1{letter-spacing:-.04em}
 <section id="platforms">
  <h2>Platform directory</h2>
  <p class="lede">Choose a platform or paste a public media URL. Available downloads depend on the post and the provider. Music services with playback restrictions open on their official sites.</p>
- <div class="platform-tools"><input id="psearch" type="search" placeholder="Search 81 platforms" aria-label="Search platforms"><span id="pcount" aria-live="polite"></span></div><div id="ptiles"></div>
+ <div class="platform-tools"><input id="psearch" type="search" placeholder="Search 81 platforms" aria-label="Search platforms"><span id="pcount" aria-live="polite"></span></div><div id="platform-detail" aria-live="polite"></div><div id="ptiles"></div>
  <p class="leg">V video · A audio · I images · L official playback link</p>
 </section>
 
@@ -355,7 +355,7 @@ h1{letter-spacing:-.04em}
 
 <section>
  <h2>Available formats</h2><div class="cols"><div><h3>MP4 video</h3><p>Keep the approved source video at its original quality, up to 720p.</p></div><div><h3>MP3 audio</h3><p>Extract a 128 kbps MP3 from sources with an audio track.</p></div><div><h3>JPG and PNG</h3><p>Save an eligible Commons image at its verified dimensions.</p></div></div></section>
-<section id="faq"><h2>Frequently asked questions</h2><details><summary>Which links can I use?</summary><p>Try a public-domain Internet Archive movie with an MP4 under 3.5 MB, a public-domain Wikimedia Commons JPG or PNG under 3.5 MB and 2.5 megapixels, or a link approved by the library operator.</p></details><details><summary>How long is my file available?</summary><p>Download it in this browser within 30 minutes of completion.</p></details></section>
+<section id="faq"><h2>Frequently asked questions</h2><details><summary>Which links can I use?</summary><p>Paste a public post, podcast episode or media file you own or have permission to download. Choose a platform in the directory to see its engines and latest test result.</p></details><details><summary>How long is my file available?</summary><p>Download it in this browser within 30 minutes of completion.</p></details></section>
 </main>
 
 <footer>
@@ -428,6 +428,7 @@ const groups={"Social media": ["ig", "fb", "x", "th", "rd", "snap", "tumblr", "b
 function renderPlatforms(){const q=$('#psearch').value.trim().toLowerCase();let count=0;$('#ptiles').innerHTML=Object.entries(groups).map(([name,ids])=>{const items=ids.map(id=>PL.find(p=>p.id===id)).filter(p=>[p.n,...p.h].some(x=>x.toLowerCase().includes(q)));count+=items.length;return items.length?`<div class="platform-group"><h3>${name}</h3><div class="grid">${items.map((p,i)=>`<button type="button" class="tile" data-s="${p.id}" style="--b:${DK.includes(p.id)?'var(--tx)':p.c};--delay:${i*22}ms" title="${p.n} source availability">${bsv(p)}<b>${p.n}</b><span class="caps">${!p.t?'<i title="Official playback link">L</i>':[...p.t].map(k=>`<i title="${TL[k]}">${k}</i>`).join('')}</span></button>`).join('')}</div></div>`:''}).join('');$('#pcount').textContent=count+' / '+PL.length; if(!count)$('#ptiles').textContent='No matching platforms.';}
 $('#psearch').addEventListener('input',renderPlatforms);renderPlatforms();
 </script>
+<script src='/results.js'></script>
 <script src='/app.js'></script>
 <script>
 (()=>{

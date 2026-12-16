@@ -131,8 +131,9 @@ def resolve(url):
     meta=CACHE/(key+".json")
     if meta.is_file():
         item=json.loads(meta.read_text())
-        os.utime(meta,None)
-        return item
+        if item.get("revision",0)>=2:
+            os.utime(meta,None)
+            return item
     if key in pending:
         return {"pending":True}
     while recent_imports and time.monotonic()-recent_imports[0]>60:

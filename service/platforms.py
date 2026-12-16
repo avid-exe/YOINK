@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-REGISTRY=json.loads(Path(__file__).with_name("platforms.json").read_text())
+REGISTRY=json.loads((Path(__file__).resolve().parents[1]/"web/platforms.json").read_text(encoding="utf8"))
 BY_ID={row["id"]:row for row in REGISTRY}
 
 def matches(host,domain):

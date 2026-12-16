@@ -39,18 +39,24 @@ def public_failure(message):
     return "The provider did not offer an eligible public media file for this link."
 
 def video(url,row,folder):
-    fmt="download/download_addr" if row["id"]=="tt" else "bv*[height<=1280][width<=1280]+ba/b[height<=1280][width<=1280]/ba/b"
+    fmt="download/download_addr" if row["id"]=="tt" else "b[height<=1280][width<=1280][filesize<=?32M]/bv[height<=1280][width<=1280][filesize<=?32M]+ba/ba[filesize<=?32M]/b[filesize<=?32M]"
     args=[sys.executable,"-m","yt_dlp","--ignore-config","--no-plugin-dirs","--no-js-runtimes","--no-remote-components",
           "--proxy",PROXY,"--no-playlist","--playlist-items","1","--no-cache-dir","--no-progress","--no-warnings",
           "--socket-timeout","8","--retries","0","--fragment-retries","0","--abort-on-unavailable-fragments",
-          "--concurrent-fragments","1","--max-filesize","32M","--match-filter","!is_live & duration <=? 900",
-          "--downloader","native","-f",fmt,"-S","res:720,vcodec:h264,acodec:aac","--no-simulate","--print","after_move:%(title)s",
+          "--concurrent-fragments","1","--max-filesize","32M","--match-filter","!is_live & duration <=? 900 & availability =? public",
+          "--downloader","native","-f",fmt,"-S","res:720,vcodec:h264,acodec:aac","--no-simulate","--print","after_move:%(.{title,description,uploader,uploader_id,format_note})j",
           "-o",str(folder/"input.%(ext)s"),"--",url]
+    if row["id"]=="tt":
+        args=[sys.executable,str(Path(__file__).with_name("tiktok_source.py")),url,str(folder),PROXY]
     run=tool(args,55)
     files=[p for p in folder.glob("input.*") if p.suffix.lower() in {".mp4",".m4a",".mp3",".webm",".mkv",".mov",".ogg",".opus",".flac",".wav",".aac",".m4v",".m4b"}]
     if run.returncode or len(files)!=1:
         raise SourceError(public_failure(run.stderr.decode(errors="replace")))
-    return files[0],run.stdout.decode(errors="replace").strip()[:180]
+    meta=json.loads(run.stdout.decode(errors="replace").strip().splitlines()[-1])
+    creator=meta.get("uploader_id") or meta.get("uploader")
+    if creator and row["id"] in {"tt","ig"}:
+        creator="@"+str(creator).lstrip("@")
+    return files[0],{"title":str(meta.get("description") or meta.get("title") or row["name"]).splitlines()[0][:180],"creator":str(creator or "")[:100]}
 
 def get(url,limit):
     if urlsplit(url).scheme!="https":
@@ -140,11 +146,12 @@ def normalize(path,title,folder):
         w,h=video["width"],video["height"]
         if min(w,h)<1 or w*h>3840*2160:
             raise SourceError("Unsupported source dimensions.")
-        factor=min(1,720/h,1280/w)
+        factor=min(1,1080/min(h,w),1920/max(h,w))
         width,height=max(2,int(w*factor)//2*2),max(2,int(h*factor)//2*2)
         args+=["-map","0:"+str(video["index"])]
-        if video["codec_name"]=="h264" and (width,height)==(w,h):
+        if video["codec_name"] in {"h264","hevc"} and (width,height)==(w,h):
             args+=["-c:v","copy"]
+            if video["codec_name"]=="hevc":args+=["-tag:v","hvc1"]
         else:
             args+=["-vf",f"scale={width}:{height}","-pix_fmt","yuv420p","-c:v","libx264","-preset","veryfast","-threads","2"]
     if audio:
@@ -158,7 +165,7 @@ def normalize(path,title,folder):
     checked=probe(folder/"ready.mp4")
     if abs(float(checked["format"]["duration"])-duration)>.5:
         raise SourceError("The converted file exceeds the size limit.")
-    return dict(title=title[:180],kind="video" if video else "audio",height=height,duration=duration,formats=(["mp4"] if video else [])+(["mp3"] if audio else []),ext="mp4")
+    return dict(title=title[:180],kind="video" if video else "audio",width=width if video else 0,height=height,video_codec=("hevc" if video and video["codec_name"]=="hevc" and (width,height)==(w,h) else "h264") if video else "",duration=duration,formats=(["mp4"] if video else [])+(["mp3"] if audio else []),ext="mp4")
 
 def perform(request):
     url=request["url"]
@@ -171,9 +178,13 @@ def perform(request):
         try:
             with tempfile.TemporaryDirectory(dir=folder) as tmp:
                 path,title=adapter(mode,url,row,Path(tmp))
-                result=normalize(path,title or row["name"],folder)
-                return dict(result,engine=mode)
+                meta=title if isinstance(title,dict) else {"title":title or row["name"]}
+                result=normalize(path,meta["title"],folder)
+                result["source_bytes"]=(folder/("ready."+result["ext"])).stat().st_size
+                return dict(result,engine=mode,creator=meta.get("creator",""),revision=2)
         except SourceError as error:
+            if "sign-in" in str(error):
+                raise
             reason=reason or str(error)
         except (OSError,ValueError,subprocess.SubprocessError,ET.ParseError):
             pass

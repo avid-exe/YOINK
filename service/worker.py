@@ -27,7 +27,7 @@ def probe(path):
     duration=float(data["format"]["duration"])
     if not 0 < duration <= 900 or path.stat().st_size > LIMIT:
         raise ValueError("media limits")
-    if any(s.get("height",0)>720 or s.get("width",0)>1280 for s in data["streams"]):
+    if any(max(s.get("height",0),s.get("width",0))>1920 or min(s.get("height",0),s.get("width",0))>1080 for s in data["streams"]):
         raise ValueError("resolution limit")
     return data
 
@@ -50,6 +50,7 @@ def convert(db,row):
             args+=["-c:v","libx264","-preset","veryfast","-crf","24","-c:a","aac"]
         else:
             args+=["-c","copy"]
+            if item.get("video_codec")=="hevc":args+=["-tag:v","hvc1"]
     elif fmt=="mp3":
         args+=["-map","0:a:0","-vn","-c:a","libmp3lame","-b:a","128k"]
     args+=["-progress","pipe:1","-nostats","-map_metadata","-1","-threads","2","-fs",str(LIMIT),str(temp)]

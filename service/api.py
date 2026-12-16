@@ -53,7 +53,7 @@ class API(BaseHTTPRequestHandler):
         if self.command != "GET" and not upstream and self.headers.get("Origin") not in (None, "http://"+host):
             return self.reply(403, {"error":"Origin rejected"})
         path = urlsplit(self.path).path
-        if self.command == "GET" and path in ("/", "/index.html", "/app.js", "/favicon.png"):
+        if self.command == "GET" and path in ("/", "/index.html", "/app.js", "/results.js", "/favicon.png", "/platforms.json"):
             return self.file(WEB / ("index.html" if path=="/" else path[1:]))
         cookie = SimpleCookie()
         cookie.load(self.headers.get("Cookie", ""))
@@ -102,14 +102,14 @@ class API(BaseHTTPRequestHandler):
                 if not item:
                     return self.reply(422, {"error":"No eligible media found. Paste a public post, file or episode URL from the platform directory."})
                 if path == "/api/metadata":
-                    return self.reply(200,{k:item[k] for k in ("title","duration","height","width","kind","formats") if k in item})
+                    return self.reply(200,{k:item[k] for k in ("title","duration","height","width","kind","formats","source_bytes","creator") if k in item})
                 fmt, key = body.get("format"), body.get("request")
                 if fmt not in item["formats"] or not isinstance(key,str) or not re.fullmatch(r"[a-zA-Z0-9-]{16,64}",key):
                     raise ValueError()
                 height=body.get("height",0)
                 start=body.get("start",0)
                 end=body.get("end")
-                if type(height) is not int or (height and (fmt!="mp4" or height not in (180,360,480) or height>=item["height"])):
+                if type(height) is not int or (height and (fmt!="mp4" or height not in (180,360,480,720,1080) or height>=item["height"])):
                     raise ValueError()
                 if type(start) not in (int,float) or not math.isfinite(start) or start<0:
                     raise ValueError()

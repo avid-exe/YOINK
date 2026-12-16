@@ -9,6 +9,10 @@ def official_asset(provider,url,fetch):
     def api(endpoint):
         payload,_,_=fetch(endpoint,1_500_000)
         return json.loads(payload)
+    if provider=="drive":
+        match=re.match(r"/file/d/([a-zA-Z0-9_-]+)(?:/|$)",page.path)
+        if match:
+            return "https://drive.google.com/uc?export=download&id="+match[1],"Google Drive file"
     if provider=="mast":
         post=re.search(r"/(?:statuses/)?([0-9]+)/*$",page.path)
         if post:

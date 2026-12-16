@@ -16,7 +16,7 @@ function connect() {
   tunnel.on('exit',()=>{tunnel=undefined});
   tunnel.on('error',()=>{tunnel=undefined});
 }
-const assets=new Map([['/',['index.html','text/html; charset=utf-8']],['/index.html',['index.html','text/html; charset=utf-8']],['/app.js',['app.js','application/javascript']],['/favicon.png',['favicon.png','image/png']]]);
+const assets=new Map([['/',['index.html','text/html; charset=utf-8']],['/index.html',['index.html','text/html; charset=utf-8']],['/app.js',['app.js','application/javascript']],['/results.js',['results.js','application/javascript']],['/favicon.png',['favicon.png','image/png']],['/platforms.json',['platforms.json','application/json']]]);
 const server=http.createServer(async(req,res)=>{
   const host=req.headers.host;
   if(!['localhost:'+port,'127.0.0.1:'+port].includes(host) || (req.method!=='GET' && req.headers.origin && req.headers.origin!=='http://'+host)){

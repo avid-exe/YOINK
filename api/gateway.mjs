@@ -7,12 +7,12 @@ export default async function gateway(req,res) {
   res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('X-Content-Type-Options','nosniff');
   const path='/'+(req.query.route || '');
-  if(!/^\/(?:index\.html|app\.js|favicon\.png|api\/(?:metadata|health|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?))?$/.test(path))
+  if(!/^\/(?:index\.html|app\.js|results\.js|favicon\.png|platforms\.json|api\/(?:metadata|health|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?))?$/.test(path))
     return res.status(404).end();
   if(!['GET','POST','DELETE'].includes(req.method))return res.status(405).end();
   if(req.method!=='GET' && req.headers.origin!=='https://'+req.headers.host)return res.status(403).end();
   try {
-    const assets={'/':['index.html','text/html; charset=utf-8'],'/index.html':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','application/javascript'],'/favicon.png':['favicon.png','image/png']};
+    const assets={'/':['index.html','text/html; charset=utf-8'],'/index.html':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','application/javascript'],'/results.js':['results.js','application/javascript'],'/favicon.png':['favicon.png','image/png'],'/platforms.json':['platforms.json','application/json']};
     if(Object.hasOwn(assets,path) && req.method==='GET'){
       const [file,type]=assets[path];
       res.setHeader('Content-Type',type);
