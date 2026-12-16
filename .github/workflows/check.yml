@@ -1,0 +1,17 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg yt-dlp python3-pil pyflakes3 mypy bandit
+      - run: pyflakes3 service ops tests
+      - run: mypy --ignore-missing-imports service
+      - run: bandit -q -r service -lll
+      - run: python3 -m compileall -q service ops tests
+      - run: node --check web/app.js && node --check api/gateway.mjs
+      - run: /usr/bin/python3 -m unittest discover -s tests -v
+
