@@ -53,7 +53,7 @@ def video(url,row,folder):
     if run.returncode or len(files)!=1:
         raise SourceError(public_failure(run.stderr.decode(errors="replace")))
     meta=json.loads(run.stdout.decode(errors="replace").strip().splitlines()[-1])
-    creator=meta.get("uploader_id") or meta.get("uploader")
+    creator=(meta.get("uploader") if row["id"]=="tt" else meta.get("uploader_id")) or meta.get("uploader")
     if creator and row["id"] in {"tt","ig"}:
         creator="@"+str(creator).lstrip("@")
     return files[0],{"title":str(meta.get("description") or meta.get("title") or row["name"]).splitlines()[0][:180],"creator":str(creator or "")[:100]}
@@ -181,7 +181,7 @@ def perform(request):
                 meta=title if isinstance(title,dict) else {"title":title or row["name"]}
                 result=normalize(path,meta["title"],folder)
                 result["source_bytes"]=(folder/("ready."+result["ext"])).stat().st_size
-                return dict(result,engine=mode,creator=meta.get("creator",""),revision=2)
+                return dict(result,engine=mode,creator=meta.get("creator",""),revision=3)
         except SourceError as error:
             if "sign-in" in str(error):
                 raise

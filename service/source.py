@@ -131,7 +131,7 @@ def resolve(url):
     meta=CACHE/(key+".json")
     if meta.is_file():
         item=json.loads(meta.read_text())
-        if item.get("revision",0)>=2:
+        if item.get("revision",0)>=3:
             os.utime(meta,None)
             return item
     if key in pending:

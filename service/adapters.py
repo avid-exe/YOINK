@@ -1,6 +1,8 @@
 """Public endpoints that publish downloadable attachments or media renditions."""
 import json
 import re
+import time
+from platforms import SourceError
 from urllib.parse import quote,urlsplit
 
 def official_asset(provider,url,fetch):
@@ -9,6 +11,19 @@ def official_asset(provider,url,fetch):
     def api(endpoint):
         payload,_,_=fetch(endpoint,1_500_000)
         return json.loads(payload)
+    if provider=="streamtape":
+        match=re.match(r"/(?:v|e)/([A-Za-z0-9]+)",page.path)
+        if match:
+            base="https://api.streamtape.com/file/"
+            ticket=api(base+"dlticket?file="+match[1]).get("result") or {}
+            if not ticket.get("ticket") or ticket.get("captcha_url"):
+                raise SourceError("Streamtape did not issue a public download ticket.")
+            wait=int(ticket.get("wait_time",0))
+            if not 0<=wait<=20:raise SourceError("The provider requested a longer ticket wait.")
+            time.sleep(wait)
+            reply=api(base+"dl?file="+match[1]+"&ticket="+quote(ticket["ticket"],safe=""))
+            asset=reply.get("result") or {}
+            if reply.get("status")==200 and asset.get("url"):return asset["url"],asset.get("name") or "Streamtape video"
     if provider=="drive":
         match=re.match(r"/file/d/([a-zA-Z0-9_-]+)(?:/|$)",page.path)
         if match:

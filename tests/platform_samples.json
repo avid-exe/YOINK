@@ -196,8 +196,8 @@
     "origin": "yt-dlp extractor test"
   },
   "vm": {
-    "url": "https://vimeo.com/68375962",
-    "origin": "yt-dlp extractor test"
+    "url": "https://vimeo.com/1084537",
+    "origin": "public provider example"
   },
   "wei": {
     "url": "https://m.weibo.cn/status/4189191225395228",
@@ -310,5 +310,17 @@
   "pixel": {
     "url": "https://pixeldrain.com/u/765ijw9i",
     "origin": "public provider sample"
+  },
+  "th": {
+    "url": "https://www.threads.com/@nasa/post/Df2qKLvGlLh",
+    "origin": "public provider example"
+  },
+  "dtube": {
+    "url": "https://d.tube/v/nmcdougal94/dgg56pc4",
+    "origin": "public provider example"
+  },
+  "streamtape": {
+    "url": "https://streamtape.com/v/wg8ad12d3QiJRXG",
+    "origin": "public provider example"
   }
 }

@@ -88,7 +88,7 @@ def check(row):
     with tempfile.TemporaryDirectory(prefix="yoink-check-",dir="/data/tmp") as wd:
         os.chown(wd,-1,grp.getgrnam("yoink").gr_gid);os.chmod(wd,0o2770)
         sock=wd+"/egress"
-        with outbound(row["hosts"]+row["cdn"],sock):
+        with outbound(row["hosts"]+row["cdn"],sock) as broker:
             cmd=["systemd-run","--quiet","--wait","--collect","--pipe","--uid=yoink-engine","--gid=yoink",
                  "-p","PrivateNetwork=yes","-p","PrivateTmp=yes","-p","ProtectHome=yes","-p","NoNewPrivileges=yes",
                  "-p","ProtectSystem=strict","-p","ReadWritePaths="+wd,"-p","WorkingDirectory="+wd,
@@ -96,7 +96,10 @@ def check(row):
                  "-p","MemoryMax=280M","-p","TasksMax=36","-p","RuntimeMaxSec=36","-E","YOINK_EGRESS_SOCKET="+sock,
                  "/usr/bin/python3","-B",str(pathlib.Path(__file__).resolve()),"--child",key]
             run=subprocess.run(cmd,capture_output=True,timeout=45)
-            try:return key,json.loads(run.stdout)
+            try:
+                record=json.loads(run.stdout)
+                if broker.denied:record["unapproved_hosts"]=sorted(broker.denied)[:8]
+                return key,record
             except ValueError:return key,{"result":"blocked","reason":"Provider probe did not complete within its budget"}
 if __name__=="__main__":
     if sys.argv[1:2]==["--child"]:
@@ -107,7 +110,7 @@ if __name__=="__main__":
     else:
         report={}
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-            tasks={pool.submit(check,row):row["id"] for row in REGISTRY}
+            tasks={pool.submit(check,row):row["id"] for row in REGISTRY if len(sys.argv)<3 or row["id"] in sys.argv[2:]}
             for done in concurrent.futures.as_completed(tasks):
                 key=tasks[done]
                 try:_,result=done.result()

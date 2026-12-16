@@ -22,7 +22,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "InstaBox received a YouTube sign-in challenge on the submitted test video. Official playback is available when YouTube blocks extraction.",
@@ -54,10 +54,10 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "live-verified",
     "last_live_test": "2026-12-16",
-    "limitations": "Uses the creator-provided download rendition. Private posts, missing download options and oversize files are unavailable.",
+    "limitations": "Requires creator-enabled downloads. Selects the highest eligible provider-served rendition up to 1080p, preserving original pixels and embedded credits.",
     "fallback": [
       "direct-http"
     ]
@@ -86,7 +86,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -117,7 +117,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -149,7 +149,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -179,9 +179,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -211,7 +212,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -240,7 +241,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -267,7 +268,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -296,7 +297,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -324,7 +325,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -353,9 +354,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -382,9 +384,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -414,7 +417,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -442,7 +445,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -469,7 +472,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -499,7 +502,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -527,7 +530,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -555,7 +558,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -584,7 +587,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -611,7 +614,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "live-verified",
     "last_live_test": "2026-12-16",
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -637,7 +640,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -663,7 +666,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -689,7 +692,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -716,7 +719,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -741,7 +744,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -768,7 +771,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -794,7 +797,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -822,7 +825,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -850,7 +853,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -882,9 +885,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -916,9 +920,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -948,9 +953,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -979,7 +985,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1010,7 +1016,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1038,9 +1044,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1071,7 +1078,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1099,9 +1106,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1129,9 +1137,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1161,9 +1170,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1212,9 +1222,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1241,9 +1252,10 @@
     "formats": [
       "mp4",
       "png",
-      "jpg"
+      "jpg",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1266,9 +1278,10 @@
     "cdn": [],
     "authentication": "Public links only; no account credentials",
     "formats": [
-      "mp4"
+      "mp4",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1293,9 +1306,10 @@
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
-      "mp4"
+      "mp4",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1319,9 +1333,10 @@
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
-      "mp4"
+      "mp4",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1345,9 +1360,10 @@
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
-      "mp4"
+      "mp4",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1363,19 +1379,22 @@
     ],
     "types": "V",
     "engines": [
+      "official-api",
       "yt-dlp",
       "direct-http"
     ],
     "cdn": [],
     "authentication": "Public links only; no account credentials",
     "formats": [
-      "mp4"
+      "mp4",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
+      "yt-dlp",
       "direct-http"
     ]
   },
@@ -1395,9 +1414,10 @@
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
-      "mp4"
+      "mp4",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1424,7 +1444,7 @@
       "mp4",
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1448,9 +1468,10 @@
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
-      "mp4"
+      "mp4",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1474,7 +1495,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1500,7 +1521,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1529,7 +1550,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1557,7 +1578,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1586,7 +1607,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1615,7 +1636,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1644,7 +1665,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1679,7 +1700,7 @@
     "formats": [
       "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1707,7 +1728,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Tenor API retired June 30, 2026. Existing public Tenor media URLs only; use GIPHY for a different GIF source.",
@@ -1735,7 +1756,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1765,7 +1786,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1794,7 +1815,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1823,7 +1844,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1852,7 +1873,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1881,7 +1902,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1910,7 +1931,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1940,7 +1961,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1965,9 +1986,10 @@
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
-      "mp4"
+      "mp4",
+      "mp3"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -1993,7 +2015,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "live-verified",
     "last_live_test": "2026-12-16",
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -2023,7 +2045,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Publicly shared files with provider-enabled downloads only. Sign-in and confirmation pages stop the import.",
@@ -2052,7 +2074,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
@@ -2082,7 +2104,7 @@
       "png",
       "jpg"
     ],
-    "quality": "Source-dependent; up to 720p video or 128 kbps MP3",
+    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "unverified",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",

@@ -36,6 +36,7 @@ class Egress(socketserver.StreamRequestHandler):
             first=self.rfile.readline(1024).decode("ascii")
             match=re.fullmatch(r"CONNECT ([A-Za-z0-9.-]+):443 HTTP/1\.[01]\r\n",first)
             if not match or not any(matches(match[1].lower(),host) for host in self.server.domains):
+                if match and len(self.server.denied)<12:self.server.denied.add(match[1].lower())
                 self.wfile.write(b"HTTP/1.1 403 Forbidden\r\n\r\n")
                 return
             for _ in range(32):
@@ -65,13 +66,14 @@ def outbound(domains,path=SOCKET):
         os.unlink(path)
     with Broker(path,Egress) as server:
         os.chmod(path,0o660)
+        server.denied=set()
         server.domains=domains
         server.deadline=time.monotonic()+110
         server.lock=threading.Lock()
         server.remaining=90*1024*1024
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
-            yield
+            yield server
         finally:
             server.deadline=0
             server.shutdown()
