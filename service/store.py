@@ -47,5 +47,5 @@ def catalog():
     return json.loads((MEDIA / "catalog.json").read_text())
 
 def public_job(row):
-    return {key: row[key] for key in ("id", "state", "format", "progress", "updated")}
+    return {key: row[key] for key in ("id", "state", "format", "progress", "updated", "output_bytes")}
 

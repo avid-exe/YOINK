@@ -12,6 +12,6 @@ jobs:
       - run: mypy --ignore-missing-imports service
       - run: bandit -q -r service -lll
       - run: python3 -m compileall -q service ops tests
-      - run: node --check web/app.js && node --check api/gateway.mjs
+      - run: node --check web/app.js && node --check web/results.js && node --check api/gateway.mjs
       - run: /usr/bin/python3 -m unittest discover -s tests -v
 

@@ -7,15 +7,7 @@ Paste an eligible link, inspect its media details, choose an output and download
 
 ## Source support
 
-| Source | Eligibility | Available outputs |
-| --- | --- | --- |
-| YOINK color study | Built-in three-second fixture generated on the VM | MP4, MP3 |
-| Internet Archive | Public movie detail URL, CC0 or public-domain mark, public H.264 MP4 no larger than 3.5 MB, 720p and 15 minutes maximum | MP4, MP3 when audio exists |
-| Wikimedia Commons | File page for a public-domain or CC0 JPEG or PNG with no declared restrictions, maximum 3.5 MB, 2.5 megapixels and 2048 pixels per side | JPG, PNG |
-| Operator library | Reviewed, permitted public MP4 imported ahead of time | MP4 and MP3 according to stream inspection |
-| Remaining platform directory | Hostname recognition. Catalog labels indicate eligibility | No automatic extraction |
-
-The Archive clip “Animated Floating Spheres On Water” declares CC0 and allows downloading and remixing. The downloadable formats depend on the streams actually present. Wikimedia’s Example.jpg is a small public-domain image fixture.
+The registry covers 72 media integrations and nine music services with official links. Provider adapters use yt-dlp, gallery-dl, public APIs, RSS enclosures and direct HTTP. FFmpeg prepares supported exports. See the [per-platform sample results](docs/platform-checks.md) for verified exports and provider blockers.
 
 ## Architecture
 
@@ -23,7 +15,7 @@ The Vercel function serves the frontend bundle, and calls the private HTTPS Inst
 
 The API records jobs transactionally in SQLite WAL mode. The systemd worker holds an exclusive lock for its lifetime, recovers interrupted attempts on startup, converts inside a private network namespace, validates the result, and publishes it with an atomic rename. The serialized source service fetches provider metadata, validates licenses, pins HTTPS connections to verified public IPv4 addresses and rechecks redirect destinations. It stages bounded source files on the persistent disk. Data from the browser never becomes a shell command.
 
-Job artifacts expire after 30 minutes. Terminal metadata is retained for about a day. The source cache holds at most 32 files and prunes unused entries after one hour. Built-in and operator-approved library assets have independent retention. Hosted delivery is bounded to 4 MB per file. The SSH path also supports larger operator-library files.
+Job artifacts expire after 30 minutes. Terminal metadata is retained for about a day. The source cache holds at most 32 files and prunes unused entries after one hour. Built-in and operator-approved library assets have independent retention. The browser retrieves larger exports in 3 MiB ranges and checks each part before saving the file.
 
 ## Running locally
 
