@@ -25,17 +25,18 @@ class PinnedConnection(http.client.HTTPSConnection):
             raw.close()
             raise
 
-def read_https(url,limit):
+def read_https(url,limit,hosts=None):
     deadline=time.monotonic()+15
     for _ in range(4):
         parsed=urlsplit(url)
         host=parsed.hostname or ""
-        if parsed.scheme!="https" or parsed.username or parsed.password or parsed.port not in (None,443) or not (host=="archive.org" or re.fullmatch(r"[a-z0-9.-]+\.archive\.org",host)):
+        permitted=host in hosts if hosts else host=="archive.org" or re.fullmatch(r"[a-z0-9.-]+\.archive\.org",host)
+        if parsed.scheme!="https" or parsed.username or parsed.password or parsed.port not in (None,443) or not permitted:
             raise ValueError("Invalid source")
         conn=PinnedConnection(host,timeout=5,context=ssl.create_default_context())
         try:
             path=parsed.path+("?"+parsed.query if parsed.query else "")
-            conn.request("GET",path,headers={"Accept-Encoding":"identity","User-Agent":"YOINK-private/1.0"})
+            conn.request("GET",path,headers={"Accept-Encoding":"identity","User-Agent":"YOINK/1.0 (https://github.com/avid-exe/YOINK)"})
             res=conn.getresponse()
             if res.status in (301,302,303,307,308):
                 url=urljoin(url,res.getheader("Location",""))

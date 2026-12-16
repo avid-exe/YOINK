@@ -1,0 +1,15 @@
+[Unit]
+Description=Encrypt YOINK private state
+ConditionPathExists=/etc/yoink/backup-recipient.pem
+RequiresMountsFor=/data/yoink
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /data/yoink/current/ops/backup.py
+PrivateNetwork=true
+ProtectHome=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/data/yoink/backups
+UMask=0077
+

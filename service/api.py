@@ -12,6 +12,7 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from commons import title_from_url
 from sources import find
 from threading import BoundedSemaphore
 from archive import DETAIL
@@ -75,7 +76,7 @@ class API(BaseHTTPRequestHandler):
                 return self.reply(200 if ok else 503, {"service":"yoink","status":"ok" if ok else "starting"})
             if path in ("/api/metadata","/api/jobs") and self.command=="POST":
                 url = body.get("url")
-                if isinstance(url,str) and DETAIL.fullmatch(url) and path == "/api/metadata":
+                if isinstance(url,str) and (DETAIL.fullmatch(url) or title_from_url(url)) and path == "/api/metadata":
                     if not IMPORT_SLOT.acquire(blocking=False):
                         return self.reply(429, {"error":"Another source is being checked. Try again shortly."})
                     try:
@@ -85,9 +86,9 @@ class API(BaseHTTPRequestHandler):
                 else:
                     item = find(url)
                 if not item:
-                    return self.reply(422, {"error":"No eligible source. Try a small public-domain Internet Archive movie or a library link."})
+                    return self.reply(422, {"error":"No eligible source. Try an eligible public-domain Internet Archive movie, Wikimedia Commons image, or approved library link."})
                 if path == "/api/metadata":
-                    return self.reply(200,{k:item[k] for k in ("title","duration","height","formats")})
+                    return self.reply(200,{k:item[k] for k in ("title","duration","height","width","kind","formats") if k in item})
                 fmt, key = body.get("format"), body.get("request")
                 if fmt not in item["formats"] or not isinstance(key,str) or not re.fullmatch(r"[a-zA-Z0-9-]{16,64}",key):
                     raise ValueError()

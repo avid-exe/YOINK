@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily YOINK metadata snapshot
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
