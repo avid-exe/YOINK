@@ -8,6 +8,7 @@ import tempfile
 import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
+from downloader import import_reviewed
 from store import LIMIT, MEDIA, SAMPLE
 from worker import probe
 
@@ -20,7 +21,9 @@ def ingest(url,title):
             parsed=urlsplit(url)
             if parsed.scheme!="https" or parsed.username or parsed.password or parsed.hostname not in {"www.youtube.com","vimeo.com","archive.org","www.dailymotion.com"}:
                 raise ValueError("Use a reviewed public HTTPS platform link")
-            subprocess.run(["yt-dlp","--ignore-config","--no-playlist","--no-cache-dir","--max-filesize","32M","--match-filter","duration <= 900 & !is_live","-f","best[ext=mp4][height<=720][vcodec!=none]","--no-progress","--no-write-info-json","-o",str(file),"--",url],check=True,timeout=180)
+            if os.geteuid()==0:
+                raise ValueError("Use the restricted importer account for external sources")
+            import_reviewed(url,file,LIMIT)
         data=probe(file)
         video=next(s for s in data["streams"] if s["codec_type"]=="video")
         formats=["mp4"]+(["mp3"] if any(s["codec_type"]=="audio" for s in data["streams"]) else [])

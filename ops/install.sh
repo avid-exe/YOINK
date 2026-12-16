@@ -9,10 +9,11 @@ test -f "$release/web/index.html"
 exec 9>/run/lock/yoink-deploy
 flock -n 9
 getent group yoink >/dev/null || groupadd --system yoink
-for role in worker api source; do
+for role in worker api source import; do
   id "yoink-$role" >/dev/null 2>&1 || useradd --system -g yoink -M -s /usr/sbin/nologin "yoink-$role"
 done
 install -d -m 0750 -o root -g yoink "$base" "$base/library" "$base/releases"
+chown yoink-import:yoink "$base/library"
 install -d -m 0770 -o yoink-worker -g yoink "$base/state"
 install -d -m 0750 -o yoink-worker -g yoink "$base/outputs"
 install -d -m 0750 -o yoink-source -g yoink "$base/sources"

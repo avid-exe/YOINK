@@ -5,7 +5,6 @@ import json
 import os
 import shutil
 import socketserver
-import subprocess
 import time
 from pathlib import Path
 from commons import HOSTS, lookup_image, title_from_url
@@ -13,11 +12,12 @@ from PIL import Image
 from archive import DETAIL, MAX_MEDIA, lookup, read_https
 from store import ROOT, connect, now
 from worker import probe
+from downloader import download_selected
 
 CACHE=ROOT/"sources"
 SOCKET=Path(os.getenv("YOINK_SOURCE_SOCKET","/run/yoink-source/catalog.sock"))
 
-recent_imports=deque()
+recent_imports: deque[float]=deque()
 
 def prune():
     for meta in CACHE.glob("*.json"):
@@ -49,19 +49,20 @@ def acquire(url):
     recent_imports.append(time.monotonic())
     selected=lookup_image(url) if is_image else lookup(url)
     media=CACHE/(key+"."+selected.get("ext","mp4"))
-    data=read_https(selected["url"],MAX_MEDIA,HOSTS if is_image else None)
-    if len(data)!=selected["size"]:
-        raise ValueError()
     tmp=CACHE/(key+".partial")
     try:
-        tmp.write_bytes(data)
         if is_image:
+            data=read_https(selected["url"],MAX_MEDIA,HOSTS)
+            if len(data)!=selected["size"]:
+                raise ValueError()
+            tmp.write_bytes(data)
             with Image.open(tmp) as image:
                 if image.format not in {"JPEG","PNG"} or image.size!=(selected["width"],selected["height"]) or getattr(image,"n_frames",1)!=1:
                     raise ValueError()
                 image.verify()
             item=dict(url=url,file=media.name,source="commons",kind="image",title=selected["title"],width=selected["width"],height=selected["height"],duration=0,formats=["jpg","png"])
         else:
+            download_selected(selected,tmp)
             info=probe(tmp)
             video=next(s for s in info["streams"] if s["codec_type"]=="video" and s.get("codec_name")=="h264")
             if "mp4" not in info["format"]["format_name"] or not 0<int(video["height"])<=720:

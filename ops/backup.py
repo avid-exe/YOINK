@@ -1,5 +1,4 @@
 """Encrypt a consistent SQLite snapshot to the operator's off-machine recipient."""
-import json
 import os
 import sqlite3
 import subprocess

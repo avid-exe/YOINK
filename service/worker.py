@@ -8,7 +8,7 @@ import time
 from contextlib import closing
 from PIL import Image
 from sources import find
-from store import LIMIT, MEDIA, OUTPUT, ROOT, TTL, catalog, connect, initialize, now
+from store import LIMIT, MEDIA, OUTPUT, ROOT, TTL, connect, initialize, now
 
 stopping = False
 def stop(*_):
@@ -27,7 +27,7 @@ def probe(path):
     duration=float(data["format"]["duration"])
     if not 0 < duration <= 900 or path.stat().st_size > LIMIT:
         raise ValueError("media limits")
-    if any(s.get("height",0)>720 for s in data["streams"]):
+    if any(s.get("height",0)>720 or s.get("width",0)>1280 for s in data["streams"]):
         raise ValueError("resolution limit")
     return data
 
@@ -37,7 +37,7 @@ def convert(db,row):
     fmt=row["format"]
     dest=OUTPUT/(row["id"]+"."+fmt)
     temp=OUTPUT/(row["id"]+".partial."+fmt)
-    args=["ffmpeg","-nostdin","-v","error","-y","-protocol_whitelist","file,pipe","-f","mov","-i",str(src)]
+    args=["ffmpeg","-nostdin","-v","error","-y","-protocol_whitelist","file,pipe","-threads","2","-f","mov","-i",str(src)]
     duration=(row["end"] if row["end"] is not None else item["duration"])-row["start"]
     trimmed=bool(row["start"] or row["end"] is not None)
     if trimmed:

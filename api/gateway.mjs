@@ -6,6 +6,8 @@ import {join} from 'node:path';
 const digest=value=>createHash('sha256').update(value).digest();
 export default async function gateway(req,res) {
   res.setHeader('Cache-Control','private, no-store');
+  res.setHeader('X-Frame-Options','DENY');
+  res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('X-Robots-Tag','noindex');
   res.setHeader('X-Content-Type-Options','nosniff');
   const pass=process.env.YOINK_PREVIEW_PASSWORD;

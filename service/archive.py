@@ -2,7 +2,6 @@
 import http.client
 import ipaddress
 import json
-import math
 import re
 import socket
 import ssl
@@ -30,7 +29,7 @@ def read_https(url,limit,hosts=None):
     for _ in range(4):
         parsed=urlsplit(url)
         host=parsed.hostname or ""
-        permitted=host in hosts if hosts else host=="archive.org" or re.fullmatch(r"[a-z0-9.-]+\.archive\.org",host)
+        permitted=any(host==entry or (entry.startswith("*.") and host.endswith(entry[1:])) for entry in hosts) if hosts else host=="archive.org" or re.fullmatch(r"[a-z0-9.-]+\.archive\.org",host)
         if parsed.scheme!="https" or parsed.username or parsed.password or parsed.port not in (None,443) or not permitted:
             raise ValueError("Invalid source")
         conn=PinnedConnection(host,timeout=5,context=ssl.create_default_context())

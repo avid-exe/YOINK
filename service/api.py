@@ -17,7 +17,7 @@ from commons import title_from_url
 from sources import find
 from threading import BoundedSemaphore
 from archive import DETAIL
-from store import OUTPUT, ROOT, TTL, catalog, connect, initialize, now, public_job
+from store import OUTPUT, ROOT, TTL, connect, initialize, now, public_job
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 IMPORT_SLOT = BoundedSemaphore(1)
@@ -35,6 +35,7 @@ class API(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def headers_common(self, size):
+        self.send_header("X-Frame-Options","DENY")
         self.send_header("Content-Length", str(size))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
@@ -151,7 +152,24 @@ class API(BaseHTTPRequestHandler):
             self.reply(503,{"error":"Service temporarily unavailable"})
     do_GET = do_POST = do_DELETE = handle_route
 
+class PrivateServer(ThreadingHTTPServer):
+    slots=BoundedSemaphore(24)
+    def process_request(self,request,address):
+        if not self.slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request,address)
+        except BaseException:
+            self.slots.release()
+            raise
+    def process_request_thread(self,request,address):
+        try:
+            super().process_request_thread(request,address)
+        finally:
+            self.slots.release()
+
 if __name__=="__main__":
     initialize()
-    ThreadingHTTPServer((os.getenv("YOINK_BIND","127.0.0.1"),int(os.getenv("PORT","5100"))),API).serve_forever()
+    PrivateServer((os.getenv("YOINK_BIND","127.0.0.1"),int(os.getenv("PORT","5100"))),API).serve_forever()
 
