@@ -41,8 +41,6 @@ function detect() {
   let host='';
   try { host=new URL(input.value).hostname.toLowerCase(); } catch {}
   S.p=PL.find(p=>p.h.some(h=>host===h || host.endsWith('.'+h))) || (input.value===sample?{id:'sample',n:'YOINK library',c:'#5271ff'}:null);
-  $('#permission-row').hidden=!S.p?.t || S.p.h?.some(h=>h==='archive.org'||h.includes('wikimedia.org'));
-  $('#permission').checked=false;
   S.st='idle';
   $('#lead').innerHTML=ic('link');
   $('#badge').textContent=S.p?S.p.n+' detected':'Auto Detect';
@@ -64,11 +62,9 @@ async function inspect() {
   $('#media-settings').hidden=true;
   renderLoading();
   try {
-    const permission=$('#permission').checked;
-    if(!$('#permission-row').hidden && !permission){status('Confirm permission below the link field to continue.');$('#permission').focus();return}
     let item;
     do {
-      item=await api('metadata','POST',{url,permission});
+      item=await api('metadata','POST',{url});
       if(seq!==generation)return;
       if(item.pending)await pause(1600);
     } while(item.pending && seq===generation);
@@ -77,7 +73,7 @@ async function inspect() {
       const link=document.createElement('a');link.className='btn pri';link.href=item.official_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open '+item.title;panel.append(link);return;
     }
     if(seq!==generation)return;
-    showReady(url,item,permission,seq);
+    showReady(url,item,seq);
   } catch(err){
     if(seq!==generation)return;
     const panel=status(err.message);

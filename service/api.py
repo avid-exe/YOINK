@@ -82,8 +82,6 @@ class API(BaseHTTPRequestHandler):
                     if path=="/api/metadata":
                         return self.reply(200,{"kind":"link","title":row_platform["name"],"official_url":url})
                     return self.reply(422,{"error":"Use the official playback link for this platform."})
-                if row_platform and row_platform["id"] not in {"archive","wiki"} and body.get("permission") is not True:
-                    return self.reply(422,{"error":"Confirm you have permission to download this media."})
                 if row_platform and path == "/api/metadata":
                     if not IMPORT_SLOT.acquire(blocking=False):
                         return self.reply(429, {"error":"Another source is being checked. Try again shortly."})
@@ -134,7 +132,11 @@ class API(BaseHTTPRequestHandler):
             if match:
                 row=db.execute("SELECT * FROM jobs WHERE id=? AND owner=?",(match[1],owner)).fetchone()
                 if row and self.command=="GET" and not match[2]:
-                    return self.reply(200,public_job(row))
+                    status=public_job(row)
+                    if row["state"]=="completed":
+                        item=find(row["url"]) or {}
+                        status.update({k:item[k] for k in ("poster","creator") if item.get(k)})
+                    return self.reply(200,status)
                 if row and self.command=="DELETE" and not match[2]:
                     db.execute("UPDATE jobs SET state='cancelled',updated=? WHERE id=? AND state IN ('queued','running')",(now(),match[1]))
                     return self.reply(200,public_job(db.execute("SELECT * FROM jobs WHERE id=?",(match[1],)).fetchone()))

@@ -75,6 +75,7 @@ async function followJob(saved,seq,automatic){
     try{
       const j=await api('jobs/'+id);
       if(seq!==generation)return;
+      if(j.poster&&!item.poster){item.poster=j.poster;if(j.creator)item.creator=j.creator;sessionStorage.setItem('job',JSON.stringify(saved))}
       const actions=resultCard(item,choice,j.state==='running'?'converting':j.state);
       if(j.state==='completed'){
         let save;
@@ -103,7 +104,7 @@ async function followJob(saved,seq,automatic){
     await pause(delay);delay=Math.min(6500,delay*1.5);
   }
 }
-function showReady(url,item,permission,seq){
+function showReady(url,item,seq){
   const settings=$('#media-settings');settings.hidden=false;settings.replaceChildren();
   const selector=(label,options)=>{
     const sel=element('select','btn');sel.setAttribute('aria-label',label);
@@ -127,7 +128,7 @@ function showReady(url,item,permission,seq){
       submit.disabled=true;
       for(const field of settings.querySelectorAll('input,select'))field.disabled=true;
       try{
-        const j=await api('jobs','POST',{url,permission,request,...choice});
+        const j=await api('jobs','POST',{url,request,...choice});
         if(seq!==generation)return;
         const saved={id:j.id,url,item,choice};sessionStorage.setItem('job',JSON.stringify(saved));
         await followJob(saved,seq,true);
