@@ -1,0 +1,35 @@
+[Unit]
+Description=YOINK %i
+After=local-fs.target
+RequiresMountsFor=/data/yoink
+
+[Service]
+User=yoink-%i
+Group=yoink
+WorkingDirectory=/data/yoink/current
+ExecStart=/usr/bin/python3 -B service/%i.py
+EnvironmentFile=-/etc/yoink/%i.env
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+UMask=0007
+ReadWritePaths=/data/yoink/state
+MemoryMax=640M
+CPUQuota=180%
+TasksMax=48
+LimitFSIZE=40M
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
+
