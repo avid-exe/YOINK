@@ -101,7 +101,7 @@ def import_platform(url,row,key):
     if "error" in result:
         raise SourceError(result["error"])
     ext=result.pop("ext")
-    if ext not in {"png","mp4"}:
+    if ext not in {"png","jpg","webp","mp4"}:
         raise ValueError()
     name=key+"."+ext
     source=ROOT/"incoming"/key/("ready."+ext)
@@ -139,7 +139,7 @@ def resolve(url):
     meta=CACHE/(key+".json")
     if meta.is_file():
         item=json.loads(meta.read_text())
-        if item.get("revision",0)>=(5 if row["id"]=="ig" else 4):
+        if item.get("revision",0)>=(5 if row["id"] in {"ig","pn"} else 4):
             if add_poster(CACHE,item):
                 updated=meta.with_suffix(".metadata")
                 updated.write_text(json.dumps(item))

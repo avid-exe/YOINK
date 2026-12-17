@@ -154,11 +154,23 @@ def adapter(mode,url,row,folder):
         return media(url,folder,row["name"])
     raise ValueError()
 
-def normalize(path,title,folder):
+def normalize(path,title,folder,keep_image=False):
     if path.stat().st_size>LIMIT:
         raise SourceError("The source exceeds the download size limit.")
     try:
         with Image.open(path) as img:
+            original={"JPEG":"jpg","PNG":"png","WEBP":"webp"}.get(img.format or "")
+            if keep_image and original and not getattr(img,"is_animated",False):
+                if img.width*img.height>16_000_000 or max(img.size)>8192:
+                    raise SourceError("The original exceeds the image pixel limit.")
+                width,height=img.size
+                img.verify()
+                shutil.copyfile(path,folder/("ready."+original))
+                formats=[original]
+                if width*height<=2_500_000 and max(width,height)<=2048:
+                    formats.extend(ext for ext in ("png","jpg") if ext!=original)
+                return dict(title=title,kind="image",width=width,height=height,duration=0,
+                            formats=formats,original_format=original,ext=original)
             if img.width*img.height>2_500_000 or max(img.size)>2048:
                 raise SourceError("The image exceeds the pixel limit.")
             if not getattr(img,"is_animated",False):
@@ -223,9 +235,9 @@ def perform(request):
             with tempfile.TemporaryDirectory(dir=folder) as tmp:
                 path,title=adapter(mode,url,row,Path(tmp))
                 meta=title if isinstance(title,dict) else {"title":title or row["name"]}
-                result=normalize(path,meta["title"],folder)
+                result=normalize(path,meta["title"],folder,keep_image=row["id"]=="pn")
                 result["source_bytes"]=(folder/("ready."+result["ext"])).stat().st_size
-                return dict(result,engine=mode,creator=meta.get("creator",""),revision=5 if row["id"]=="ig" else 4)
+                return dict(result,engine=mode,creator=meta.get("creator",""),revision=5 if row["id"] in {"pn","ig"} else 4)
         except SourceError as error:
             if "sign-in" in str(error):
                 raise

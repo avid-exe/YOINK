@@ -230,29 +230,28 @@
       "pinterest.com",
       "pin.it"
     ],
-    "types": "I",
+    "types": "IVA",
     "engines": [
-      "gallery-dl",
       "yt-dlp",
-      "direct-http",
-      "page-media"
+      "gallery-dl"
     ],
     "cdn": [
       "pinimg.com"
     ],
     "authentication": "Public links only; no account credentials",
     "formats": [
+      "mp4",
+      "mp3",
+      "jpg",
       "png",
-      "jpg"
+      "webp"
     ],
-    "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
+    "quality": "Highest eligible video rendition up to 1080p. Original JPEG, PNG and WebP photos keep their native pixels and encoding.",
     "status": "media-prefix",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
-      "yt-dlp",
-      "direct-http",
-      "page-media"
+      "gallery-dl"
     ],
     "last_check_result": "Media bytes verified, full export pending",
     "last_successful_integration_test": {

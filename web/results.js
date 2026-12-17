@@ -200,7 +200,7 @@ function showReady(url,item,seq){
         download.type='submit';form.append(download);actions.append(form);
       }else actions.append(element('span','st',hdStatus));
     }
-    const submit=actionButton(actions,fullTikTok?'Download standard':S.p?.id==='ig' && item.kind==='video' && choice.format==='mp4' && !choice.height && choice.end==null && Math.min(item.width,item.height)>=720?'Download HD':'Download',async()=>{
+    const submit=actionButton(actions,fullTikTok?'Download standard':item.original_format===choice.format?'Download original photo':['ig','pn'].includes(S.p?.id) && item.kind==='video' && choice.format==='mp4' && !choice.height && choice.end==null && Math.min(item.width,item.height)>=720?'Download HD':'Download',async()=>{
       if(choice.end!=null && !(choice.start>=0&&choice.end>choice.start&&choice.end<=item.duration)){toast('Choose a trim range within the source duration.');return}
       submit.disabled=true;setActivity('queued');
       for(const field of settings.querySelectorAll('input,select'))field.disabled=true;

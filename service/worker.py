@@ -2,6 +2,7 @@
 import fcntl
 import json
 import os
+import shutil
 import signal
 import subprocess
 import time
@@ -60,10 +61,13 @@ def convert(db,row):
             with Image.open(src) as image:
                 if image.size!=(item["width"],item["height"]):
                     raise ValueError("Image dimensions changed")
-                pixels=image.convert("RGB" if fmt=="jpg" else "RGBA")
-                pixels.save(temp,"JPEG" if fmt=="jpg" else "PNG")
-            if temp.stat().st_size>3_900_000:
-                raise ValueError("Export exceeds the gateway limit")
+                if item.get("original_format")==fmt:
+                    shutil.copyfile(src,temp)
+                else:
+                    pixels=image.convert("RGB" if fmt=="jpg" else "RGBA")
+                    pixels.save(temp,"JPEG" if fmt=="jpg" else "PNG")
+            if temp.stat().st_size>LIMIT:
+                raise ValueError("Export exceeds the download limit")
             with Image.open(temp) as check:
                 check.verify()
         else:
