@@ -17,7 +17,7 @@ The directory lists 23 platforms. It includes every provider with a verified ful
 
 ## Architecture
 
-The Vercel function serves the frontend bundle, and calls the private HTTPS InstaBox port using two server-held credentials. Each browser gets an independent HttpOnly job-ownership cookie. The local tunnel connects to the same VM API. Python's HTTP and SQLite libraries keep the services small. The frontend uses the artifact's existing DOM and Canvas code. No frontend build or package installation is required.
+Production deployments on `main` are built by the existing Vercel Git integration. The `Record Vercel production deployment` workflow mirrors Vercel's commit status into GitHub Deployments for the `Production` environment (limited to `main`), reporting pending, in-progress, successful and failed states with the live URL. The Vercel function serves the frontend bundle, and calls the private HTTPS InstaBox port using two server-held credentials. Each browser gets an independent HttpOnly job-ownership cookie. The local tunnel connects to the same VM API. Python's HTTP and SQLite libraries keep the services small. The frontend uses the artifact's existing DOM and Canvas code. No frontend build or package installation is required.
 
 The API records jobs transactionally in SQLite WAL mode. The systemd worker holds an exclusive lock for its lifetime, recovers interrupted attempts on startup, converts inside a private network namespace, validates the result, and publishes it with an atomic rename. The serialized source service fetches provider metadata, validates licenses, pins HTTPS connections to verified public IPv4 addresses and rechecks redirect destinations. It stages bounded source files on the persistent disk. Data from the browser never becomes a shell command.
 
@@ -56,6 +56,7 @@ node --check web/background.js
 node --check web/app.js
 node --check web/results.js
 node --check api/gateway.mjs
+node --check ops/record-vercel-deployment.mjs
 ```
 
 See [release verification](docs/verification.md), [operations](docs/operations.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md). No license grant for the supplied brand artwork is assumed.
