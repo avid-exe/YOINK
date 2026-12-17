@@ -38,11 +38,11 @@ function resultCard(item,choice,state='ready'){
   meta.append(element('span','',p.n||'YOINK library'));
   if(item.duration)meta.append(element('span','',elapsed(item.duration)));
   chips.append(element('span','',choice.format.toUpperCase()));
-  const quality=item.kind==='image'?item.width+' × '+item.height:choice.format==='mp3'?'128 kbps':choice.height?choice.height+'p':'Auto · '+item.height+'p';
+  const quality=item.kind==='image'?item.width+' × '+item.height:choice.format==='mp3'?'128 kbps':choice.height?choice.height+'p':item.width+' x '+item.height;
   chips.append(element('span','',quality));
   if(choice.format==='mp4' && !choice.height && choice.end==null){
     for(const [codec,rate] of [[item.video_codec,item.video_bitrate],[item.audio_codec,item.audio_bitrate]]){
-      if(codec)chips.append(element('span','',codec.toUpperCase()+(Number(rate)>0?' � '+Math.round(rate/1000)+' kbps':'')));
+      if(codec)chips.append(element('span','',codec.toUpperCase()+(Number(rate)>0?' / '+Math.round(rate/1000)+' kbps':'')));
     }
     const [frames,seconds]=String(item.fps||'').split('/').map(Number);
     if(seconds&&frames)chips.append(element('span','',(frames/seconds).toFixed(2)+' fps'));
@@ -138,7 +138,7 @@ function showReady(url,item,seq){
     settings.append(sel);return sel;
   };
   const format=selector('Output format',item.formats.map(f=>[f.toUpperCase(),f]));
-  const quality=selector('Video quality',[['Auto · '+item.height+'p',0],...[1080,720,480,360,180].filter(h=>h<item.height).map(h=>[h+'p',h])]);
+  const quality=selector('Video quality',[['Maximum quality - '+item.width+' x '+item.height,0],...[1080,720,480,360,180].filter(h=>h<item.height).map(h=>[h+'p',h])]);
   const trimLabel=element('label','btn'),trim=element('input');trim.type='checkbox';trimLabel.append(trim,' Trim');settings.append(trimLabel);
   const times=element('div','trow');settings.append(times);
   const timeField=(name,v)=>{const label=element('label','',name),field=element('input');field.type='number';field.min=0;field.max=item.duration;field.step='any';field.value=v;field.style.width='5em';label.append(field);times.append(label);return field};
