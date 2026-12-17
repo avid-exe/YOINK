@@ -51,6 +51,8 @@ Open http://127.0.0.1:5173. This setup runs the sample and operator library. On-
 
 ```sh
 TMPDIR=/path/to/disk-with-1GiB-free python3 -m unittest discover -s tests -v
+node --check web/interface.js
+node --check web/background.js
 node --check web/app.js
 node --check web/results.js
 node --check api/gateway.mjs
