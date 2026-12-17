@@ -28,7 +28,7 @@ nav img{height:38px;width:auto;display:block}
 @keyframes wig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-3px)}}
 nav .sp{flex:1}
 nav a,.ib{color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:500;font-size:14px}
-nav a:hover,.ib:hover{background:var(--hv);color:var(--tx)}
+nav a:focus-visible,.ib:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .ib{border:1px solid var(--bd);background:var(--sf);display:grid;place-items:center;width:36px;height:36px;padding:0}
 .sup{border:1px solid var(--bd);color:var(--tx)!important;display:inline-flex;gap:6px;align-items:center}
 .sup svg{color:var(--ac)}
@@ -304,10 +304,11 @@ h1{letter-spacing:-.04em}
 .st.ok svg{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .proto{opacity:.85}
 </style>
-<link rel="icon" href="/favicon.png"><style>.mascot{filter:url(#blob-yellow)}:root[data-theme="dark"] .mascot{filter:none}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mascot{filter:none}}</style><style>#media-settings[hidden],#media-settings [hidden]{display:none}#media-settings{flex-wrap:wrap}.res .thumb{align-self:stretch}.rb h3{overflow-wrap:anywhere}.act .st{font-size:12px}#platform-detail:not(:empty){padding:14px;margin:10px 0;background:var(--sf);border-radius:10px}#platform-detail p{margin:4px 0}</style><style>.thumb .media-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb .dur{z-index:1}</style><style>
+<link rel="icon" href="/favicon.png"><style>#media-settings[hidden],#media-settings [hidden]{display:none}#media-settings{flex-wrap:wrap}.res .thumb{align-self:stretch}.rb h3{overflow-wrap:anywhere}.act .st{font-size:12px}#platform-detail:not(:empty){padding:14px;margin:10px 0;background:var(--sf);border-radius:10px}#platform-detail p{margin:4px 0}</style><style>.thumb .media-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb .dur{z-index:1}</style><style>
 .btn.pri:hover:not([disabled]),.chip:hover{transform:none}
 .btn.pri::after{content:none}
-nav a:first-child:hover{background:transparent}
+.tile:is(:hover,:focus-visible) svg{transform:none}
+@media(prefers-reduced-motion:reduce){.mascot,.mascot.grab{animation:none}}
 #media-settings select{font:inherit;font-size:.85rem;cursor:pointer}
 @supports (appearance:base-select){
   #media-settings select,#media-settings select::picker(select){appearance:base-select}
@@ -330,7 +331,7 @@ nav a:first-child:hover{background:transparent}
  <button class="ib" id="theme" aria-label="Toggle light or dark theme"></button>
 </nav>
 
-<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="blob-yellow" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 1 0 0  0 .3 .7 0 0  .8 .2 0 0 0  0 0 0 1 0"/></filter></svg><main id="top">
+<main id="top">
 <div class="hero">
  <h1>Paste it. Yoink it!. Done.</h1>
  <p>Save a video or extract its audio from an eligible media link.</p>

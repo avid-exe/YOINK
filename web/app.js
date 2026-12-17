@@ -50,7 +50,7 @@ function detect() {
   S.p=PL.find(p=>p.h.some(h=>host===h || host.endsWith('.'+h))) || (input.value===sample?{id:'sample',n:'YOINK library',c:'#5271ff'}:null);
   S.st='idle';
   const brand=S.p && S.p.id!=='sample'?pi(S.p):ic('link');
-  $('#lead').innerHTML=brand;
+  $('#lead').innerHTML=ic('link');
   const badge=$('#badge');
   const state=S.p?S.p.id:input.value.trim()?(host?'unsupported':'invalid'):'empty';
   if(badge.dataset.state!==state){
@@ -59,7 +59,12 @@ function detect() {
     badge.innerHTML=S.p?brand:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path class="sl" d="M7 12h10"/></svg>';
     const label=S.p?S.p.n+' detected':state==='unsupported'?'Platform not supported':state==='invalid'?'Enter a valid link':'Auto Detect';
     badge.append(element('span','',label));
-    if(S.p){void badge.offsetWidth;badge.classList.add('ok')}
+    if(S.p){
+      const mascot=$('#mascot');
+      mascot.classList.remove('grab');
+      void badge.offsetWidth;
+      badge.classList.add('ok');mascot.classList.add('grab');
+    }
     else if(state!=='empty')badge.classList.add(state==='invalid'?'er':'wn');
   }
   $('#clear').hidden=!input.value;
