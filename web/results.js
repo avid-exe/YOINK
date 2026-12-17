@@ -57,7 +57,7 @@ function actionButton(panel,label,fn){
   const b=button(panel,label,fn);b.classList.add('pri');b.prepend(document.createRange().createContextualFragment(ic('dl')));return b;
 }
 let activeTransfer;
-async function saveFile(job,onProgress,signal){
+async function saveFile(job,onProgress,signal,name){
   const href='/api/jobs/'+job.id+'/file',total=job.output_bytes,parts=[];
   const ranged=total>3_900_000,step=ranged?3*1024*1024:total;
   if(!(total>0))throw Error('File is empty.');
@@ -78,7 +78,7 @@ async function saveFile(job,onProgress,signal){
     if(received!==end+1)throw Error('Incomplete response. Try again.');
   }
   const objectUrl=URL.createObjectURL(new Blob(parts,{type}));
-  const a=element('a');a.href=objectUrl;a.download='yoink.'+job.format;document.body.append(a);a.click();a.remove();
+  const a=element('a');a.href=objectUrl;a.download=name;document.body.append(a);a.click();a.remove();
   if(objectUrl)setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
 }
 async function followJob(saved,seq,automatic){
@@ -101,7 +101,9 @@ async function followJob(saved,seq,automatic){
           bar.append(fill);actions.append(bar,percent);
           const cancel=button(actions,'Cancel',()=>controller.abort());
           try{
-            await saveFile(j,p=>{fill.style.width=p+'%';percent.textContent=p+'%';bar.setAttribute('aria-valuenow',p)},controller.signal);
+            const title=(item.title||'media').normalize('NFKC').replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,80).replace(/^-+|-+$/g,'')||'media';
+            const name='YOINK-'+(S.p?.n||'Library').replace(/[^a-z0-9]+/gi,'-')+'-'+title+'.'+j.format;
+            await saveFile(j,p=>{fill.style.width=p+'%';percent.textContent=p+'%';bar.setAttribute('aria-valuenow',p)},controller.signal,name);
             label.textContent='Complete';save.textContent='Save again';
           }catch(err){
             label.textContent=controller.signal.aborted?'Cancelled':'Download interrupted';

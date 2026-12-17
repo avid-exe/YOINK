@@ -103,6 +103,16 @@ async function inspect() {
     const panel=status(err.message);
     button(panel,'Retry',inspect);
     if(S.p && S.p.h)officialLink(panel,url,'Open on '+S.p.n);
+    if(S.p?.id==='yt' && err.status===422){
+      try{
+        const endpoint=new URL('https://www.youtube.com/oembed');endpoint.search=new URLSearchParams({url,format:'json'});
+        const response=await fetch(endpoint,{credentials:'omit',signal:AbortSignal.timeout(5000)});
+        if(response.ok){
+          const info=await response.json();
+          if(seq===generation && typeof info.title==='string')panel.prepend(element('strong','',info.title));
+        }
+      }catch{/* The provider error and playback link remain usable. */}
+    }
   }
 }
 $('#form').onsubmit=e=>{e.preventDefault();inspect()};
