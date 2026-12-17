@@ -3,6 +3,21 @@ const S = {st:'idle', p:null};
 const result = $('#res');
 const input = $('#url');
 let generation = 0;
+let activeResultTransition, resultSwapVersion = 0;
+const viewTransitionsEnabled = () => typeof document.startViewTransition === 'function' && !motionQuery.matches;
+function swapResult(apply, animate = viewTransitionsEnabled()) {
+  const version = ++resultSwapVersion;
+  if (activeResultTransition) { activeResultTransition.skipTransition(); activeResultTransition = null; }
+  const update = () => { if (version === resultSwapVersion) apply(); };
+  if (!animate || !viewTransitionsEnabled()) { update(); return; }
+  const transition = document.startViewTransition(update);
+  activeResultTransition = transition;
+  transition.ready.catch(() => {});
+  transition.updateCallbackDone.catch(() => {});
+  transition.finished.catch(() => {}).finally(() => { if (activeResultTransition === transition) activeResultTransition = null; });
+}
+const idleSettings=$('#media-settings').innerHTML;
+function showIdleSettings(){const settings=$('#media-settings');if(settings.dataset.ready==='1'){settings.innerHTML=idleSettings;delete settings.dataset.ready;settings.oninput=null}settings.hidden=false}
 const registry=new Map();
 const registryReady=fetch('/platforms.json').then(r=>r.json()).then(rows=>{
   for(const row of rows){
@@ -14,7 +29,7 @@ const registryReady=fetch('/platforms.json').then(r=>r.json()).then(rows=>{
       brand.availabilityLabel=row.last_check_result||row.status;
     }
   }
-  renderPlatforms();
+  syncPlatformTiles();
 }).catch(()=>{});
 function officialLink(panel,url,label){
   let target;
@@ -25,14 +40,13 @@ function officialLink(panel,url,label){
 }
 function status(text, state='idle') {
   S.st=state;
-  result.replaceChildren();
   const panel=document.createElement('div');
   panel.className='card';
   panel.style.cssText='padding:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap';
   const label=document.createElement('span');
   label.textContent=text;
   panel.append(label);
-  result.append(panel);
+  swapResult(()=>result.replaceChildren(panel));
   window.dispatchEvent(new Event('yoink-state'));
   return panel;
 }
@@ -49,7 +63,7 @@ window.addEventListener('yoink-state',()=>{
   if(busy)go.prepend(element('span','spin'));
 });
 function detect() {
-  activeTransfer?.abort();generation++;$('#media-settings').hidden=true;
+  activeTransfer?.abort();generation++;showIdleSettings();
   let host='';
   try { host=new URL(input.value).hostname.toLowerCase(); } catch {}
   S.p=PL.find(p=>p.h.some(h=>host===h || host.endsWith('.'+h))) || (input.value===sample?{id:'sample',n:'YOINK library',c:'#5271ff'}:null);
@@ -73,7 +87,7 @@ function detect() {
     else if(state!=='empty')badge.classList.add(state==='invalid'?'er':'wn');
   }
   $('#clear').hidden=!input.value;
-  result.replaceChildren();
+  swapResult(()=>result.replaceChildren(),false);
   window.dispatchEvent(new Event('yoink-state'));
 }
 async function api(path,method='GET',body) {
@@ -88,7 +102,7 @@ async function inspect() {
   activeTransfer?.abort();
   const seq=++generation, url=input.value.trim();
   if(!url){input.focus();return}
-  $('#media-settings').hidden=true;
+  showIdleSettings();
   renderLoading();
   try {
     const photoId=S.p?.id==='tt' && new URL(url).pathname.match(/^\/@[^/]+\/photo\/(\d+)\/?$/)?.[1];
@@ -173,5 +187,39 @@ try{const saved=JSON.parse(sessionStorage.getItem('job'));if(saved?.item&&saved?
 
 
 for(const trigger of document.querySelectorAll('footer [data-dialog]')){
-  trigger.addEventListener('click',()=>document.getElementById(trigger.dataset.dialog).showModal());
+  trigger.addEventListener('click',()=>{
+    const dialog=document.getElementById(trigger.dataset.dialog);
+    if(!dialog||dialog.open)return;
+    dialog.classList.remove('closing');
+    dialog.showModal();
+  });
+}
+for(const dialog of document.querySelectorAll('dialog')){
+  let closeTimer=0,onCloseEnd=null;
+  const finishClose=()=>{
+    if(closeTimer){clearTimeout(closeTimer);closeTimer=0}
+    if(onCloseEnd){dialog.removeEventListener('animationend',onCloseEnd);onCloseEnd=null}
+    dialog.classList.remove('closing');
+    if(dialog.open)dialog.close();
+  };
+  const requestClose=()=>{
+    if(!dialog.open||dialog.classList.contains('closing'))return;
+    if(motionQuery.matches){finishClose();return}
+    dialog.classList.add('closing');
+    onCloseEnd=e=>{if(e.target===dialog&&e.animationName==='dialogOut')finishClose()};
+    dialog.addEventListener('animationend',onCloseEnd);
+    closeTimer=setTimeout(finishClose,260);
+  };
+  dialog.addEventListener('cancel',e=>{e.preventDefault();requestClose()});
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const rect=dialog.getBoundingClientRect();
+    if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)requestClose();
+  });
+  dialog.querySelector('form[method="dialog"]')?.addEventListener('submit',e=>{e.preventDefault();requestClose()});
+  dialog.addEventListener('close',()=>{
+    if(closeTimer){clearTimeout(closeTimer);closeTimer=0}
+    if(onCloseEnd){dialog.removeEventListener('animationend',onCloseEnd);onCloseEnd=null}
+    dialog.classList.remove('closing');
+  });
 }

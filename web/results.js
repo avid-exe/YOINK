@@ -13,18 +13,18 @@ function setActivity(value){
 }
 function renderLoading(){
   setActivity('retrieving');
-  const card=element('div','card res rise'),body=element('div','rb'),top=element('div');
+  const card=element('div','card res'+(viewTransitionsEnabled()?'':' rise')),body=element('div','rb'),top=element('div');
   top.style.cssText='display:flex;align-items:center;gap:12px';
   const mascot=element('img','mas');mascot.src='/favicon.png';mascot.alt='';
   const first=element('div','sk');first.style.cssText='width:60%;height:18px';
   const second=element('div','sk');second.style.width='45%';
   top.append(mascot,first);
   body.append(top,second,element('div','st','Retrieving media information from '+(S.p?.n||'the source')+'…'));
-  card.append(body);result.replaceChildren(card);
+  card.append(body);swapResult(()=>result.replaceChildren(card));
 }
-function resultCard(item,choice,state='ready'){
+function resultCard(item,choice,state='ready',animate=true){
   setActivity(state);
-  const p=S.p||{},card=element('div','card res'),thumb=element('div','thumb',item.kind==='image'?'▣':item.kind==='audio'?'♫':'▶');
+  const p=S.p||{},card=element('div','card res'+(animate&&!viewTransitionsEnabled()?' result-enter':'')),thumb=element('div','thumb',item.kind==='image'?'▣':item.kind==='audio'?'♫':'▶');
   const color=p.id==='tt'?'#ef2855':p.c||'#5271ff';
   thumb.style.background='linear-gradient(135deg,'+color+',color-mix(in srgb,'+color+' 46%,#10131c))';
   thumb.setAttribute('aria-hidden','true');
@@ -51,8 +51,9 @@ function resultCard(item,choice,state='ready'){
   const estimate=choice.format==='mp3'?duration*16000:item.source_bytes && !choice.height?item.source_bytes*(item.duration?duration/item.duration:1):0;
   if(estimate)chips.append(element('span','','~'+(estimate/1e6).toFixed(1)+' MB'));
   if(choice.end!=null)chips.append(element('span','','Trimmed · '+elapsed(duration)));
-  body.append(element('h3','',item.title),meta,chips,actions);card.append(thumb,body);result.replaceChildren(card);return actions;
+  body.append(element('h3','',item.title),meta,chips,actions);card.append(thumb,body);swapResult(()=>result.replaceChildren(card),animate);return actions;
 }
+function setProgress(fill,percent){fill.style.transform='scaleX('+(Math.max(0,Math.min(100,percent))/100)+')'}
 function actionButton(panel,label,fn){
   const b=button(panel,label,fn);b.classList.add('pri');b.prepend(document.createRange().createContextualFragment(ic('dl')));return b;
 }
@@ -83,13 +84,13 @@ async function saveFile(job,onProgress,signal,name){
 }
 async function followJob(saved,seq,automatic){
   const {id,item,choice}=saved;
-  let delay=450;
+  let delay=450,firstCard=true;
   while(seq===generation){
     try{
       const j=await api('jobs/'+id);
       if(seq!==generation)return;
       if(j.poster&&!item.poster){item.poster=j.poster;if(j.creator)item.creator=j.creator;sessionStorage.setItem('job',JSON.stringify(saved))}
-      const actions=resultCard(item,choice,j.state==='running'?'converting':j.state);
+      const actions=resultCard(item,choice,j.state==='running'?'converting':j.state,firstCard);firstCard=false;
       if(j.state==='completed'){
         let save;
         const start=async()=>{
@@ -103,7 +104,7 @@ async function followJob(saved,seq,automatic){
           try{
             const title=(item.title||'media').normalize('NFKC').replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,80).replace(/^-+|-+$/g,'')||'media';
             const name='YOINK-'+(S.p?.n||'Library').replace(/[^a-z0-9]+/gi,'-')+'-'+title+'.'+j.format;
-            await saveFile(j,p=>{fill.style.width=p+'%';percent.textContent=p+'%';bar.setAttribute('aria-valuenow',p)},controller.signal,name);
+            await saveFile(j,p=>{setProgress(fill,p);percent.textContent=p+'%';bar.setAttribute('aria-valuenow',p)},controller.signal,name);
             label.textContent='Complete';save.textContent='Save again';
           }catch(err){
             label.textContent=controller.signal.aborted?'Cancelled':'Download interrupted';
@@ -124,7 +125,7 @@ async function followJob(saved,seq,automatic){
         sessionStorage.removeItem('job');actions.append(element('span','st','Job '+j.state));button(actions,'Try again',inspect);return;
       }
       actions.append(element('span','st',j.state==='queued'?'Queued…':'Converting…'));
-      const bar=element('span','pbar'+(j.progress?'':' ind'));const fill=element('i');if(j.progress)fill.style.width=j.progress+'%';bar.append(fill);actions.append(bar);
+      const bar=element('span','pbar'+(j.progress?'':' ind'));const fill=element('i');if(j.progress)setProgress(fill,j.progress);bar.append(fill);actions.append(bar);
       button(actions,'Cancel',async e=>{e.currentTarget.disabled=true;try{await api('jobs/'+id,'DELETE')}catch{toast('Could not cancel. Try again.')}});
     }catch(err){
       if(seq!==generation)return;
@@ -159,19 +160,19 @@ async function resolveTikTokOriginal(url,signal){
   throw Error('No eligible HD file');
 }
 function showReady(url,item,seq){
-  const settings=$('#media-settings');settings.hidden=false;settings.replaceChildren();
+  const settings=$('#media-settings');settings.hidden=false;settings.dataset.ready='1';settings.replaceChildren();
   const selector=(label,options)=>{
     const sel=element('select','btn');sel.setAttribute('aria-label',label);
     for(const [name,value] of options)sel.add(new Option(name,value));
     settings.append(sel);return sel;
   };
   const format=selector('Output format',item.formats.map(f=>[f.toUpperCase(),f]));
-  const quality=selector('Video quality',[['Maximum quality - '+item.width+' x '+item.height,0],...[1080,720,480,360,180].filter(h=>h<item.height).map(h=>[h+'p',h])]);
-  const trimLabel=element('label','btn'),trim=element('input');trim.type='checkbox';trimLabel.append(trim,' Trim');settings.append(trimLabel);
+  const quality=selector('Video quality',[['Auto quality',0],...[1080,720,480,360,180].filter(h=>h<item.height).map(h=>[h+'p',h])]);
+  const trimLabel=element('label','btn'),trim=element('input');trim.type='checkbox';trimLabel.append(document.createRange().createContextualFragment(ic('cut')),trim,' Trim');settings.append(trimLabel);
   const times=element('div','trow');settings.append(times);
   const timeField=(name,v)=>{const label=element('label','',name),field=element('input');field.type='number';field.min=0;field.max=item.duration;field.step='any';field.value=v;field.style.width='5em';label.append(field);times.append(label);return field};
   const from=timeField('Start (s)',0),to=timeField('End (s)',item.duration);
-  let original;
+  let original,firstRender=true;
   let hdStatus='Checking original HD...';
   if(S.p?.id==='tt'){
     const controller=new AbortController();activeTransfer=controller;
@@ -186,7 +187,7 @@ function showReady(url,item,seq){
     quality.hidden=format.value!=='mp4';trimLabel.hidden=!item.duration;times.hidden=!trim.checked||!item.duration;
     const choice={format:format.value,height:format.value==='mp4'?Number(quality.value):0};
     if(trim.checked&&item.duration){choice.start=Number(from.value);choice.end=Number(to.value)}
-    const actions=resultCard(item,choice);
+    const actions=resultCard(item,choice,'ready',firstRender);firstRender=false;
     const fullTikTok=S.p?.id==='tt' && choice.format==='mp4' && !choice.height && choice.end==null;
     if(fullTikTok){
       if(original){
@@ -237,7 +238,7 @@ async function photoPost(url,id,seq){
     return u.href;
   });
   if(seq!==generation)return;
-  const card=element('div','card res'),preview=element('img','photo-slide'),body=element('div','rb');
+  const card=element('div','card res'+(viewTransitionsEnabled()?'':' result-enter')),preview=element('img','photo-slide'),body=element('div','rb');
   let slide=0,packing=false;
   const picker=element('div','slide-controls');picker.setAttribute('role','group');picker.setAttribute('aria-label','Photo navigation');
   const previous=button(picker,'\u2039',()=>move(-1)),count=element('span','slide-count');
@@ -258,7 +259,7 @@ async function photoPost(url,id,seq){
   const info=element('div','st'),actions=element('div','act');
   const save=element('a','btn pri','Download photo');save.hidden=true;
   actions.append(picker,save);body.append(element('h3','',data.title||'TikTok photos'),info,actions);
-  card.append(preview,body);result.replaceChildren(card);setActivity('ready');
+  card.append(preview,body);swapResult(()=>result.replaceChildren(card));setActivity('ready');
   let objectUrl;
   async function select(){
     activeTransfer?.abort();
