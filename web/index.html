@@ -162,18 +162,18 @@ footer a{display:block;color:var(--tx2);text-decoration:none;font-size:13.5px;pa
 .tile[data-s="tt"],.chip[data-s="tt"],.tile[data-s="dou"]{--b:#FE2C55!important}
 .tile[data-s="tt"]:hover,.chip[data-s="tt"]:hover,.tile[data-s="dou"]:hover{border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#25F4EE 12%,var(--sf)),color-mix(in srgb,#FE2C55 12%,var(--sf))) padding-box,linear-gradient(110deg,#25F4EE,#FE2C55) border-box}
 .tile[data-s="ig"]:hover,.chip[data-s="ig"]:hover{border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#FEDA75 10%,var(--sf)),color-mix(in srgb,#4F5BD5 10%,var(--sf))) padding-box,linear-gradient(110deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5) border-box}
-.tile[data-s="giphy"]:hover,.chip[data-s="giphy"]:hover{border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#00FF99 10%,var(--sf)),color-mix(in srgb,#FFF35C 10%,var(--sf))) padding-box,linear-gradient(110deg,#00FF99,#00CCFF,#9933FF,#FF6666,#FFF35C) border-box}
-.tile[data-s="flick"]:hover,.chip[data-s="flick"]:hover{border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#0063DC 10%,var(--sf)),color-mix(in srgb,#FF0084 10%,var(--sf))) padding-box,linear-gradient(110deg,#0063DC,#FF0084) border-box}
-.tile[data-s="wei"]:hover,.chip[data-s="wei"]:hover{border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#E6162D 10%,var(--sf)),color-mix(in srgb,#FFB900 10%,var(--sf))) padding-box,linear-gradient(110deg,#E6162D,#FFB900) border-box}
-.tile[data-s="ody"]:hover,.chip[data-s="ody"]:hover{border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#EF1970 10%,var(--sf)),color-mix(in srgb,#F9A03F 10%,var(--sf))) padding-box,linear-gradient(110deg,#EF1970,#F9A03F) border-box}
+
+
+
+
 @media(prefers-reduced-motion:reduce){.tile:hover,.tile:active{transform:none}}
 
 /* Brand artwork remains colored; only the card reacts on hover. */
 .tile svg,.chip svg{color:var(--b);fill:currentColor;filter:none;opacity:1}
 .tile:hover b,.tile:focus-visible b{color:var(--b)}
 .tile:focus-visible{border-color:var(--b)}
-.tile[data-s="snap"] svg{color:#FFFC00}.tile[data-s="kick"] svg{color:#53FC18}
-.tile[data-s="tumblr"] svg{color:#778da8}
+.tile[data-s="snap"] svg{color:#FFFC00}
+
 
 /* Restore original Claude platform icon tilt. */
 .tile svg { transform-origin: center; transition: transform .2s ease; }
@@ -200,40 +200,40 @@ footer a{display:block;color:var(--tx2);text-decoration:none;font-size:13.5px;pa
 
 .tile[data-s="tt"],.chip[data-s="tt"]{--glow-a:#25F4EE;--glow-b:#FE2C55;--glow-c:#FE2C55;}
 .tile[data-s="tt"]:is(:hover,:focus-visible),.chip[data-s="tt"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#25F4EE 9%,var(--sf)),color-mix(in srgb,#FE2C55 9%,var(--sf))) padding-box,linear-gradient(110deg,#25F4EE,#FE2C55) border-box;}
-.tile[data-s="dou"],.chip[data-s="dou"]{--glow-a:#25F4EE;--glow-b:#FE2C55;--glow-c:#FE2C55;}
-.tile[data-s="dou"]:is(:hover,:focus-visible),.chip[data-s="dou"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#25F4EE 9%,var(--sf)),color-mix(in srgb,#FE2C55 9%,var(--sf))) padding-box,linear-gradient(110deg,#25F4EE,#FE2C55) border-box;}
+
+
 .tile[data-s="ig"],.chip[data-s="ig"]{--glow-a:#FEDA75;--glow-b:#4F5BD5;--glow-c:#D62976;}
 .tile[data-s="ig"]:is(:hover,:focus-visible),.chip[data-s="ig"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#FEDA75 9%,var(--sf)),color-mix(in srgb,#FA7E1E 9%,var(--sf)),color-mix(in srgb,#D62976 9%,var(--sf)),color-mix(in srgb,#962FBF 9%,var(--sf)),color-mix(in srgb,#4F5BD5 9%,var(--sf))) padding-box,linear-gradient(110deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5) border-box;}
-.tile[data-s="giphy"],.chip[data-s="giphy"]{--glow-a:#00FF99;--glow-b:#FFF35C;--glow-c:#9933FF;}
-.tile[data-s="giphy"]:is(:hover,:focus-visible),.chip[data-s="giphy"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#00FF99 9%,var(--sf)),color-mix(in srgb,#00CCFF 9%,var(--sf)),color-mix(in srgb,#9933FF 9%,var(--sf)),color-mix(in srgb,#FF6666 9%,var(--sf)),color-mix(in srgb,#FFF35C 9%,var(--sf))) padding-box,linear-gradient(110deg,#00FF99,#00CCFF,#9933FF,#FF6666,#FFF35C) border-box;}
-.tile[data-s="flick"],.chip[data-s="flick"]{--glow-a:#0063DC;--glow-b:#FF0084;--glow-c:#FF0084;}
-.tile[data-s="flick"]:is(:hover,:focus-visible),.chip[data-s="flick"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#0063DC 9%,var(--sf)),color-mix(in srgb,#FF0084 9%,var(--sf))) padding-box,linear-gradient(110deg,#0063DC,#FF0084) border-box;}
-.tile[data-s="wei"],.chip[data-s="wei"]{--glow-a:#E6162D;--glow-b:#FFB900;--glow-c:#FFB900;}
-.tile[data-s="wei"]:is(:hover,:focus-visible),.chip[data-s="wei"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#E6162D 9%,var(--sf)),color-mix(in srgb,#FFB900 9%,var(--sf))) padding-box,linear-gradient(110deg,#E6162D,#FFB900) border-box;}
-.tile[data-s="ody"],.chip[data-s="ody"]{--glow-a:#EF1970;--glow-b:#F9A03F;--glow-c:#F9A03F;}
-.tile[data-s="ody"]:is(:hover,:focus-visible),.chip[data-s="ody"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#EF1970 9%,var(--sf)),color-mix(in srgb,#F9A03F 9%,var(--sf))) padding-box,linear-gradient(110deg,#EF1970,#F9A03F) border-box;}
+
+
+
+
+
+
+
+
 .tile[data-s="drive"],.chip[data-s="drive"]{--glow-a:#0F9D58;--glow-b:#EA4335;--glow-c:#4285F4;}
 .tile[data-s="drive"]:is(:hover,:focus-visible),.chip[data-s="drive"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#0F9D58 9%,var(--sf)),color-mix(in srgb,#F4B400 9%,var(--sf)),color-mix(in srgb,#4285F4 9%,var(--sf)),color-mix(in srgb,#EA4335 9%,var(--sf))) padding-box,linear-gradient(110deg,#0F9D58,#F4B400,#4285F4,#EA4335) border-box;}
 .tile[data-s="wiki"],.chip[data-s="wiki"]{--glow-a:#339966;--glow-b:#990000;--glow-c:#006699;}
 .tile[data-s="wiki"]:is(:hover,:focus-visible),.chip[data-s="wiki"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#339966 9%,var(--sf)),color-mix(in srgb,#006699 9%,var(--sf)),color-mix(in srgb,#990000 9%,var(--sf))) padding-box,linear-gradient(110deg,#339966,#006699,#990000) border-box;}
 .tile[data-s="applemusic"],.chip[data-s="applemusic"]{--glow-a:#FA233B;--glow-b:#FB5C74;--glow-c:#FB5C74;}
 .tile[data-s="applemusic"]:is(:hover,:focus-visible),.chip[data-s="applemusic"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#FA233B 9%,var(--sf)),color-mix(in srgb,#FB5C74 9%,var(--sf))) padding-box,linear-gradient(110deg,#FA233B,#FB5C74) border-box;}
-.tile[data-s="applepod"],.chip[data-s="applepod"]{--glow-a:#D56DFB;--glow-b:#872EC4;--glow-c:#872EC4;}
-.tile[data-s="applepod"]:is(:hover,:focus-visible),.chip[data-s="applepod"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#D56DFB 9%,var(--sf)),color-mix(in srgb,#872EC4 9%,var(--sf))) padding-box,linear-gradient(110deg,#D56DFB,#872EC4) border-box;}
-.tile[data-s="loom"],.chip[data-s="loom"]{--glow-a:#625DF5;--glow-b:#A5A0FF;--glow-c:#A5A0FF;}
-.tile[data-s="loom"]:is(:hover,:focus-visible),.chip[data-s="loom"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#625DF5 9%,var(--sf)),color-mix(in srgb,#A5A0FF 9%,var(--sf))) padding-box,linear-gradient(110deg,#625DF5,#A5A0FF) border-box;}
-.tile[data-s="mast"],.chip[data-s="mast"]{--glow-a:#6364FF;--glow-b:#858AFA;--glow-c:#858AFA;}
-.tile[data-s="mast"]:is(:hover,:focus-visible),.chip[data-s="mast"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#6364FF 9%,var(--sf)),color-mix(in srgb,#858AFA 9%,var(--sf))) padding-box,linear-gradient(110deg,#6364FF,#858AFA) border-box;}
-.tile[data-s="deezer"],.chip[data-s="deezer"]{--glow-a:#A238FF;--glow-b:#EF5466;--glow-c:#EF5466;}
-.tile[data-s="deezer"]:is(:hover,:focus-visible),.chip[data-s="deezer"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#A238FF 9%,var(--sf)),color-mix(in srgb,#EF5466 9%,var(--sf))) padding-box,linear-gradient(110deg,#A238FF,#EF5466) border-box;}
-.tile[data-s="npr"],.chip[data-s="npr"]{--glow-a:#E31B23;--glow-b:#237BBD;--glow-c:#111111;}
-.tile[data-s="npr"]:is(:hover,:focus-visible),.chip[data-s="npr"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#E31B23 9%,var(--sf)),color-mix(in srgb,#111111 9%,var(--sf)),color-mix(in srgb,#237BBD 9%,var(--sf))) padding-box,linear-gradient(110deg,#E31B23,#111111,#237BBD) border-box;}
-.tile[data-s="smug"],.chip[data-s="smug"]{--glow-a:#6DBE45;--glow-b:#222222;--glow-c:#222222;}
-.tile[data-s="smug"]:is(:hover,:focus-visible),.chip[data-s="smug"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#6DBE45 9%,var(--sf)),color-mix(in srgb,#222222 9%,var(--sf))) padding-box,linear-gradient(110deg,#6DBE45,#222222) border-box;}
-.tile[data-s="anghami"],.chip[data-s="anghami"]{--glow-a:#9B2DFF;--glow-b:#F43F8D;--glow-c:#F43F8D;}
-.tile[data-s="anghami"]:is(:hover,:focus-visible),.chip[data-s="anghami"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#9B2DFF 9%,var(--sf)),color-mix(in srgb,#F43F8D 9%,var(--sf))) padding-box,linear-gradient(110deg,#9B2DFF,#F43F8D) border-box;}
-.tile[data-s="tenor"],.chip[data-s="tenor"]{--glow-a:#00C3FF;--glow-b:#007AFF;--glow-c:#007AFF;}
-.tile[data-s="tenor"]:is(:hover,:focus-visible),.chip[data-s="tenor"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#00C3FF 9%,var(--sf)),color-mix(in srgb,#007AFF 9%,var(--sf))) padding-box,linear-gradient(110deg,#00C3FF,#007AFF) border-box;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .tile[data-s="sc"],.chip[data-s="sc"]{--glow-a:#FF7700;--glow-b:#FF3300;--glow-c:#FF3300;}
 .tile[data-s="sc"]:is(:hover,:focus-visible),.chip[data-s="sc"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#FF7700 9%,var(--sf)),color-mix(in srgb,#FF3300 9%,var(--sf))) padding-box,linear-gradient(110deg,#FF7700,#FF3300) border-box;}
 .tile[data-s="peer"],.chip[data-s="peer"]{--glow-a:#F1680D;--glow-b:#F9A33A;--glow-c:#F9A33A;}
@@ -241,7 +241,7 @@ footer a{display:block;color:var(--tx2);text-decoration:none;font-size:13.5px;pa
 .tile[data-s="amazonmusic"],.chip[data-s="amazonmusic"]{--glow-a:#00A8E1;--glow-b:#25D1DA;--glow-c:#25D1DA;}
 .tile[data-s="amazonmusic"]:is(:hover,:focus-visible),.chip[data-s="amazonmusic"]:is(:hover,:focus-visible){border-color:transparent;background:linear-gradient(110deg,color-mix(in srgb,#00A8E1 9%,var(--sf)),color-mix(in srgb,#25D1DA 9%,var(--sf))) padding-box,linear-gradient(110deg,#00A8E1,#25D1DA) border-box;}
 .tile[data-s="snap"],.chip[data-s="snap"]{--glow-a:#FFFC00;--glow-b:#FFFC00;--glow-c:#FFFC00;}
-.tile[data-s="kick"],.chip[data-s="kick"]{--glow-a:#53FC18;--glow-b:#53FC18;--glow-c:#53FC18;}
+
 @media(prefers-reduced-motion:reduce){.tile,.chip[data-s]{transition:none}.tile:is(:hover,:focus-visible),.chip[data-s]:is(:hover,:focus-visible){transform:none}}
 
 /* Cursor-reactive background, isolated behind all UI. */
@@ -368,7 +368,7 @@ h1{letter-spacing:-.04em}
 <section id="platforms">
  <h2>Platform directory</h2>
  <p class="lede">Choose a platform or paste a public media URL. Available downloads depend on the post and the provider. Music services with playback restrictions open on their official sites.</p>
- <div class="platform-tools"><input id="psearch" type="search" placeholder="Search 81 platforms" aria-label="Search platforms"><span id="pcount" aria-live="polite"></span></div><div id="platform-detail" aria-live="polite"></div><div id="ptiles"></div>
+ <div class="platform-tools"><input id="psearch" type="search" placeholder="Search platforms" aria-label="Search platforms"><span id="pcount" aria-live="polite"></span></div><div id="platform-detail" aria-live="polite"></div><div id="ptiles"></div>
  <p class="leg">V video · A audio · I images · L official playback link</p>
 </section>
 

@@ -8,17 +8,16 @@ from unittest.mock import patch
 
 BASE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BASE/"service"))
-from adapters import official_asset
 from engine import adapter
 from platforms import REGISTRY,BY_ID,platform_for
 from tiktok_source import select_format
 from yt_dlp.utils import DownloadError
 
 class PlatformScope(unittest.TestCase):
-    def test_all_81_samples_route_to_their_platform(self):
+    def test_all_catalog_samples_route_to_their_platform(self):
         samples=json.loads((BASE/"tests/platform_samples.json").read_text())
-        self.assertEqual(len(REGISTRY),81)
-        self.assertEqual(sum(bool(p["types"]) for p in REGISTRY),72)
+        self.assertEqual(len(REGISTRY),23)
+        self.assertEqual(sum(bool(p["types"]) for p in REGISTRY),20)
         self.assertEqual(set(samples),set(BY_ID))
         for row in REGISTRY:
             with self.subTest(platform=row["id"]):
@@ -46,13 +45,9 @@ class PlatformScope(unittest.TestCase):
                 return source
         with tempfile.TemporaryDirectory() as tmp,patch("engine.urllib.request.build_opener") as opener,patch("engine.get",return_value=(b"ID3fixture","audio/mpeg","https://cdn.acast.com/owned.mp3")):
             opener.return_value.open.return_value=Feed(feed)
-            path,title=adapter("rss",source,BY_ID["rss"],Path(tmp))
+            path,title=adapter("rss",source,{},Path(tmp))
             self.assertEqual(title,"Test episode")
             self.assertEqual(path.read_bytes(),b"ID3fixture")
 
-    def test_official_mastodon_attachment_uses_original(self):
-        def get(url,_):
-            self.assertEqual(url,"https://mastodon.social/api/v1/statuses/123")
-            return json.dumps({"visibility":"public","media_attachments":[{"type":"image","url":"https://media.mastodon.social/art.png","description":"Test image"}]}).encode(),None,None
-        self.assertEqual(official_asset("mast","https://mastodon.social/@artist/123",get),("https://media.mastodon.social/art.png","Test image"))
-
+    def test_retired_provider_is_unrecognized(self):
+        self.assertIsNone(platform_for("https://mastodon.social/@artist/123"))

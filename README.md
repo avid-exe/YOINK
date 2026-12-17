@@ -13,7 +13,7 @@ Eligible TikTok posts also offer **Download original HD** with the file size on 
 
 ## Source support
 
-The registry covers 72 media integrations and nine music services with official links. Provider adapters use yt-dlp, gallery-dl, public APIs, RSS enclosures and direct HTTP. FFmpeg prepares supported exports. See the [per-platform sample results](docs/platform-checks.md) for verified exports and provider blockers.
+The directory lists 23 platforms. It includes every provider with a verified full export, plus widely used services with partial download or playback support. Provider adapters use yt-dlp, gallery-dl, public APIs and direct HTTP. FFmpeg prepares supported exports. See the [per-platform sample results](docs/platform-checks.md) for verified exports and provider blockers.
 
 ## Architecture
 

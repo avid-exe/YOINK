@@ -18,8 +18,6 @@ def platform_for(url):
             return None
     except ValueError:
         return None
-    if parsed.path.lower().endswith((".rss",".xml")) and any(matches(host,d) for d in BY_ID["rss"]["hosts"]):
-        return BY_ID["rss"]
     candidates=[(len(d),r) for r in REGISTRY for d in r["hosts"] if matches(host,d)]
     return max(candidates,key=lambda x:x[0])[1] if candidates else None
 
