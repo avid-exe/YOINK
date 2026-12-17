@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
-import {original} from '../ops/original.mjs';
+import {original} from '../web/original.mjs';
 
 export default async function gateway(req,res) {
   res.setHeader('Cache-Control','private, no-store');

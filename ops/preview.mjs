@@ -1,4 +1,4 @@
-import {original} from './original.mjs';
+import {original} from '../web/original.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
