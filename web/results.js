@@ -154,7 +154,7 @@ async function resolveTikTokOriginal(url,signal){
     if(expected && String(detail.id)!==expected[1])break;
     if(link.protocol!=='https:'||link.username||link.password||link.port||
        !link.hostname.endsWith('.tokcdn.com')||!(detail.size>0 && detail.size<=64*1024*1024))break;
-    return {href:link.href,size:detail.size};
+    return {href:link.href,size:detail.size,id:String(detail.id)};
   }
   throw Error('No eligible HD file');
 }
@@ -190,9 +190,12 @@ function showReady(url,item,seq){
     const fullTikTok=S.p?.id==='tt' && choice.format==='mp4' && !choice.height && choice.end==null;
     if(fullTikTok){
       if(original){
-        const link=element('a','btn pri','Download original HD ('+(original.size/1e6).toFixed(1)+' MB)');
-        link.href=original.href;link.referrerPolicy='no-referrer';link.rel='noreferrer noopener';
-        actions.append(link);
+        const form=element('form');form.method='POST';form.action='/api/original';
+        for(const [name,value] of Object.entries({url:original.href,id:original.id})){
+          const field=element('input');field.type='hidden';field.name=name;field.value=value;form.append(field);
+        }
+        const download=element('button','btn pri','Download original HD ('+(original.size/1e6).toFixed(1)+' MB)');
+        download.type='submit';form.append(download);actions.append(form);
       }else actions.append(element('span','st',hdStatus));
     }
     const submit=actionButton(actions,fullTikTok?'Download standard':'Download',async()=>{

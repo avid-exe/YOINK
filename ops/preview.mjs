@@ -1,3 +1,4 @@
+import {original} from './original.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -31,6 +32,11 @@ const server=http.createServer(async(req,res)=>{
     try{const body=await readFile(fileURLToPath(new URL('../web/'+file,import.meta.url)));res.writeHead(200,{'Content-Type':type}).end(body)}
     catch{res.writeHead(500).end()}
     return;
+  }
+  if(path==='/api/original' && req.method==='POST' && req.headers.origin==='http://'+host){
+    let body='';
+    for await(const chunk of req){body+=chunk;if(body.length>4096){res.writeHead(413).end();return}}
+    return original(req,res,Object.fromEntries(new URLSearchParams(body)));
   }
   if(!/^\/api\/(health|metadata|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?)$/.test(path) || !['GET','POST','DELETE'].includes(req.method)){
     res.writeHead(404).end();return;
