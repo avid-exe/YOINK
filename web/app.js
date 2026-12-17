@@ -86,6 +86,8 @@ async function inspect() {
   $('#media-settings').hidden=true;
   renderLoading();
   try {
+    const photoId=S.p?.id==='tt' && new URL(url).pathname.match(/^\/@[^/]+\/photo\/(\d+)\/?$/)?.[1];
+    if(photoId){await photoPost(url,photoId,seq);return}
     let item;
     do {
       item=await api('metadata','POST',{url});

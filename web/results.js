@@ -215,3 +215,57 @@ function showReady(url,item,seq){
   settings.oninput=render;render();
 }
 
+async function photoPost(url,id,seq){
+  const endpoint=new URL('https://www.tikwm.com/api/');
+  endpoint.search=new URLSearchParams({url,hd:'1'});
+  const res=await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+  if(!res.ok)throw Error('The photo provider is unavailable.');
+  const {data}=await res.json();
+  if(String(data?.id)!==id || !Array.isArray(data.images) || !data.images.length || data.images.length>100)throw Error('No photo slides available.');
+  const urls=data.images.map(value=>{
+    const u=new URL(value);
+    if(u.protocol!=='https:' || u.username || u.password || u.port ||
+       !['.tiktokcdn.com','.tiktokcdn-us.com','.tiktokcdn-eu.com'].some(host=>u.hostname.endsWith(host)))throw Error('Unsupported photo source.');
+    return u.href;
+  });
+  if(seq!==generation)return;
+  const card=element('div','card res'),preview=element('img','photo-slide'),body=element('div','rb');
+  const picker=element('select','btn');picker.setAttribute('aria-label','Photo slide');
+  for(let i=0;i<urls.length;i++)picker.add(new Option('Photo '+(i+1)+' of '+urls.length,String(i)));
+  const info=element('div','st'),actions=element('div','act');
+  const save=element('a','btn pri','Download photo');save.hidden=true;
+  actions.append(picker,save);body.append(element('h3','',data.title||'TikTok photos'),info,actions);
+  card.append(preview,body);result.replaceChildren(card);setActivity('ready');
+  let objectUrl;
+  async function select(){
+    activeTransfer?.abort();
+    const controller=new AbortController();activeTransfer=controller;
+    const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(30000)]);
+    if(objectUrl)URL.revokeObjectURL(objectUrl);
+    preview.removeAttribute('src');save.hidden=true;save.removeAttribute('href');info.textContent='Loading photo...';
+    const index=picker.selectedIndex;
+    try{
+      const r=await fetch(urls[index],{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+      if(!r.ok)throw Error();
+      const type=r.headers.get('content-type')?.split(';')[0];
+      const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'}[type];
+      if(!ext)throw Error();
+      const reader=r.body.getReader(),parts=[];let size=0;
+      while(true){
+        const {done,value}=await reader.read();if(done)break;
+        size+=value.length;if(size>64*1024*1024){await reader.cancel();throw Error()}
+        parts.push(value);
+      }
+      const blob=new Blob(parts,{type}),bitmap=await createImageBitmap(blob);
+      const dimensions=bitmap.width+' x '+bitmap.height;bitmap.close();
+      if(seq!==generation||signal.aborted)return;
+      objectUrl=URL.createObjectURL(blob);
+      controller.signal.addEventListener('abort',()=>URL.revokeObjectURL(objectUrl),{once:true});
+      preview.src=objectUrl;preview.alt='Photo '+(index+1);
+      save.download='YOINK-'+id+'-photo-'+String(index+1).padStart(2,'0')+'.'+ext;
+      save.href=objectUrl;save.hidden=false;
+      info.textContent=dimensions+' / '+ext.toUpperCase()+' / '+Math.round(size/1000)+' KB';
+    }catch{if(seq===generation&&!controller.signal.aborted)info.textContent='Photo unavailable. Select another slide or retry the link.'}
+  }
+  picker.onchange=select;await select();
+}
