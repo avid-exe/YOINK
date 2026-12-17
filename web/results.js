@@ -130,6 +130,32 @@ async function followJob(saved,seq,automatic){
     await pause(delay);delay=Math.min(6500,delay*1.5);
   }
 }
+async function resolveTikTokOriginal(url,signal){
+  const endpoint='https://www.tikwm.com/api/video/task/';
+  async function request(path,options){
+    const res=await fetch(endpoint+path,{...options,signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!res.ok)throw Error('HD provider unavailable');
+    const reply=await res.json();
+    if(reply.code!==0)throw Error('HD provider unavailable');
+    return reply.data;
+  }
+  const task=await request('submit',{method:'POST',body:new URLSearchParams({web:'1',url})});
+  if(!task?.task_id)throw Error('No HD task');
+  for(let i=0;i<20;i++){
+    await pause(1500);
+    const result=await request('result?task_id='+encodeURIComponent(task.task_id));
+    if(result.status===3)break;
+    if(result.status!==2)continue;
+    const detail=result.detail;
+    const link=new URL(detail.download_url);
+    const expected=new URL(url).pathname.match(/\/video\/(\d+)/);
+    if(expected && String(detail.id)!==expected[1])break;
+    if(link.protocol!=='https:'||link.username||link.password||link.port||
+       !link.hostname.endsWith('.tokcdn.com')||!(detail.size>0 && detail.size<=64*1024*1024))break;
+    return {href:link.href,size:detail.size};
+  }
+  throw Error('No eligible HD file');
+}
 function showReady(url,item,seq){
   const settings=$('#media-settings');settings.hidden=false;settings.replaceChildren();
   const selector=(label,options)=>{
@@ -143,13 +169,31 @@ function showReady(url,item,seq){
   const times=element('div','trow');settings.append(times);
   const timeField=(name,v)=>{const label=element('label','',name),field=element('input');field.type='number';field.min=0;field.max=item.duration;field.step='any';field.value=v;field.style.width='5em';label.append(field);times.append(label);return field};
   const from=timeField('Start (s)',0),to=timeField('End (s)',item.duration);
+  let original;
+  let hdStatus='Checking original HD...';
+  if(S.p?.id==='tt'){
+    const controller=new AbortController();activeTransfer=controller;
+    const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(45000)]);
+    resolveTikTokOriginal(url,signal).then(file=>{original=file}).catch(()=>{hdStatus='Original HD unavailable'}).finally(()=>{
+      if(activeTransfer===controller)activeTransfer=null;
+      if(seq===generation && !settings.querySelector(':disabled'))render();
+    });
+  }
   function render(){
     const request=crypto.randomUUID();
     quality.hidden=format.value!=='mp4';trimLabel.hidden=!item.duration;times.hidden=!trim.checked||!item.duration;
     const choice={format:format.value,height:format.value==='mp4'?Number(quality.value):0};
     if(trim.checked&&item.duration){choice.start=Number(from.value);choice.end=Number(to.value)}
     const actions=resultCard(item,choice);
-    const submit=actionButton(actions,'Download',async()=>{
+    const fullTikTok=S.p?.id==='tt' && choice.format==='mp4' && !choice.height && choice.end==null;
+    if(fullTikTok){
+      if(original){
+        const link=element('a','btn pri','Download original HD ('+(original.size/1e6).toFixed(1)+' MB)');
+        link.href=original.href;link.referrerPolicy='no-referrer';link.rel='noreferrer noopener';
+        actions.append(link);
+      }else actions.append(element('span','st',hdStatus));
+    }
+    const submit=actionButton(actions,fullTikTok?'Download standard':'Download',async()=>{
       if(choice.end!=null && !(choice.start>=0&&choice.end>choice.start&&choice.end<=item.duration)){toast('Choose a trim range within the source duration.');return}
       submit.disabled=true;setActivity('queued');
       for(const field of settings.querySelectorAll('input,select'))field.disabled=true;
