@@ -53,7 +53,7 @@ class API(BaseHTTPRequestHandler):
         if self.command != "GET" and not upstream and self.headers.get("Origin") not in (None, "http://"+host):
             return self.reply(403, {"error":"Origin rejected"})
         path = urlsplit(self.path).path
-        if self.command == "GET" and path in ("/", "/index.html", "/app.js", "/results.js", "/favicon.png", "/platforms.json"):
+        if self.command == "GET" and path in ("/", "/index.html", "/interface.js", "/background.js", "/app.js", "/results.js", "/favicon.png", "/platforms.json"):
             return self.file(WEB / ("index.html" if path=="/" else path[1:]))
         cookie = SimpleCookie()
         cookie.load(self.headers.get("Cookie", ""))
