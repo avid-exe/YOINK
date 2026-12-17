@@ -247,16 +247,16 @@
       "webp"
     ],
     "quality": "Highest eligible video rendition up to 1080p. Original JPEG, PNG and WebP photos keep their native pixels and encoding.",
-    "status": "media-prefix",
-    "last_live_test": null,
+    "status": "export-verified",
+    "last_live_test": "2026-12-17",
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "gallery-dl"
     ],
-    "last_check_result": "Media bytes verified, full export pending",
+    "last_check_result": "Full video and original photo exports verified",
     "last_successful_integration_test": {
-      "date": "2026-12-16",
-      "level": "media-prefix"
+      "date": "2026-12-17",
+      "level": "export-verified"
     }
   },
   {

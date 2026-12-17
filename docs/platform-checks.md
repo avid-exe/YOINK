@@ -10,7 +10,7 @@ InstaBox sample checks on 2026-12-16. Full exports include previously completed 
 | [Facebook](https://www.facebook.com/100033620354545/videos/106560053808006/) | Blocked on sample | 2026-12-17. No eligible file returned for full export |
 | [X / Twitter](https://twitter.com/captainamerica/status/719944021058060289) | Media bytes verified, full export pending | yt-dlp |
 | [Reddit](https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/) | Blocked on sample | The provider requires sign-in or blocks automated access from this server. |
-| [Pinterest](https://pinterest.com/pin/dive-into-serenity-blue-lagoon-pedi-nails-for-a-tranquil-and-refreshing-spa-experience-video-in-2024--2885187256207927) | Media bytes verified, full export pending | yt-dlp |
+| [Pinterest](https://pinterest.com/pin/dive-into-serenity-blue-lagoon-pedi-nails-for-a-tranquil-and-refreshing-spa-experience-video-in-2024--2885187256207927) | Full export verified | 2026-12-17. H.264 720 x 1280 with AAC. [Original photo](https://www.pinterest.com/pin/1025272671423645004/) verified byte-for-byte at 1080 x 1920. |
 | [SoundCloud](https://soundcloud.com/jaimemf/youtube-dl-test-video-a-y-baw) | Blocked on sample | The provider says this post is unavailable. |
 | [Vimeo](https://vimeo.com/1084537) | Blocked on sample | The provider requires sign-in or blocks automated access from this server. |
 | [Twitch](https://clips.twitch.tv/FaintLightGullWholeWheat) | Media bytes verified, full export pending | yt-dlp |
