@@ -29,7 +29,7 @@
     "fallback": [
       "direct-http"
     ],
-    "last_check_result": "Blocked on sample",
+    "last_check_result": "Provider requested sign-in",
     "last_successful_integration_test": null
   },
   {
@@ -95,18 +95,18 @@
       "jpg"
     ],
     "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
-    "status": "media-prefix",
-    "last_live_test": null,
+    "status": "export-verified",
+    "last_live_test": "2026-12-17",
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "gallery-dl",
       "direct-http",
       "page-media"
     ],
-    "last_check_result": "Media bytes verified, full export pending",
+    "last_check_result": "Full export verified",
     "last_successful_integration_test": {
-      "date": "2026-12-16",
-      "level": "media-prefix"
+      "date": "2026-12-17",
+      "level": "export-verified"
     }
   },
   {
@@ -133,14 +133,14 @@
       "mp3"
     ],
     "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
-    "status": "media-prefix",
+    "status": "blocked",
     "last_live_test": null,
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "direct-http",
       "page-media"
     ],
-    "last_check_result": "Media bytes verified, full export pending",
+    "last_check_result": "No eligible file returned for full export",
     "last_successful_integration_test": {
       "date": "2026-12-16",
       "level": "media-prefix"
@@ -664,7 +664,7 @@
     ],
     "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
     "status": "export-verified",
-    "last_live_test": "2026-12-16",
+    "last_live_test": "2026-12-17",
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
@@ -673,7 +673,7 @@
     ],
     "last_check_result": "Full export verified",
     "last_successful_integration_test": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "level": "export-verified"
     }
   },
@@ -699,18 +699,18 @@
       "mp3"
     ],
     "quality": "Native source up to 1080p; lower 720p, 480p, 360p and 180p when available. Audio exports at 128 kbps. Images retain source dimensions.",
-    "status": "media-prefix",
-    "last_live_test": null,
+    "status": "export-verified",
+    "last_live_test": "2026-12-17",
     "limitations": "Public media only; DRM, private posts and live streams are excluded.",
     "fallback": [
       "yt-dlp",
       "direct-http",
       "page-media"
     ],
-    "last_check_result": "Media bytes verified, full export pending",
+    "last_check_result": "Full export verified",
     "last_successful_integration_test": {
-      "date": "2026-12-16",
-      "level": "media-prefix"
+      "date": "2026-12-17",
+      "level": "export-verified"
     }
   },
   {

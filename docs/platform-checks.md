@@ -4,10 +4,10 @@ InstaBox sample checks on 2026-12-16. Full exports include previously completed 
 
 | Platform | Sample result | Detail |
 | --- | --- | --- |
-| [YouTube](https://youtu.be/RYrc0OwNi7A) | Blocked on sample | The provider requires sign-in or blocks automated access from this server. |
+| [YouTube](https://youtu.be/RYrc0OwNi7A) | Blocked on sample | 2026-12-17. Provider requested sign-in |
 | [TikTok](https://www.tiktok.com/@spxdervfx/video/7717053839777598734) | Full export verified | yt-dlp |
-| [Instagram](https://www.instagram.com/reel/Chunk8-jurw/) | Media bytes verified, full export pending | yt-dlp |
-| [Facebook](https://www.facebook.com/100033620354545/videos/106560053808006/) | Media bytes verified, full export pending | yt-dlp |
+| [Instagram](https://www.instagram.com/reel/Chunk8-jurw/) | Full export verified | 2026-12-17. 720 x 1280, 1,949,830 bytes (H.264) |
+| [Facebook](https://www.facebook.com/100033620354545/videos/106560053808006/) | Blocked on sample | 2026-12-17. No eligible file returned for full export |
 | [X / Twitter](https://twitter.com/captainamerica/status/719944021058060289) | Media bytes verified, full export pending | yt-dlp |
 | [Reddit](https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/) | Blocked on sample | The provider requires sign-in or blocks automated access from this server. |
 | [Pinterest](https://pinterest.com/pin/dive-into-serenity-blue-lagoon-pedi-nails-for-a-tranquil-and-refreshing-spa-experience-video-in-2024--2885187256207927) | Media bytes verified, full export pending | yt-dlp |
@@ -22,8 +22,8 @@ InstaBox sample checks on 2026-12-16. Full exports include previously completed 
 | [Rumble](https://rumble.com/vdmum1-moose-the-dog-helps-girls-dig-a-snow-fort.html) | Blocked on sample | The provider declined this server’s download request. |
 | [Bilibili](https://www.bilibili.com/video/av114868162141203) | Metadata only | yt-dlp |
 | [Odysee](https://odysee.com/@gardeningincanada:b/plants-i-will-never-grow-again.-the:e) | Media bytes verified, full export pending | yt-dlp |
-| [PeerTube](https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d) | Full export verified |  |
-| [Streamable](https://streamable.com/moo) | Media bytes verified, full export pending | yt-dlp |
+| [PeerTube](https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d) | Full export verified | 2026-12-17. 1920 x 1080, 16,823,565 bytes (H.264) |
+| [Streamable](https://streamable.com/moo) | Full export verified | 2026-12-17. 852 x 480, 3,044,950 bytes (H.264) |
 | [Internet Archive](https://archive.org/details/animated-floating-spheres-on-water) | Full export verified | archive-api |
 | [Bandcamp](https://relapsealumni.bandcamp.com/track/hail-to-fire) | Blocked on sample | The provider did not offer an eligible public media file for this link. |
 | [Audiomack](https://www.audiomack.com/album/flytunezcom/tha-tour-part-2-mixtape) | Blocked on sample | The provider declined this server’s download request. |
