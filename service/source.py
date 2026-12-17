@@ -14,7 +14,7 @@ from pathlib import Path
 from commons import HOSTS, lookup_image, title_from_url
 from PIL import Image
 from archive import DETAIL, MAX_MEDIA, lookup, read_https
-from store import ROOT, connect, now
+from store import LIMIT, ROOT, connect, now
 from worker import probe
 from posters import add_poster
 from downloader import download_selected
@@ -107,7 +107,7 @@ def import_platform(url,row,key):
     source=ROOT/"incoming"/key/("ready."+ext)
     tmp=CACHE/(key+".partial")
     try:
-        if source.is_symlink() or not source.is_file() or source.stat().st_size>32*1024*1024:
+        if source.is_symlink() or not source.is_file() or source.stat().st_size>LIMIT:
             raise ValueError()
         shutil.copyfile(source,tmp)
         tmp.replace(CACHE/name)

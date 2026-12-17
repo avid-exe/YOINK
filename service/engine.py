@@ -39,12 +39,12 @@ def public_failure(message):
     return "The provider did not offer an eligible public media file for this link."
 
 def video(url,row,folder):
-    bounds="[filesize<=?32M]"
+    bounds=f"[filesize<=?{LIMIT}]"
     fmt=f"bv*{bounds}+ba{bounds}/b{bounds}/ba{bounds}"
     args=[sys.executable,"-m","yt_dlp","--ignore-config","--no-plugin-dirs","--no-js-runtimes","--no-remote-components",
           "--proxy",PROXY,"--no-playlist","--playlist-items","1","--no-cache-dir","--no-progress","--no-warnings",
           "--socket-timeout","8","--retries","0","--fragment-retries","0","--abort-on-unavailable-fragments",
-          "--concurrent-fragments","1","--max-filesize","32M","--match-filter","!is_live & duration <=? 900 & availability =? public",
+          "--concurrent-fragments","1","--max-filesize",str(LIMIT),"--match-filter","!is_live & duration <=? 900 & availability =? public",
           "--downloader","native","-f",fmt,"-S","res:1080,fps,br,vcodec,acodec","--no-simulate","--print","after_move:%(.{title,description,uploader,uploader_id,format_note})j",
           "-o",str(folder/"input.%(ext)s"),"--",url]
     if row["id"]=="tt":
@@ -65,7 +65,7 @@ def get(url,limit):
     client=urllib.request.build_opener(urllib.request.ProxyHandler({"https":PROXY,"http":PROXY}))
     with client.open(urllib.request.Request(url,headers={"User-Agent":"YOINK/1.0","Accept-Encoding":"identity"}),timeout=12) as response:
         if int(response.headers.get("Content-Length","0"))>limit:
-            raise SourceError("The source exceeds the 32 MB limit.")
+            raise SourceError("The source exceeds the download size limit.")
         data=response.read(limit+1)
         if len(data)>limit:
             raise SourceError("The source exceeds the size limit.")
@@ -148,7 +148,7 @@ def adapter(mode,url,row,folder):
 
 def normalize(path,title,folder):
     if path.stat().st_size>LIMIT:
-        raise SourceError("The source exceeds the 32 MB limit.")
+        raise SourceError("The source exceeds the download size limit.")
     try:
         with Image.open(path) as img:
             if img.width*img.height>2_500_000 or max(img.size)>2048:

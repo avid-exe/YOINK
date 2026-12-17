@@ -3,6 +3,7 @@ import json
 import re
 import time
 from platforms import SourceError
+from store import LIMIT
 from urllib.parse import quote,urlsplit,parse_qs
 
 def official_asset(provider,url,fetch):
@@ -65,7 +66,7 @@ def official_asset(provider,url,fetch):
         if match:
             record=api(origin+"/api/v1/videos/"+match[1])
             if record.get("downloadEnabled") and not record.get("isLive") and (record.get("privacy") or {}).get("id")==1:
-                files=[f for f in record.get("files",[]) if f.get("fileDownloadUrl") and 0<f.get("size",0)<=32*1024**2 and f.get("resolution",{}).get("id",9999)<=720]
+                files=[f for f in record.get("files",[]) if f.get("fileDownloadUrl") and 0<f.get("size",0)<=LIMIT and f.get("resolution",{}).get("id",9999)<=720]
                 if files:return max(files,key=lambda f:f["size"])["fileDownloadUrl"],record.get("name","PeerTube video")
     if provider=="stream":
         match=re.fullmatch(r"/(?:e/)?([a-zA-Z0-9]+)/*",page.path)

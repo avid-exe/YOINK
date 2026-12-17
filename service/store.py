@@ -9,7 +9,7 @@ ROOT = Path(os.getenv("YOINK_DATA", "/data/yoink"))
 MEDIA = ROOT / "library"
 OUTPUT = ROOT / "outputs"
 TTL = 1800
-LIMIT = 32 * 1024 * 1024
+LIMIT = 64 * 1024 * 1024
 SAMPLE = "https://yoink.example/media/sticky-blob"
 
 def connect():

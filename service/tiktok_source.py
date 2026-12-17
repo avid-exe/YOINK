@@ -2,6 +2,7 @@
 import json
 import sys
 from pathlib import Path
+from store import LIMIT
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
@@ -15,7 +16,7 @@ def select_format(context):
         return (f.get("protocol")=="https" and not f.get("has_drm") and
                 f.get("vcodec") not in (None,"none") and
                 0<min(w,h)<=1080 and max(w,h)<=1920 and
-                (f.get("filesize") or 0)<=32*1024**2 and
+                (f.get("filesize") or 0)<=LIMIT and
                 "watermark" not in (f.get("format_note") or "").lower())
     candidates=[f for f in formats if eligible(f)]
     duration=context.get("duration") or 0
@@ -30,7 +31,7 @@ if __name__=="__main__":
     url,target,proxy=sys.argv[1:]
     options={"format":select_format,"outtmpl":str(Path(target)/"input.%(ext)s"),
              "proxy":proxy,"quiet":True,"no_warnings":True,"noplaylist":True,
-             "max_filesize":32*1024**2,"socket_timeout":8,"retries":0,"cachedir":False,
+             "max_filesize":LIMIT,"socket_timeout":8,"retries":0,"cachedir":False,
              "js_runtimes":{},"remote_components":[],"fixup":"never","noprogress":True}
     with YoutubeDL(options) as client:
         info=client.extract_info(url,download=True)

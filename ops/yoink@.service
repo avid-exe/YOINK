@@ -28,7 +28,7 @@ ReadWritePaths=/data/yoink/state
 MemoryMax=640M
 CPUQuota=180%
 TasksMax=48
-LimitFSIZE=40M
+LimitFSIZE=72M
 TimeoutStopSec=20
 
 [Install]
