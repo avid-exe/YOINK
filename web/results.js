@@ -58,27 +58,26 @@ function actionButton(panel,label,fn){
 }
 let activeTransfer;
 async function saveFile(job,onProgress,signal){
-  const href='/api/jobs/'+job.id+'/file';
-  let objectUrl;
-  if(job.output_bytes>3_900_000){
-    const parts=[],size=3*1024*1024;
-    for(let start=0;start<job.output_bytes;start+=size){
-      const end=Math.min(start+size,job.output_bytes)-1;
-      onProgress(Math.floor(100*start/job.output_bytes));
-      const r=await fetch(href,{headers:{Range:'bytes='+start+'-'+end},signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});
-      if(r.status!==206 || r.headers.get('content-range')!=='bytes '+start+'-'+end+'/'+job.output_bytes)throw Error('Download interrupted. Try again.');
-      const part=await r.blob();
-      if(part.size!==end-start+1)throw Error('Incomplete response. Try again.');
-      parts.push(part);
+  const href='/api/jobs/'+job.id+'/file',total=job.output_bytes,parts=[];
+  const ranged=total>3_900_000,step=ranged?3*1024*1024:total;
+  if(!(total>0))throw Error('File is empty.');
+  let received=0,type;
+  for(let start=0;start<total;start+=step){
+    const end=Math.min(start+step,total)-1;
+    const r=await fetch(href,{headers:ranged?{Range:'bytes='+start+'-'+end}:{},signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});
+    if(!r.ok || (ranged && (r.status!==206 || r.headers.get('content-range')!=='bytes '+start+'-'+end+'/'+total)))throw Error('Download interrupted. Try again.');
+    type=r.headers.get('content-type');
+    const reader=r.body.getReader();
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      received+=value.length;
+      if(received>end+1){await reader.cancel();throw Error('Unexpected file length.')}
+      parts.push(value);onProgress(Math.floor(100*received/total));
     }
-    objectUrl=URL.createObjectURL(new Blob(parts,{type:parts[0].type}));
-  }else{
-    const r=await fetch(href,{signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});
-    if(!r.ok)throw Error('Download interrupted. Try again.');
-    const blob=await r.blob();
-    if(blob.size!==job.output_bytes)throw Error('Incomplete response. Try again.');
-    objectUrl=URL.createObjectURL(blob);
+    if(received!==end+1)throw Error('Incomplete response. Try again.');
   }
+  const objectUrl=URL.createObjectURL(new Blob(parts,{type}));
   const a=element('a');a.href=objectUrl;a.download='yoink.'+job.format;document.body.append(a);a.click();a.remove();
   if(objectUrl)setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
 }
@@ -96,10 +95,13 @@ async function followJob(saved,seq,automatic){
         const start=async()=>{
           save.disabled=true;
           const controller=new AbortController();activeTransfer=controller;
-          setActivity('downloading');label.textContent='Downloading…';
+          setActivity('downloading');label.textContent='Downloading';save.hidden=true;
+          const bar=element('span','pbar'),fill=element('i'),percent=element('span','st','0%');
+          bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Downloading');
+          bar.append(fill);actions.append(bar,percent);
           const cancel=button(actions,'Cancel',()=>controller.abort());
           try{
-            await saveFile(j,p=>{label.textContent='Downloading '+p+'%'},controller.signal);
+            await saveFile(j,p=>{fill.style.width=p+'%';percent.textContent=p+'%';bar.setAttribute('aria-valuenow',p)},controller.signal);
             label.textContent='Complete';save.textContent='Save again';
           }catch(err){
             label.textContent=controller.signal.aborted?'Cancelled':'Download interrupted';
@@ -108,7 +110,7 @@ async function followJob(saved,seq,automatic){
           }finally{
             if(activeTransfer===controller)activeTransfer=null;
             if(seq===generation)setActivity('ready');
-            cancel.remove();save.disabled=false;
+            bar.remove();percent.remove();cancel.remove();save.hidden=false;save.disabled=false;
           }
         };
         const label=element('span','st ok','Complete');actions.append(label);

@@ -36,6 +36,13 @@ function button(panel,label,action) {
   b.className='btn'; b.type='button'; b.textContent=label; b.onclick=action; panel.append(b);
   return b;
 }
+window.addEventListener('yoink-state',()=>{
+  const go=$('#go'),busy=S.st==='retrieving';
+  go.disabled=busy;
+  go.setAttribute('aria-busy',String(busy));
+  go.textContent=busy?'Yoinking...':'Yoink it!';
+  if(busy)go.prepend(element('span','spin'));
+});
 function detect() {
   activeTransfer?.abort();generation++;$('#media-settings').hidden=true;
   let host='';
