@@ -5,6 +5,12 @@ Paste an eligible link, inspect its media details, choose an output and download
 **Public site** — https://yoink-topaz.vercel.app  
 **Local SSH preview** — http://127.0.0.1:5173 while the operator tunnel is connected.
 
+## Downloads
+
+Paste a public media link to see its preview and available formats. For video, YOINK shows the frame dimensions, codec, bitrate, frame rate and estimated file size when available. Choose maximum quality to keep compatible source streams, or select a smaller size, trim a clip or extract MP3 audio.
+
+Eligible TikTok posts also offer **Download original HD** with the file size on the button. Availability depends on the post. Your browser handles that download directly. Standard exports show transfer progress and a Cancel button in YOINK.
+
 ## Source support
 
 The registry covers 72 media integrations and nine music services with official links. Provider adapters use yt-dlp, gallery-dl, public APIs, RSS enclosures and direct HTTP. FFmpeg prepares supported exports. See the [per-platform sample results](docs/platform-checks.md) for verified exports and provider blockers.
@@ -15,7 +21,17 @@ The Vercel function serves the frontend bundle, and calls the private HTTPS Inst
 
 The API records jobs transactionally in SQLite WAL mode. The systemd worker holds an exclusive lock for its lifetime, recovers interrupted attempts on startup, converts inside a private network namespace, validates the result, and publishes it with an atomic rename. The serialized source service fetches provider metadata, validates licenses, pins HTTPS connections to verified public IPv4 addresses and rechecks redirect destinations. It stages bounded source files on the persistent disk. Data from the browser never becomes a shell command.
 
-Job artifacts expire after 30 minutes. Terminal metadata is retained for about a day. The source cache holds at most 32 files and prunes unused entries after one hour. Built-in and operator-approved library assets have independent retention. The browser retrieves larger exports in 3 MiB ranges and checks each part before saving the file.
+Job artifacts expire after 30 minutes. Terminal metadata is retained for about a day. The source cache holds at most 32 files and prunes unused entries after one hour. Built-in and operator-approved library assets have independent retention. The single-file limit is 64 MiB. The browser retrieves larger standard exports in 3 MiB ranges and checks each part before saving the file.
+
+## Environment configuration
+
+| Where | What to configure |
+| --- | --- |
+| Local sample or SSH preview | No project `.env` or media-provider API key is required. The SSH preview uses your existing SSH access. |
+| InstaBox VM | The installer creates `/etc/yoink/api.env` with `YOINK_BIND` and `YOINK_GATEWAY_KEY` on first install. The API reads it through systemd. |
+| Vercel | Set `BACKEND_URL` to the private backend endpoint, `YOINK_PORT_TOKEN` to its access token, and `YOINK_GATEWAY_KEY` to the same key used by the VM API. Keep both credentials in server-side environment settings. |
+
+Original HD requires no additional API key on any of these hosts.
 
 ## Running locally
 
@@ -36,6 +52,7 @@ Open http://127.0.0.1:5173. This setup runs the sample and operator library. On-
 ```sh
 TMPDIR=/path/to/disk-with-1GiB-free python3 -m unittest discover -s tests -v
 node --check web/app.js
+node --check web/results.js
 node --check api/gateway.mjs
 ```
 
