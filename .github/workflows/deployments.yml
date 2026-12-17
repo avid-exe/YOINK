@@ -1,0 +1,24 @@
+name: Record Vercel production deployment
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  statuses: read
+  deployments: write
+concurrency:
+  group: vercel-production-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Vercel production deployment to GitHub Deployments
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: node ops/record-vercel-deployment.mjs
