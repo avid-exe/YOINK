@@ -118,9 +118,12 @@ async function inspect() {
             }
             officialLink(panel,track.page,track.credit+' on '+track.source);
             if(track.source==='Incompetech')officialLink(panel,'https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
-          }else panel.append(element('span','st','No verified download found.'));
+          }else officialLink(panel,'https://spotisaver.net/en/track/'+spotifyId+'/','Find MP3 on Spotisaver');
           officialLink(panel,item.official_url,'Open Spotify');return;
         }
+        const panel=status('Spotify track');
+        officialLink(panel,'https://spotisaver.net/en/track/'+spotifyId+'/','Find MP3 on Spotisaver');
+        officialLink(panel,item.official_url,'Open Spotify');return;
       }
       const panel=status('Listen on '+item.title);
       const link=document.createElement('a');link.className='btn pri';link.href=item.official_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open '+item.title;panel.append(link);return;
