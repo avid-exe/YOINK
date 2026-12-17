@@ -49,7 +49,15 @@ def video(url,row,folder):
           "-o",str(folder/"input.%(ext)s"),"--",url]
     if row["id"]=="tt":
         args=[sys.executable,str(Path(__file__).with_name("tiktok_source.py")),url,str(folder),PROXY]
-    run=tool(args,55)
+    if row["id"]=="ig":
+        hd=tool([sys.executable,str(Path(__file__).with_name("instagram_source.py")),url,str(folder),PROXY],55)
+        if hd.returncode==0:
+            run=hd
+        else:
+            run=tool(args,30)
+    else:
+        run=tool(args,55)
+
     files=[p for p in folder.glob("input.*") if p.suffix.lower() in {".mp4",".m4a",".mp3",".webm",".mkv",".mov",".ogg",".opus",".flac",".wav",".aac",".m4v",".m4b"}]
     if run.returncode or len(files)!=1:
         raise SourceError(public_failure(run.stderr.decode(errors="replace")))
@@ -217,7 +225,7 @@ def perform(request):
                 meta=title if isinstance(title,dict) else {"title":title or row["name"]}
                 result=normalize(path,meta["title"],folder)
                 result["source_bytes"]=(folder/("ready."+result["ext"])).stat().st_size
-                return dict(result,engine=mode,creator=meta.get("creator",""),revision=4)
+                return dict(result,engine=mode,creator=meta.get("creator",""),revision=5 if row["id"]=="ig" else 4)
         except SourceError as error:
             if "sign-in" in str(error):
                 raise

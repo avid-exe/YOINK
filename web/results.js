@@ -200,7 +200,7 @@ function showReady(url,item,seq){
         download.type='submit';form.append(download);actions.append(form);
       }else actions.append(element('span','st',hdStatus));
     }
-    const submit=actionButton(actions,fullTikTok?'Download standard':'Download',async()=>{
+    const submit=actionButton(actions,fullTikTok?'Download standard':S.p?.id==='ig' && item.kind==='video' && choice.format==='mp4' && !choice.height && choice.end==null && Math.min(item.width,item.height)>=720?'Download HD':'Download',async()=>{
       if(choice.end!=null && !(choice.start>=0&&choice.end>choice.start&&choice.end<=item.duration)){toast('Choose a trim range within the source duration.');return}
       submit.disabled=true;setActivity('queued');
       for(const field of settings.querySelectorAll('input,select'))field.disabled=true;
@@ -244,8 +244,23 @@ async function photoPost(url,id,seq){
   });
   if(seq!==generation)return;
   const card=element('div','card res'),preview=element('img','photo-slide'),body=element('div','rb');
-  const picker=element('select','btn');picker.setAttribute('aria-label','Photo slide');
-  for(let i=0;i<urls.length;i++)picker.add(new Option('Photo '+(i+1)+' of '+urls.length,String(i)));
+  let slide=0,packing=false;
+  const picker=element('div','slide-controls');picker.setAttribute('role','group');picker.setAttribute('aria-label','Photo navigation');
+  const previous=button(picker,'\u2039',()=>move(-1)),count=element('span','slide-count');
+  previous.setAttribute('aria-label','Previous photo');picker.append(count);
+  const next=button(picker,'\u203a',()=>move(1));next.setAttribute('aria-label','Next photo');
+  function updateNavigation(){
+    previous.disabled=packing||slide===0;next.disabled=packing||slide===urls.length-1;
+    count.textContent=(slide+1)+' / '+urls.length;
+  }
+  function move(delta){
+    const dest=slide+delta;
+    if(packing||dest<0||dest>=urls.length)return;
+    slide=dest;updateNavigation();select();
+  }
+  picker.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+  });
   const info=element('div','st'),actions=element('div','act');
   const save=element('a','btn pri','Download photo');save.hidden=true;
   actions.append(picker,save);body.append(element('h3','',data.title||'TikTok photos'),info,actions);
@@ -257,7 +272,7 @@ async function photoPost(url,id,seq){
     const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(30000)]);
     if(objectUrl)URL.revokeObjectURL(objectUrl);
     preview.removeAttribute('src');save.hidden=true;save.removeAttribute('href');info.textContent='Loading photo...';
-    const index=picker.selectedIndex;
+    const index=slide;
     try{
       const {blob,ext}=await fetchPhoto(urls[index],signal,64*1024*1024);
       const size=blob.size,bitmap=await createImageBitmap(blob);
@@ -274,7 +289,7 @@ async function photoPost(url,id,seq){
   const album=button(actions,'Download all photos (.zip)',async()=>{
     const controller=new AbortController();
     const signal=AbortSignal.any([controller.signal,activeTransfer.signal]);
-    album.disabled=true;picker.disabled=true;
+    album.disabled=true;packing=true;updateNavigation();
     const cancel=button(actions,'Cancel ZIP',()=>controller.abort());
     const message=element('span','st');message.setAttribute('role','status');actions.append(message);
     setActivity('downloading');
@@ -295,10 +310,10 @@ async function photoPost(url,id,seq){
       document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);
       message.textContent='ZIP ready';
     }catch{message.textContent=controller.signal.aborted?'Cancelled':'Could not save the full album. Retry or download individual photos.'}
-    finally{cancel.remove();album.disabled=false;picker.disabled=false;if(seq===generation)setActivity('ready');}
+    finally{cancel.remove();album.disabled=false;packing=false;updateNavigation();if(seq===generation)setActivity('ready');}
     setTimeout(()=>message.remove(),6000);
   });
-  picker.onchange=select;await select();
+  updateNavigation();await select();
 }
 
 // ZIP32 stored entries preserve the original image bytes. Names are generated ASCII.
