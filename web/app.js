@@ -100,6 +100,28 @@ async function inspect() {
       if(item.pending)await pause(1600);
     } while(item.pending && seq===generation);
     if(item.kind==='link'){
+      const spotifyId=S.p?.id==='spotify' && new URL(url).pathname.match(/^\/(?:intl-[a-z-]+\/)?track\/([A-Za-z0-9]{22})\/?$/)?.[1];
+      if(spotifyId){
+        let track;
+        try{track=await api('spotify-track','POST',{id:spotifyId,action:'lookup'})}catch{}
+        if(seq!==generation)return;
+        if(track){
+          const panel=status(track.artist+' / '+track.title);
+          if(track.source){
+            if(track.download)officialLink(panel,track.download,'Download from '+track.source);
+            else{
+              const form=element('form');form.method='POST';form.action='/api/spotify-track';
+              for(const [name,value] of Object.entries({id:spotifyId,action:'file'})){
+                const field=element('input');field.type='hidden';field.name=name;field.value=value;form.append(field);
+              }
+              const save=element('button','btn pri','Download MP3');save.type='submit';form.append(save);panel.append(form);
+            }
+            officialLink(panel,track.page,track.credit+' on '+track.source);
+            if(track.source==='Incompetech')officialLink(panel,'https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
+          }else panel.append(element('span','st','No verified download found.'));
+          officialLink(panel,item.official_url,'Open Spotify');return;
+        }
+      }
       const panel=status('Listen on '+item.title);
       const link=document.createElement('a');link.className='btn pri';link.href=item.official_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open '+item.title;panel.append(link);return;
     }

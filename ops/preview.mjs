@@ -1,3 +1,4 @@
+import {spotifyTrack} from '../web/spotify-track.mjs';
 import {resolvePost} from '../web/resolve-post.mjs';
 import {original} from '../web/original.mjs';
 import http from 'node:http';
@@ -34,9 +35,12 @@ const server=http.createServer(async(req,res)=>{
     catch{res.writeHead(500).end()}
     return;
   }
-  if(['/api/original','/api/resolve-post'].includes(path) && req.method==='POST' && req.headers.origin==='http://'+host){
+  if(['/api/original','/api/resolve-post','/api/spotify-track'].includes(path) && req.method==='POST' && req.headers.origin==='http://'+host){
     let body='';
     for await(const chunk of req){body+=chunk;if(body.length>4096){res.writeHead(413).end();return}}
+    if(path==='/api/spotify-track'){
+      try{return spotifyTrack(res,req.headers['content-type']?.startsWith('application/json')?JSON.parse(body):Object.fromEntries(new URLSearchParams(body)))}catch{res.writeHead(400).end();return}
+    }
     if(path==='/api/resolve-post'){
       try{return resolvePost(res,JSON.parse(body))}catch{res.writeHead(400).end();return}
     }

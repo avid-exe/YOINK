@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
+import {spotifyTrack} from '../web/spotify-track.mjs';
 import {resolvePost} from '../web/resolve-post.mjs';
 import {original} from '../web/original.mjs';
 
@@ -10,10 +11,11 @@ export default async function gateway(req,res) {
   res.setHeader('Referrer-Policy','same-origin');
   res.setHeader('X-Content-Type-Options','nosniff');
   const path='/'+(req.query.route || '');
-  if(!/^\/(?:index\.html|interface\.js|background\.js|app\.js|results\.js|favicon\.png|platforms\.json|api\/(?:resolve-post|original|metadata|health|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?))?$/.test(path))
+  if(!/^\/(?:index\.html|interface\.js|background\.js|app\.js|results\.js|favicon\.png|platforms\.json|api\/(?:spotify-track|resolve-post|original|metadata|health|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?))?$/.test(path))
     return res.status(404).end();
   if(!['GET','POST','DELETE'].includes(req.method))return res.status(405).end();
   if(req.method!=='GET' && req.headers.origin!=='https://'+req.headers.host)return res.status(403).end();
+  if(path==='/api/spotify-track')return req.method==='POST'?spotifyTrack(res,req.body):res.status(405).end();
   if(path==='/api/resolve-post')return req.method==='POST'?resolvePost(res,req.body):res.status(405).end();
   if(path==='/api/original')return req.method==='POST'?original(req,res,req.body):res.status(405).end();
   try {

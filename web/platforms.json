@@ -1418,18 +1418,22 @@
     "cdn": [],
     "authentication": "Public links only; no account credentials",
     "formats": [],
-    "quality": "Provider playback",
+    "quality": "Publisher-provided audio when matched.",
     "status": "official-link-verified",
-    "last_live_test": "2026-12-16",
-    "limitations": "Opens the provider for authorized playback.",
+    "last_live_test": "2026-12-17",
+    "limitations": "Track links can match a separately published audio download by artist, title and duration. Other links open Spotify.",
     "fallback": [
       "official-link"
     ],
-    "last_check_result": "Official link returned",
+    "last_check_result": "Full publisher MP3 verified for Monkeys Spinning Monkeys; playback fallback verified for an unmatched track.",
     "last_successful_integration_test": {
-      "date": "2026-12-16",
-      "level": "official-link-verified"
-    }
+      "date": "2026-12-17",
+      "level": "publisher-export-verified"
+    },
+    "publisher_sources": [
+      "Incompetech",
+      "Audius"
+    ]
   },
   {
     "id": "linkedin",

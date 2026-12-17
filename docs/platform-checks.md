@@ -85,3 +85,5 @@ InstaBox sample checks on 2026-12-16. Full exports include previously completed 
 | [Anghami](https://play.anghami.com/search/Daft%20Punk) | Official link returned |  |
 | [Shazam](https://www.shazam.com/search/Daft%20Punk) | Official link returned |  |
 | [Last.fm](https://www.last.fm/music/Daft+Punk) | Official link returned |  |
+
+On 2026-12-17 a [Spotify track link](https://open.spotify.com/track/1VsTvfmPwrJxIP5idldxX7) matched Kevin MacLeod’s Incompetech catalog. A production browser saved the complete 5,005,207-byte MP3. The Rick Astley fixture returned official playback only. Audius matching has not been verified end to end.
