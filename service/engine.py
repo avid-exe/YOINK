@@ -134,7 +134,7 @@ def adapter(mode,url,row,folder):
     if mode=="yt-dlp":
         return video(url,row,folder)
     if mode=="gallery-dl":
-        run=tool([sys.executable,"-m","gallery_dl","--config-ignore","--proxy",PROXY,"--range","1","--retries","0","--timeout","8","-g","--",url],18)
+        run=tool([sys.executable,"-m","gallery_dl","--config-ignore","--proxy",PROXY,"--range","1","--retries","0","--http-timeout","8","-g","--",url],18)
         for line in run.stdout.decode(errors="replace").splitlines():
             if line.startswith("https://"):
                 return media(line,folder,row["name"])

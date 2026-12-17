@@ -44,7 +44,7 @@ def child(row,url):
                 except OSError:ok=False
                 return {"result":"media-prefix" if ok else "metadata","engine":mode}
             if mode=="gallery-dl":
-                run=tool([sys.executable,"-m","gallery_dl","--config-ignore","--proxy",PROXY,"--range","1","--retries","0","--timeout","5","-g","--",url],12)
+                run=tool([sys.executable,"-m","gallery_dl","--config-ignore","--proxy",PROXY,"--range","1","--retries","0","--http-timeout","5","-g","--",url],12)
                 lines=[s for s in run.stdout.decode(errors="replace").splitlines() if s.startswith("https://")]
                 if lines:
                     try:ok=prefix(lines[0])
