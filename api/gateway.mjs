@@ -6,7 +6,7 @@ import {original} from '../web/original.mjs';
 export default async function gateway(req,res) {
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('X-Frame-Options','DENY');
-  res.setHeader('Referrer-Policy','no-referrer');
+  res.setHeader('Referrer-Policy','same-origin');
   res.setHeader('X-Content-Type-Options','nosniff');
   const path='/'+(req.query.route || '');
   if(!/^\/(?:index\.html|app\.js|results\.js|favicon\.png|platforms\.json|api\/(?:original|metadata|health|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?))?$/.test(path))
