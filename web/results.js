@@ -215,6 +215,20 @@ function showReady(url,item,seq){
   settings.oninput=render;render();
 }
 
+async function fetchPhoto(url,signal,limit){
+  const r=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+  if(!r.ok)throw Error();
+  const type=r.headers.get('content-type')?.split(';')[0];
+  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'}[type];
+  if(!ext)throw Error();
+  const reader=r.body.getReader(),parts=[];let size=0;
+  while(true){
+    const {done,value}=await reader.read();if(done)break;
+    size+=value.length;if(size>limit){await reader.cancel();throw Error("Photo download exceeds the size limit.")}
+    parts.push(value);
+  }
+  return {blob:new Blob(parts,{type}),ext};
+}
 async function photoPost(url,id,seq){
   const endpoint=new URL('https://www.tikwm.com/api/');
   endpoint.search=new URLSearchParams({url,hd:'1'});
@@ -245,18 +259,8 @@ async function photoPost(url,id,seq){
     preview.removeAttribute('src');save.hidden=true;save.removeAttribute('href');info.textContent='Loading photo...';
     const index=picker.selectedIndex;
     try{
-      const r=await fetch(urls[index],{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
-      if(!r.ok)throw Error();
-      const type=r.headers.get('content-type')?.split(';')[0];
-      const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'}[type];
-      if(!ext)throw Error();
-      const reader=r.body.getReader(),parts=[];let size=0;
-      while(true){
-        const {done,value}=await reader.read();if(done)break;
-        size+=value.length;if(size>64*1024*1024){await reader.cancel();throw Error()}
-        parts.push(value);
-      }
-      const blob=new Blob(parts,{type}),bitmap=await createImageBitmap(blob);
+      const {blob,ext}=await fetchPhoto(urls[index],signal,64*1024*1024);
+      const size=blob.size,bitmap=await createImageBitmap(blob);
       const dimensions=bitmap.width+' x '+bitmap.height;bitmap.close();
       if(seq!==generation||signal.aborted)return;
       objectUrl=URL.createObjectURL(blob);
@@ -267,5 +271,63 @@ async function photoPost(url,id,seq){
       info.textContent=dimensions+' / '+ext.toUpperCase()+' / '+Math.round(size/1000)+' KB';
     }catch{if(seq===generation&&!controller.signal.aborted)info.textContent='Photo unavailable. Select another slide or retry the link.'}
   }
+  const album=button(actions,'Download all photos (.zip)',async()=>{
+    const controller=new AbortController();
+    const signal=AbortSignal.any([controller.signal,activeTransfer.signal]);
+    album.disabled=true;picker.disabled=true;
+    const cancel=button(actions,'Cancel ZIP',()=>controller.abort());
+    const message=element('span','st');message.setAttribute('role','status');actions.append(message);
+    setActivity('downloading');
+    try{
+      const files=[];let remaining=64*1024*1024;
+      for(const [index,address] of urls.entries()){
+        message.textContent='Preparing photo '+(index+1)+' of '+urls.length;
+        const {blob,ext}=await fetchPhoto(address,AbortSignal.any([signal,AbortSignal.timeout(30000)]),remaining);
+        const number=String(index+1).padStart(String(urls.length).length,'0');
+        const name='YOINK-'+id+'-photo-'+number+'.'+ext;
+        remaining-=blob.size+76+2*name.length;
+        if(remaining<22)throw Error('This album exceeds the 64 MiB ZIP limit.');
+        files.push({name,bytes:new Uint8Array(await blob.arrayBuffer())});
+      }
+      signal.throwIfAborted();
+      const href=URL.createObjectURL(photoZip(files));
+      const link=element('a');link.href=href;link.download='YOINK-'+id+'-photos.zip';
+      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);
+      message.textContent='ZIP ready';
+    }catch{message.textContent=controller.signal.aborted?'Cancelled':'Could not save the full album. Retry or download individual photos.'}
+    finally{cancel.remove();album.disabled=false;picker.disabled=false;if(seq===generation)setActivity('ready');}
+    setTimeout(()=>message.remove(),6000);
+  });
   picker.onchange=select;await select();
+}
+
+// ZIP32 stored entries preserve the original image bytes. Names are generated ASCII.
+function photoZip(files){
+  const local=[],directory=[];
+  let offset=0,centralSize=0;
+  const table=Uint32Array.from({length:256},(_,n)=>{
+    for(let bit=0;bit<8;bit++)n=(n>>>1)^((n&1)?0xedb88320:0);
+    return n;
+  });
+  function fields(values){
+    const data=new Uint8Array(values.reduce((n,[width])=>n+width,0));
+    const view=new DataView(data.buffer);let pos=0;
+    for(const [width,value] of values){
+      if(width===4)view.setUint32(pos,value,true);else view.setUint16(pos,value,true);
+      pos+=width;
+    }
+    return data;
+  }
+  for(const {name,bytes} of files){
+    const filename=new TextEncoder().encode(name);
+    let crc=0xffffffff;
+    for(const byte of bytes)crc=(crc>>>8)^table[(crc^byte)&255];
+    const common=[[2,20],[2,0],[2,0],[2,0],[2,33],[4,~crc],[4,bytes.length],[4,bytes.length],[2,filename.length],[2,0]];
+    const header=fields([[4,0x04034b50],...common]);
+    const record=fields([[4,0x02014b50],[2,20],...common,[2,0],[2,0],[2,0],[4,0],[4,offset]]);
+    local.push(header,filename,bytes);directory.push(record,filename);
+    offset+=header.length+filename.length+bytes.length;centralSize+=record.length+filename.length;
+  }
+  const end=fields([[4,0x06054b50],[2,0],[2,0],[2,files.length],[2,files.length],[4,centralSize],[4,offset],[2,0]]);
+  return new Blob([...local,...directory,end],{type:'application/zip'});
 }
