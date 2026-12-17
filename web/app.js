@@ -8,8 +8,13 @@ const registryReady=fetch('/platforms.json').then(r=>r.json()).then(rows=>{
   for(const row of rows){
     registry.set(row.id,row);
     const brand=PL.find(p=>p.id===row.id);
-    if(brand)brand.h=row.hosts;
+    if(brand){
+      brand.h=row.hosts;
+      brand.available=['export-verified','official-link-verified'].includes(row.status);
+      brand.availabilityLabel=row.last_check_result||row.status;
+    }
   }
+  renderPlatforms();
 }).catch(()=>{});
 function officialLink(panel,url,label){
   let target;
@@ -55,7 +60,7 @@ function detect() {
   const state=S.p?S.p.id:input.value.trim()?(host?'unsupported':'invalid'):'empty';
   if(badge.dataset.state!==state){
     badge.dataset.state=state;
-    badge.className='badge';
+    badge.className='badge';badge.dataset.available=String(S.p?.available!==false);
     badge.innerHTML=S.p?brand:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path class="sl" d="M7 12h10"/></svg>';
     const label=S.p?S.p.n+' detected':state==='unsupported'?'Platform not supported':state==='invalid'?'Enter a valid link':'Auto Detect';
     badge.append(element('span','',label));

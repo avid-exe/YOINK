@@ -134,20 +134,18 @@ async function followJob(saved,seq,automatic){
     await pause(delay);delay=Math.min(6500,delay*1.5);
   }
 }
+async function resolvePost(action,fields,signal){
+  const response=await fetch('/api/resolve-post',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action,...fields}),signal});
+  if(!response.ok)throw Error('Source unavailable. Try again shortly.');
+  return response.json();
+}
 async function resolveTikTokOriginal(url,signal){
-  const endpoint='https://www.tikwm.com/api/video/task/';
-  async function request(path,options){
-    const res=await fetch(endpoint+path,{...options,signal,credentials:'omit',referrerPolicy:'no-referrer'});
-    if(!res.ok)throw Error('HD provider unavailable');
-    const reply=await res.json();
-    if(reply.code!==0)throw Error('HD provider unavailable');
-    return reply.data;
-  }
-  const task=await request('submit',{method:'POST',body:new URLSearchParams({web:'1',url})});
+  const task=await resolvePost('submit',{url},signal);
   if(!task?.task_id)throw Error('No HD task');
   for(let i=0;i<20;i++){
     await pause(1500);
-    const result=await request('result?task_id='+encodeURIComponent(task.task_id));
+    const result=await resolvePost('result',{task:task.task_id},signal);
     if(result.status===3)break;
     if(result.status!==2)continue;
     const detail=result.detail;
@@ -230,11 +228,7 @@ async function fetchPhoto(url,signal,limit){
   return {blob:new Blob(parts,{type}),ext};
 }
 async function photoPost(url,id,seq){
-  const endpoint=new URL('https://www.tikwm.com/api/');
-  endpoint.search=new URLSearchParams({url,hd:'1'});
-  const res=await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
-  if(!res.ok)throw Error('The photo provider is unavailable.');
-  const {data}=await res.json();
+  const data=await resolvePost('photos',{url},AbortSignal.timeout(20000));
   if(String(data?.id)!==id || !Array.isArray(data.images) || !data.images.length || data.images.length>100)throw Error('No photo slides available.');
   const urls=data.images.map(value=>{
     const u=new URL(value);

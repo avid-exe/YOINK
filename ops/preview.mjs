@@ -1,3 +1,4 @@
+import {resolvePost} from '../web/resolve-post.mjs';
 import {original} from '../web/original.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
@@ -33,9 +34,12 @@ const server=http.createServer(async(req,res)=>{
     catch{res.writeHead(500).end()}
     return;
   }
-  if(path==='/api/original' && req.method==='POST' && req.headers.origin==='http://'+host){
+  if(['/api/original','/api/resolve-post'].includes(path) && req.method==='POST' && req.headers.origin==='http://'+host){
     let body='';
     for await(const chunk of req){body+=chunk;if(body.length>4096){res.writeHead(413).end();return}}
+    if(path==='/api/resolve-post'){
+      try{return resolvePost(res,JSON.parse(body))}catch{res.writeHead(400).end();return}
+    }
     return original(req,res,Object.fromEntries(new URLSearchParams(body)));
   }
   if(!/^\/api\/(health|metadata|jobs(?:\/[a-f0-9]{32}(?:\/file)?)?)$/.test(path) || !['GET','POST','DELETE'].includes(req.method)){

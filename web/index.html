@@ -331,6 +331,7 @@ h1{letter-spacing:-.04em}
 <style>dialog{color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:24px;max-width:min(460px,90vw)}dialog::backdrop{background:#0008}</style>
 <style>.photo-slide{width:min(34%,200px);max-height:275px;object-fit:contain;align-self:center}.act a[hidden]{display:none}</style>
 <style>.slide-controls{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--bd);border-radius:10px;background:var(--sf)}.slide-controls .btn{font-size:22px;width:36px;height:36px;justify-content:center;border:0;background:transparent;padding:0}.slide-controls .btn:disabled{opacity:.3}.slide-count{font-variant-numeric:tabular-nums;text-align:center;min-width:52px;font-size:13px}</style>
+<style>.tile[data-available="false"],.badge[data-available="false"]{filter:grayscale(1)}.tile[data-available="false"]{--b:var(--tx2)!important;box-shadow:none!important}.tile[data-available="false"] b{color:var(--tx2)}</style>
 </head>
 <body>
 <div id="cursor-grid" aria-hidden="true"></div>
@@ -406,7 +407,7 @@ h1{letter-spacing:-.04em}
   <div class="fb"><span>Only download media you own or have permission to download.</span><span>© 2026 YOINK!</span></div>
  </div>
 </footer>
-<dialog id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">Privacy Policy</h2><p>YOINK processes submitted links to retrieve metadata and prepare downloads. Original HD lookup sends the TikTok link to an external media provider from your browser.</p><p>A browser cookie ties standard download jobs to your session. Standard exports expire after 30 minutes. The service normally retains completed job metadata for about a day.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<dialog id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">Privacy Policy</h2><p>YOINK processes submitted links to retrieve metadata and prepare downloads. YOINK sends the TikTok link to an external media provider to find original videos and photos.</p><p>A browser cookie ties standard download jobs to your session. Standard exports expire after 30 minutes. The service normally retains completed job metadata for about a day.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="terms" aria-labelledby="terms-title"><h2 id="terms-title">Terms of Service</h2><p>Use YOINK to download media you own or have permission to save. Respect the source platform's terms and the rights of creators.</p><p>Available formats and download quality depend on the source. Download links expire.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
 </div>
 <div id="toast" role="status"></div>
