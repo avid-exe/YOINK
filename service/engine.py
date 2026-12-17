@@ -39,12 +39,13 @@ def public_failure(message):
     return "The provider did not offer an eligible public media file for this link."
 
 def video(url,row,folder):
-    fmt="download/download_addr" if row["id"]=="tt" else "b[height<=1280][width<=1280][filesize<=?32M]/bv[height<=1280][width<=1280][filesize<=?32M]+ba/ba[filesize<=?32M]/b[filesize<=?32M]"
+    bounds="[filesize<=?32M]"
+    fmt=f"bv*{bounds}+ba{bounds}/b{bounds}/ba{bounds}"
     args=[sys.executable,"-m","yt_dlp","--ignore-config","--no-plugin-dirs","--no-js-runtimes","--no-remote-components",
           "--proxy",PROXY,"--no-playlist","--playlist-items","1","--no-cache-dir","--no-progress","--no-warnings",
           "--socket-timeout","8","--retries","0","--fragment-retries","0","--abort-on-unavailable-fragments",
           "--concurrent-fragments","1","--max-filesize","32M","--match-filter","!is_live & duration <=? 900 & availability =? public",
-          "--downloader","native","-f",fmt,"-S","res:720,vcodec:h264,acodec:aac","--no-simulate","--print","after_move:%(.{title,description,uploader,uploader_id,format_note})j",
+          "--downloader","native","-f",fmt,"-S","res:1080,fps,br,vcodec,acodec","--no-simulate","--print","after_move:%(.{title,description,uploader,uploader_id,format_note})j",
           "-o",str(folder/"input.%(ext)s"),"--",url]
     if row["id"]=="tt":
         args=[sys.executable,str(Path(__file__).with_name("tiktok_source.py")),url,str(folder),PROXY]
@@ -174,13 +175,13 @@ def normalize(path,title,folder):
         factor=min(1,1080/min(h,w),1920/max(h,w))
         width,height=max(2,int(w*factor)//2*2),max(2,int(h*factor)//2*2)
         args+=["-map","0:"+str(video["index"])]
-        if video["codec_name"] in {"h264","hevc"} and (width,height)==(w,h):
+        if video["codec_name"] in {"h264","hevc","av1","vp9"} and (width,height)==(w,h):
             args+=["-c:v","copy"]
             if video["codec_name"]=="hevc":args+=["-tag:v","hvc1"]
         else:
             args+=["-vf",f"scale={width}:{height}","-pix_fmt","yuv420p","-c:v","libx264","-preset","veryfast","-threads","2"]
     if audio:
-        args+=["-map","0:"+str(audio["index"]),"-c:a","copy" if audio["codec_name"]=="aac" else "aac"]
+        args+=["-map","0:"+str(audio["index"]),"-c:a","copy" if audio["codec_name"] in {"aac","mp3","alac","ac3","eac3","opus"} else "aac"]
     if not video and not audio:
         raise SourceError("No playable streams were found.")
     result=tool(args+["-movflags","+faststart","-fs",str(LIMIT),str(folder/"ready.mp4")],50)
@@ -190,7 +191,13 @@ def normalize(path,title,folder):
     checked=probe(folder/"ready.mp4")
     if abs(float(checked["format"]["duration"])-duration)>.5:
         raise SourceError("The converted file exceeds the size limit.")
-    return dict(title=title[:180],kind="video" if video else "audio",width=width if video else 0,height=height,video_codec=("hevc" if video and video["codec_name"]=="hevc" and (width,height)==(w,h) else "h264") if video else "",duration=duration,formats=(["mp4"] if video else [])+(["mp3"] if audio else []),ext="mp4")
+    streams={stream["codec_type"]:stream for stream in checked["streams"]}
+    v=streams.get("video",{})
+    a=streams.get("audio",{})
+    return dict(title=title[:180],kind="video" if video else "audio",width=v.get("width",0),height=v.get("height",0),
+                video_codec=v.get("codec_name"),video_bitrate=v.get("bit_rate"),audio_codec=a.get("codec_name"),
+                audio_bitrate=a.get("bit_rate"),fps=v.get("avg_frame_rate"),duration=duration,
+                formats=(["mp4"] if video else [])+(["mp3"] if audio else []),ext="mp4")
 
 def perform(request):
     url=request["url"]
@@ -210,7 +217,7 @@ def perform(request):
                 meta=title if isinstance(title,dict) else {"title":title or row["name"]}
                 result=normalize(path,meta["title"],folder)
                 result["source_bytes"]=(folder/("ready."+result["ext"])).stat().st_size
-                return dict(result,engine=mode,creator=meta.get("creator",""),revision=3)
+                return dict(result,engine=mode,creator=meta.get("creator",""),revision=4)
         except SourceError as error:
             if "sign-in" in str(error):
                 raise

@@ -18,7 +18,13 @@ def select_format(context):
                 (f.get("filesize") or 0)<=32*1024**2 and
                 "watermark" not in (f.get("format_note") or "").lower())
     candidates=[f for f in formats if eligible(f)]
-    yield max(candidates,key=lambda f:(f["width"]*f["height"],f.get("vcodec")=="h264",f.get("tbr") or 0)) if candidates else official[-1]
+    duration=context.get("duration") or 0
+    def quality(f):
+        size=f.get("filesize") or f.get("filesize_approx") or 0
+        bitrate=f.get("tbr") or (size*8/1000/duration if duration else 0)
+        return (f["width"]*f["height"], f.get("source_preference") or 0,
+                f.get("fps") or 0, bitrate, size, f.get("vcodec") in ("h265","hevc","av1"))
+    yield max(candidates,key=quality) if candidates else official[-1]
 
 if __name__=="__main__":
     url,target,proxy=sys.argv[1:]

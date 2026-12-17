@@ -40,6 +40,13 @@ function resultCard(item,choice,state='ready'){
   chips.append(element('span','',choice.format.toUpperCase()));
   const quality=item.kind==='image'?item.width+' × '+item.height:choice.format==='mp3'?'128 kbps':choice.height?choice.height+'p':'Auto · '+item.height+'p';
   chips.append(element('span','',quality));
+  if(choice.format==='mp4' && !choice.height && choice.end==null){
+    for(const [codec,rate] of [[item.video_codec,item.video_bitrate],[item.audio_codec,item.audio_bitrate]]){
+      if(codec)chips.append(element('span','',codec.toUpperCase()+(Number(rate)>0?' � '+Math.round(rate/1000)+' kbps':'')));
+    }
+    const [frames,seconds]=String(item.fps||'').split('/').map(Number);
+    if(seconds&&frames)chips.append(element('span','',(frames/seconds).toFixed(2)+' fps'));
+  }
   const duration=choice.end!=null?choice.end-(choice.start||0):item.duration;
   const estimate=choice.format==='mp3'?duration*16000:item.source_bytes && !choice.height?item.source_bytes*(item.duration?duration/item.duration:1):0;
   if(estimate)chips.append(element('span','','~'+(estimate/1e6).toFixed(1)+' MB'));

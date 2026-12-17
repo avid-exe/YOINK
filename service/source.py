@@ -50,7 +50,7 @@ def acquire(url):
             temporary.write_text(json.dumps(item))
             temporary.replace(meta)
         return item
-    if len(list(CACHE.glob("*.json")))>=32 or shutil.disk_usage(CACHE).free<1024**3:
+    if len(list(CACHE.glob("*.json")))>=42 or shutil.disk_usage(CACHE).free<1024**3:
         raise ValueError()
     while recent_imports and time.monotonic()-recent_imports[0]>60:
         recent_imports.popleft()
@@ -139,7 +139,7 @@ def resolve(url):
     meta=CACHE/(key+".json")
     if meta.is_file():
         item=json.loads(meta.read_text())
-        if item.get("revision",0)>=3:
+        if item.get("revision",0)>=4:
             if add_poster(CACHE,item):
                 updated=meta.with_suffix(".metadata")
                 updated.write_text(json.dumps(item))
@@ -150,7 +150,7 @@ def resolve(url):
         return {"pending":True}
     while recent_imports and time.monotonic()-recent_imports[0]>60:
         recent_imports.popleft()
-    if pending or len(recent_imports)>=10 or len(list(CACHE.glob("*.json")))>=32 or shutil.disk_usage(CACHE).free<1024**3:
+    if pending or len(recent_imports)>=10 or len(list(CACHE.glob("*.json")))>=42 or shutil.disk_usage(CACHE).free<1024**3:
         return {"busy":True}
     recent_imports.append(time.monotonic())
     pending[key]=pool.submit(import_platform,url,row,key)
