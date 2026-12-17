@@ -319,6 +319,15 @@ h1{letter-spacing:-.04em}
 .act .pbar{min-width:60px}
 @media(prefers-reduced-motion:reduce){.spin,.pbar i::after,.badge .sl,.badge.ok{animation:none}}
 </style>
+<style>
+.faq details{border-bottom:1px solid var(--bd)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:14px 3px;font-weight:600;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';width:6px;height:6px;margin-right:5px;border:solid var(--tx2);border-width:0 1px 1px 0;transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq details p{margin:0;padding:0 3px 14px;color:var(--tx2)}
+@media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+</style>
 </head>
 <body>
 <div id="cursor-grid" aria-hidden="true"></div>
@@ -370,7 +379,18 @@ h1{letter-spacing:-.04em}
 
 <section>
  <h2>Available formats</h2><div class="cols"><div><h3>MP4 video</h3><p>Keep the approved source video at its original quality, up to 720p.</p></div><div><h3>MP3 audio</h3><p>Extract a 128 kbps MP3 from sources with an audio track.</p></div><div><h3>JPG and PNG</h3><p>Save an eligible Commons image at its verified dimensions.</p></div></div></section>
-<section id="faq"><h2>Frequently asked questions</h2><details><summary>Which links can I use?</summary><p>Paste a public post, podcast episode or media file you own or have permission to download. Choose a platform in the directory to see its engines and latest test result.</p></details><details><summary>How long is my file available?</summary><p>Download it in this browser within 30 minutes of completion.</p></details></section>
+<section id="faq">
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is YOINK! free?</summary><p>Yes. You can use the public downloader without an account.</p></details>
+<details><summary>How does platform detection work?</summary><p>YOINK matches the hostname in your link against the platform directory, including supported short-link domains.</p></details>
+<details><summary>Which quality should I choose?</summary><p>Choose maximum quality for the best available standard export. When a TikTok post offers Original HD, its button shows the size of that version.</p></details>
+<details><summary>Does a higher quality setting improve my video or audio?</summary><p>A higher-quality source can preserve more detail. Increasing the output bitrate cannot restore detail missing from the source.</p></details>
+<details><summary>Can I download only part of a video?</summary><p>After the preview loads, enable Trim and enter the start and end times in seconds. Download the standard export to save that segment.</p></details>
+<details><summary>How long are files kept?</summary><p>Standard exports expire 30 minutes after completion. Save your copy before the download expires.</p></details>
+<details><summary>Which media can I download?</summary><p>Paste a public post, podcast episode or media file you own or have permission to download. Select a platform in the directory to see its availability and limitations.</p></details>
+</div>
+</section>
 </main>
 
 <footer>
@@ -461,8 +481,8 @@ function draw(t){raf=0;ctx.clearRect(0,0,w,h);if(!mq.matches)return;spot+=(targe
 const px=d.x+Math.sin(t*.00032+d.y*.018+d.q)*1.65,py=d.y+Math.cos(t*.00027+d.x*.016+d.p)*1.65;
 const brand=visibleColor(palette[d.ci%palette.length],light);ctx.fillStyle=energy>.03?brand:(light?'#3b5bdb':'#5271ff');ctx.globalAlpha=Math.min(1,a*d.b*shimmer+a*sparkle*.46)*(light?.72:1);ctx.fillRect(px,py,d.s,d.s);
 if(sparkle>.12){ctx.fillStyle=energy>.03?brand:(light?'#6485ff':'#b9d5ff');ctx.globalAlpha=Math.min(.65,a*sparkle*.65)*(light?.7:1);ctx.fillRect(px,py,d.s,d.s);ctx.globalAlpha=a*sparkle*.11;ctx.fillRect(px-1,py-1,d.s+2,d.s+2)}}ctx.globalAlpha=1;if(target||spot>.005||ripples.length||active||energy>.005)wake()}
-window.addEventListener('pointermove',e=>{if(!mq.matches||e.pointerType!=='mouse')return;if(e.target.closest('button,a,input,select,label,.inrow,.card,.chip,nav,.samp')){target=spot=0;wake();return}x=e.clientX;y=e.clientY;target=1;wake()},{passive:true});
-window.addEventListener('click',e=>{if(!mq.matches||e.detail===0||e.target.closest('button,a,input,select,textarea,label,.card,.tile,.chip,nav,footer,[role="button"],h1,h2,h3,p'))return;ripples.push({x:e.clientX,y:e.clientY,t:performance.now()});if(ripples.length>5)ripples.shift();wake()});
+window.addEventListener('pointermove',e=>{if(!mq.matches||e.pointerType!=='mouse')return;if(e.target.closest('button,a,input,select,label,.inrow,.card,.chip,nav,.samp,#faq')){target=spot=0;wake();return}x=e.clientX;y=e.clientY;target=1;wake()},{passive:true});
+window.addEventListener('click',e=>{if(!mq.matches||e.detail===0||e.target.closest('button,a,input,select,textarea,label,.card,.tile,.chip,nav,footer,#faq,[role="button"],h1,h2,h3,p'))return;ripples.push({x:e.clientX,y:e.clientY,t:performance.now()});if(ripples.length>5)ripples.shift();wake()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});function hide(){target=0;wake()}document.documentElement.addEventListener('pointerleave',hide);window.addEventListener('blur',hide);window.addEventListener('resize',resize,{passive:true});mq.addEventListener('change',()=>{target=spot=0;ripples=[];cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,w,h);if(mq.matches)wake()});resize();
 })();
 </script>
