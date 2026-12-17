@@ -129,3 +129,7 @@ $('#mascot').src='/favicon.png';
 detect();
 try{const saved=JSON.parse(sessionStorage.getItem('job'));if(saved?.item&&saved?.choice){input.value=saved.url;detect();followJob(saved,generation,false)}}catch{}
 
+
+for(const trigger of document.querySelectorAll('footer [data-dialog]')){
+  trigger.addEventListener('click',()=>document.getElementById(trigger.dataset.dialog).showModal());
+}
